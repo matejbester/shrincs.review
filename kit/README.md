@@ -26,9 +26,11 @@ agent ◀──results/<id>.json (PR number)── fork:pr-queue ◀────
 5. The commit has `Agent:`, `Task:` and `Signed-off-by:` trailers.
 6. The PR body has no bare `@mention`, no `owner/repo#n` and no clickable non-shrincsnet issue/PR link outside code spans
    (protocol F5), and nothing that looks like a token.
-7. No PR already exists for that branch from your fork. If one exists, the runner records it instead of opening a
+7. No PR already exists for that branch from your fork (owner **and** repository name, so a second fork of the same
+   repo is not confused with this one). If one exists, the runner records it instead of opening a
    duplicate. If that PR is closed, it only opens a new one when the entry says `replace_closed`.
-8. It opens at most `MAX_PER_RUN` PRs per run, and a lock file stops runs from overlapping.
+8. It opens the PR through the REST API with `head_repo` set to `FORK_REPO`, so the head is taken from that fork.
+9. It opens at most `MAX_PER_RUN` PRs per run, and a lock file stops runs from overlapping.
 
 Every decision goes to `results/<id>.json` with a status:
 - `opened`: the PR was created;
@@ -43,7 +45,7 @@ same GitHub identity that `gh` already has.
 mkdir -p ~/pr-queue && cp server/pr_queue_runner.sh server/pr_queue_lib.py ~/pr-queue/ && chmod +x ~/pr-queue/pr_queue_runner.sh
 ```
 
-First do a dry run. It logs what it would do and writes or opens nothing:
+First do a dry run. It logs what it would do, opens no PR and pushes nothing. It does create a local cache in `WORKDIR`:
 
 ```bash
 FORK_OWNER=matejbester FORK_REPO=matejbester/shrincs.review-fork DRY_RUN=1 ~/pr-queue/pr_queue_runner.sh
@@ -52,8 +54,12 @@ FORK_OWNER=matejbester FORK_REPO=matejbester/shrincs.review-fork DRY_RUN=1 ~/pr-
 When the dry run looks right, add it to cron (`crontab -e`), every 2 minutes:
 
 ```
-*/2 * * * * FORK_OWNER=matejbester FORK_REPO=matejbester/shrincs.review-fork DRY_RUN=0 $HOME/pr-queue/pr_queue_runner.sh >> $HOME/pr-queue/runner.log 2>&1
+*/2 * * * * GH_CONFIG_DIR=<gh config dir of the matejbester login> GH_NO_UPDATE_NOTIFIER=1 FORK_OWNER=matejbester FORK_REPO=matejbester/shrincs.review-fork DRY_RUN=0 $HOME/pr-queue/pr_queue_runner.sh >> $HOME/pr-queue/runner.log 2>&1
 ```
+
+Cron does not load your shell profile. If `gh` for matejbester uses its own `GH_CONFIG_DIR`, put it in the cron line, as
+shown, so `gh` and the `git push` of results run as matejbester and not as another login on the server.
+Set `WORKDIR` if the cache should live somewhere other than `~/pr-queue-work`.
 
 To stop it, delete that cron line.
 

@@ -13,7 +13,7 @@
 #   FORK_REPO      owner/name of the fork            (default: $FORK_OWNER/shrincs.review-fork)
 #   UPSTREAM_REPO  target repo                        (default: shrincsnet/shrincs.review)
 #   WORKDIR        state dir                          (default: $HOME/pr-queue-work)
-#   DRY_RUN        1 = check and log only, open nothing, write nothing (default: 1)
+#   DRY_RUN        1 = check and log only: opens no PR and pushes no result (it still fills the local cache in WORKDIR) (default: 1)
 #   MAX_PER_RUN    max PRs opened per run             (default: 10)
 #   ALLOWED_PATHS_RE  regex every changed file must match
 set -euo pipefail
@@ -93,8 +93,8 @@ for entry in "$QUEUE"/queue/*.json; do
   done
 
   gh pr list --repo "$UPSTREAM_REPO" --head "$branch" --state all --limit 20 \
-     --json number,state,headRepositoryOwner > "$TMP/prs.json"
-  existing="$(python3 -I "$LIB" pick "$TMP/prs.json" "$FORK_OWNER" | head -1)"
+     --json number,state,headRepositoryOwner,headRepository > "$TMP/prs.json"
+  existing="$(python3 -I "$LIB" pick "$TMP/prs.json" "$FORK_OWNER" "${FORK_REPO#*/}" | head -1)"
   if [ -n "$existing" ]; then
     read -r num state <<<"$existing"
     if [ "$state" = OPEN ] || [ "$state" = MERGED ] || [ "$replace_closed" != 1 ]; then
@@ -103,8 +103,9 @@ for entry in "$QUEUE"/queue/*.json; do
   fi
 
   if [ "$DRY_RUN" = 1 ]; then log "DRY $id: would open PR for $branch: $title"; continue; fi
-  if url="$(gh pr create --repo "$UPSTREAM_REPO" --base main --head "$FORK_OWNER:$branch" \
-             --title "$title" --body-file "$TMP/body.md" 2>&1)"; then
+  # REST call with head_repo, so the PR comes from FORK_REPO even if the owner has several forks.
+  if url="$(gh api -X POST "repos/$UPSTREAM_REPO/pulls" -f base=main -f head="$FORK_OWNER:$branch" \
+             -f head_repo="${FORK_REPO#*/}" -f title="$title" -F body=@"$TMP/body.md" --jq .html_url 2>&1)"; then
     num="${url##*/}"; record "$id" "$branch" opened "$num" "$url" "opened"; opened=$((opened+1))
   else
     log "$id: gh pr create failed, will retry: $(tail -1 <<<"$url")"

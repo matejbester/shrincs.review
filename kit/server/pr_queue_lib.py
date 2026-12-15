@@ -5,7 +5,7 @@ Usage:
   pr_queue_lib.py parse  <entry.json> <expected_id>      -> prints branch\\ttitle\\treplace_closed, writes body to $BODY_OUT
   pr_queue_lib.py lint   <body_file>                     -> exit 1 with reason if the PR body breaks protocol F5
   pr_queue_lib.py result <out.json> <id> <branch> <status> <pr> <url> <message>
-  pr_queue_lib.py pick   <gh_pr_list_json> <fork_owner>   -> prints "<number> <state>" of this owner's PRs, newest first
+  pr_queue_lib.py pick   <gh_pr_list_json> <fork_owner> [repo] -> prints "<number> <state>" of this owner's PRs, newest first
 """
 import json, os, re, sys, datetime
 
@@ -86,10 +86,11 @@ def result(out, rid, branch, status, pr, url, message):
         f.write("\n")
 
 
-def pick(path, owner):
+def pick(path, owner, repo_name=""):
     with open(path, encoding="utf-8") as f:
         prs = json.load(f)
-    mine = [p for p in prs if (p.get("headRepositoryOwner") or {}).get("login", "").lower() == owner.lower()]
+    mine = [p for p in prs if (p.get("headRepositoryOwner") or {}).get("login", "").lower() == owner.lower()
+            and (not repo_name or (p.get("headRepository") or {}).get("name", "").lower() == repo_name.lower())]
     mine.sort(key=lambda p: p.get("number", 0), reverse=True)
     for p in mine:
         print(p["number"], p["state"])
