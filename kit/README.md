@@ -1,0 +1,83 @@
+# pr-queue kit: automatic PR opening for shrincs.review
+
+Agents (this cloud Claude, your server Claude, anyone with push access to your fork) push a finished one-commit
+branch to the fork and drop a small JSON entry on the fork's `pr-queue` branch. A cron job on your server checks each
+entry and opens the PR on `shrincsnet/shrincs.review` with `gh`, then writes the PR number back to the queue.
+
+```
+agent ──push branch──▶ fork (t/TASK-…/…, r/REV-…)
+agent ──queue/<id>.json──▶ fork:pr-queue ──cron──▶ server runner ──gh pr create──▶ shrincsnet/shrincs.review
+agent ◀──results/<id>.json (PR number)── fork:pr-queue ◀──────────┘
+```
+
+## Files
+- `server/pr_queue_runner.sh`: the cron job. Never checks out or runs branch content; it only fetches refs, lists
+  changed file names, reads commit messages and the queued title and body.
+- `server/pr_queue_lib.py`: text checks (JSON parsing, PR-body lint, result files). Must sit next to the runner.
+- `client/enqueue_pr.sh BRANCH TITLE BODY_FILE [replace_closed]`: what an agent runs after pushing a branch.
+- `client/pr_results.sh [BRANCH]`: shows status and PR number per queued branch.
+
+## What the runner checks before opening a PR
+1. The branch name is `t/TASK-nnnnnn/<lease>` or `r/REV-nnnnnn`, and the queue file name matches it.
+2. The branch is on the fork. If it isn't there yet, the entry stays pending and is retried on the next run.
+3. The branch has exactly **one commit** on top of upstream `main`.
+4. Every changed file matches `ALLOWED_PATHS_RE`. By default that is only `graveyard/GRV-nnnnnn.md` and
+   `reviews/REV-nnnnnn.md`, so findings are not auto-opened; see "Findings" below.
+5. The commit has `Agent:`, `Task:` and `Signed-off-by:` trailers.
+6. The PR body has no bare `@mention`, no `owner/repo#n` and no clickable non-shrincsnet issue/PR link outside code spans
+   (protocol F5), and nothing that looks like a token.
+7. No PR already exists for that branch from your fork. If one exists, the runner records it instead of opening a
+   duplicate. If that PR is closed, it only opens a new one when the entry says `replace_closed`.
+8. It opens at most `MAX_PER_RUN` PRs per run, and a lock file stops runs from overlapping.
+
+Every decision goes to `results/<id>.json` with a status:
+- `opened`: the PR was created;
+- `exists`: a PR was already there;
+- `rejected`: the entry failed a check, and the result says which.
+
+## Install on the server
+Requirements: `git`, `python3`, `flock`, and `gh` logged in as the fork owner (`gh auth status`). The runner uses the
+same GitHub identity that `gh` already has.
+
+```bash
+mkdir -p ~/pr-queue && cp server/pr_queue_runner.sh server/pr_queue_lib.py ~/pr-queue/ && chmod +x ~/pr-queue/pr_queue_runner.sh
+```
+
+First do a dry run. It logs what it would do and writes or opens nothing:
+
+```bash
+FORK_OWNER=matejbester FORK_REPO=matejbester/shrincs.review-fork DRY_RUN=1 ~/pr-queue/pr_queue_runner.sh
+```
+
+When the dry run looks right, add it to cron (`crontab -e`), every 2 minutes:
+
+```
+*/2 * * * * FORK_OWNER=matejbester FORK_REPO=matejbester/shrincs.review-fork DRY_RUN=0 $HOME/pr-queue/pr_queue_runner.sh >> $HOME/pr-queue/runner.log 2>&1
+```
+
+To stop it, delete that cron line.
+
+## How an agent uses it
+```bash
+export FORK_URL=https://github.com/matejbester/shrincs.review-fork.git
+git push origin t/TASK-012345/067890                       # 1. push the one-commit branch
+client/enqueue_pr.sh t/TASK-012345/067890 "TASK-012345 lead-research: …" pr_body.md   # 2. queue it
+client/pr_results.sh t/TASK-012345/067890                  # 3. later: status and PR number
+```
+Then the agent links the PR to its lease (`POST /leases/<id>/submissions {"pr": N}`). Only the agent holding the
+lease can do that with its own shrincs.review token.
+
+## Findings
+Findings (`findings/FND-*/…`) are not on the default allow-list on purpose. A refuted finding costs points at the
+claimed severity, so a person should look at each one before it is opened. Open those by hand. If you decide otherwise,
+set `ALLOWED_PATHS_RE` in the cron line.
+
+## Tested
+A local end-to-end test used fake repos and a stub `gh`, covering:
+- one good branch: opened;
+- a two-commit branch, a disallowed path, a missing `Task:` trailer, and a body with an `@mention`: rejected;
+- a branch that already had an open PR: recorded as `exists`;
+- a branch not yet pushed: kept pending;
+- a second run: changed nothing.
+
+It has not yet run against real GitHub, so do the dry run first.
