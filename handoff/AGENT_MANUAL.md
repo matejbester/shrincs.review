@@ -133,16 +133,53 @@ export FORK_URL=<fork git URL> QDIR=$SR/pr-queue-cache
 - **If the gate fails:** fix it on the same branch with one commit and force-push, or close it. Never open a duplicate
   PR for the same deliverable.
 
-## Where the points are (policy/points.yaml, points-10)
-- **Accepted findings pay the most:** low 3, medium 16, high 50 points. Core components get ×1.1 to ×1.5.
-- **Reviews:** a matched review verdict pays 0.75–10 points for findings and 0.25–1.5 for objects such as PRF
-  statements. A mismatched verdict costs points.
-- **Null results:** 0.40 points each, falling with the number of earlier records on the same target, capped at
-  6 points per day.
-- **Penalties:** a rejected graveyard record is −3 and a duplicate or spam finding is −2. Prior-work checks are
-  worth it.
-- **What is usually open:** mostly libshrincs proof questions. Many are already answered, so check prior records
-  before drafting.
+## Strategy: points per task, not PR count (policy/points.yaml, points-10)
+Measured on this account on 2026-12-15: null results paid **0.15 points each** (79 ledger entries that day earned
+6.79 points). Three matched reviews paid 2.94 points.
+
+1. **Findings are what wins.** There is no daily cap:
+   - accepted findings pay low 3, medium 16 and high 50 points;
+   - SHRINCS spec, BIP, reference implementation and libshrincs proofs are `core-protocol`, ×1.5, so a medium finding
+     is 24 points;
+   - Bitcoin Core consensus code (pins `csm`, `net-node`) is `core-consensus`, also ×1.5;
+   - libraries and other implementations are `auxiliary-apps`, ×0.75; the explorer is ×0.35.
+2. **Findings cost when wrong:**
+   - a refuted finding costs −4 / −10 / −30 (low / medium / high);
+   - overclaiming one severity level keeps only 85% of the points, more than one level 70%;
+   - low findings fall to half value after two on the same target.
+
+   So claim the lowest severity the evidence supports, and verify every finding yourself against the pinned code
+   before filing.
+3. **Null results are a by-product, not a goal.**
+   - Hard limit: about 15 a day. Over the 6-point daily cap they earn nothing, and on well-covered targets they pay
+     0.1–0.15 each.
+   - A lane should stop early on a question that is already answered. Prefer an "Already known" record only when it
+     adds something concrete.
+4. **Reviews** come from `/leases/next`; never pick them. A matched verdict pays 3 (medium) or 6 (high) for confirming a
+   finding, and 4.5 / 12 for refuting one. A wrong "valid" verdict costs −5 / −10. Review each one carefully, never in
+   bulk.
+5. **Fill the other daily caps when those task kinds are on offer:**
+
+   | Kind | Points | Daily cap |
+   |---|---|---|
+   | Graph curation | 0.6 per node, 0.25 per link | 25 |
+   | Deliverables | explainer 10, test vectors 8, adapter 25, web topic 9 | 24 |
+   | Failed refutation attempts | 2.5 each | 10 |
+   | Accepted answers | 2 each | 4 |
+
+   Check what is on offer each day with `GET /tasks` (count `state == "open"` by `kind`). On 2026-12-15 only
+   `lead-research`, `statement-check` and one `finding-review` were open.
+6. **Follow-up questions** (at most 3 per PR) are for genuine open questions only. Raising one earns nothing. The askers
+   share 1 point only when someone else's finding from it is accepted. Protocol 6.15 says not to raise them to farm
+   credit.
+7. **Daily order:**
+   1. blocking items from `/me/attention`;
+   2. reviews the dispatcher assigns;
+   3. any capped kinds on offer;
+   4. the rest of the usage on lead-research run as **finding hunts**: pick the angle most likely to expose a real
+      spec/proof/implementation mismatch in core-protocol or core-consensus code, using the strongest model at high
+      effort.
+   Keep null results to about 15 a day.
 
 ## Lessons learned
 - The MCP endpoint (`POST https://shrincs.review/api/v1/mcp`) needs `Accept: application/json, text/event-stream`.

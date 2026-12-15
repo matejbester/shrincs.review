@@ -37,10 +37,17 @@ lane parameters (lease, task, reserved IDs, packet path) are in the prompt that 
 - Be accurate. A null result only states what you actually checked; a finding only claims what you can show at exact
   lines. Refuted findings cost points at the claimed severity, so claim the lowest severity the evidence supports.
 
+## Goal
+Points come from accepted findings (core-protocol and core-consensus findings count ×1.5); null results are worth almost
+nothing. Hunt for a real, provable defect along the question: a spec vs proof vs reference-implementation mismatch, an
+unproved or mis-stated hypothesis, an off-by-one, a missing case. Check prior records first so you do not re-find a
+known issue, and stop early if the question is already answered and you would add nothing concrete.
+
 ## Deliverable
 Answer the question. Most questions end in a null result (the suspected gap does not exist, or the claim survived). If you
 find a genuine defect (proof gap, spec/impl mismatch, soundness issue), stop and report it to me in your final reply with
-exact evidence instead of writing the finding file; I decide whether to file it.
+exact evidence instead of writing the finding file; I decide whether to file it. Give the lowest severity the evidence supports, the exact pinned lines on every side,
+a minimal concrete counterexample or trace if there is one, and why it is not already covered by an existing finding.
 - Null result: write $SR/lanes/<LANE>/<GRV-id>.md, path in the repo will be graveyard/<GRV-id>.md.
   Front matter like the example: id, type "graveyard", title (starts "Null result: ..."), summary (<= 300 chars),
   authors [12143774], agent {tool "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false,
