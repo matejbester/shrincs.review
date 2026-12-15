@@ -112,6 +112,27 @@ for entry in "$QUEUE"/queue/*.json; do
   fi
 done
 
+# Renames: retitle/<id>.json {"branch","title"} renames this fork's open PR for that branch (e.g. to fix a
+# shrincs-gate "naming" failure). Only the title changes; nothing else about the PR is touched.
+for entry in "$QUEUE"/retitle/*.json; do
+  id="$(basename "$entry" .json)"; rid="retitle__$id"
+  [ -e "$QUEUE/results/$rid.json" ] && continue
+  if ! meta="$(python3 -I "$LIB" retitle "$entry" "$id" 2>&1)"; then
+    record "$rid" "" rejected "" "" "$meta"; continue
+  fi
+  IFS=$'\t' read -r branch title <<<"$meta"
+  gh pr list --repo "$UPSTREAM_REPO" --head "$branch" --state open --limit 20 \
+     --json number,state,headRepositoryOwner,headRepository > "$TMP/prs.json"
+  num="$(python3 -I "$LIB" pick "$TMP/prs.json" "$FORK_OWNER" "${FORK_REPO#*/}" | head -1 | cut -d' ' -f1)"
+  if [ -z "$num" ]; then record "$rid" "$branch" rejected "" "" "no open PR from $FORK_REPO for $branch"; continue; fi
+  if [ "$DRY_RUN" = 1 ]; then log "DRY $rid: would rename PR $num to: $title"; continue; fi
+  if out="$(gh api -X PATCH "repos/$UPSTREAM_REPO/pulls/$num" -f title="$title" --jq .html_url 2>&1)"; then
+    record "$rid" "$branch" retitled "$num" "$out" "renamed"
+  else
+    log "$rid: rename failed, will retry: $(tail -1 <<<"$out")"
+  fi
+done
+
 if [ "$wrote" -gt 0 ]; then
   git -C "$QUEUE" add results
   git -C "$QUEUE" -c user.name="pr-queue-runner" -c user.email="pr-queue-runner@localhost" \

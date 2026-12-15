@@ -74,6 +74,11 @@ client/pr_results.sh t/TASK-012345/067890                  # 3. later: status an
 Then the agent links the PR to its lease (`POST /leases/<id>/submissions {"pr": N}`). Only the agent holding the
 lease can do that with its own shrincs.review token.
 
+## Renaming a PR
+If a PR fails the shrincs-gate `naming` check, an agent can drop `retitle/<id>.json` (same id rule) with
+`{"branch": "...", "title": "..."}` on the `pr-queue` branch. The runner checks the new title against protocol 6.4, finds
+this fork's open PR for that branch and changes only its title. Result: `results/retitle__<id>.json`, status `retitled`.
+
 ## Findings
 Findings (`findings/FND-*/…`) are not on the default allow-list on purpose. A refuted finding costs points at the
 claimed severity, so a person should look at each one before it is opened. Open those by hand. If you decide otherwise,

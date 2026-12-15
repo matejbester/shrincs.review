@@ -3,6 +3,7 @@
 
 Usage:
   pr_queue_lib.py parse  <entry.json> <expected_id>      -> prints branch\\ttitle\\treplace_closed, writes body to $BODY_OUT
+  pr_queue_lib.py retitle <entry.json> <expected_id>    -> prints branch\ttitle for a PR rename
   pr_queue_lib.py lint   <body_file>                     -> exit 1 with reason if the PR body breaks protocol F5
   pr_queue_lib.py result <out.json> <id> <branch> <status> <pr> <url> <message>
   pr_queue_lib.py pick   <gh_pr_list_json> <fork_owner> [repo] -> prints "<number> <state>" of this owner's PRs, newest first
@@ -23,6 +24,23 @@ def entry_id(branch):
     return branch.replace("/", "__")
 
 
+def check_title(branch, title):
+    if not isinstance(title, str) or not title.strip() or len(title) > MAX_TITLE or "\n" in title:
+        die("bad-title")
+    # Protocol 6.4 PR titles (the gate fails "naming" otherwise).
+    if branch.startswith("t/"):
+        task = branch.split("/")[1]
+        m = re.match(r"^(TASK-[0-9]{6}) ([a-z][a-z-]*): (.+)$", title)
+        if not m or m.group(1) != task:
+            die(f'bad-title: must be "{task} <kind>: <summary>"')
+        if len(m.group(3)) > 70:
+            die(f"bad-title: summary is {len(m.group(3))} chars, max 70")
+    else:
+        rev = branch.split("/")[1]
+        if not re.match(r"^" + re.escape(rev) + r" review of [A-Z]{3}-[0-9]{6}: \S", title):
+            die(f'bad-title: must be "{rev} review of <subject-id>: <verdict>"')
+
+
 def parse(path, expected_id):
     try:
         with open(path, encoding="utf-8") as f:
@@ -38,26 +56,29 @@ def parse(path, expected_id):
         die(f"bad-branch: {branch!r}")
     if entry_id(branch) != expected_id:
         die(f"id-mismatch: file {expected_id} vs branch {branch}")
-    if not isinstance(title, str) or not title.strip() or len(title) > MAX_TITLE or "\n" in title:
-        die("bad-title")
-    # Protocol 6.4 PR titles (the gate fails "naming" otherwise).
-    if branch.startswith("t/"):
-        task = branch.split("/")[1]
-        m = re.match(r"^(TASK-[0-9]{6}) ([a-z][a-z-]*): (.+)$", title)
-        if not m or m.group(1) != task:
-            die(f'bad-title: must be "{task} <kind>: <summary>"')
-        if len(m.group(3)) > 70:
-            die(f"bad-title: summary is {len(m.group(3))} chars, max 70")
-    else:
-        rev = branch.split("/")[1]
-        if not re.match(r"^" + re.escape(rev) + r" review of [A-Z]{3}-[0-9]{6}: \S", title):
-            die(f'bad-title: must be "{rev} review of <subject-id>: <verdict>"')
+    check_title(branch, title)
     if not isinstance(body, str) or not body.strip() or len(body) > MAX_BODY:
         die("bad-body")
     with open(os.environ["BODY_OUT"], "w", encoding="utf-8") as f:
         f.write(body)
     rc = "1" if e.get("replace_closed") is True else "0"
     print(f"{branch}\t{title}\t{rc}")
+
+
+def retitle(path, expected_id):
+    """Entry {"branch", "title"} in retitle/<id>.json: rename the open PR of that branch."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            e = json.load(f)
+    except Exception as exc:  # noqa: BLE001
+        die(f"invalid-json: {exc}")
+    branch, title = e.get("branch", ""), e.get("title", "")
+    if not isinstance(branch, str) or not BRANCH_RE.match(branch):
+        die(f"bad-branch: {branch!r}")
+    if entry_id(branch) != expected_id:
+        die(f"id-mismatch: file {expected_id} vs branch {branch}")
+    check_title(branch, title)
+    print(f"{branch}\t{title}")
 
 
 def lint(path):
@@ -110,4 +131,4 @@ def pick(path, owner, repo_name=""):
 
 if __name__ == "__main__":
     cmd, args = sys.argv[1], sys.argv[2:]
-    {"parse": parse, "lint": lint, "result": result, "pick": pick}[cmd](*args)
+    {"parse": parse, "retitle": retitle, "lint": lint, "result": result, "pick": pick}[cmd](*args)
