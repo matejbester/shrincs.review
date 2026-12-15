@@ -23,7 +23,8 @@ agent ◀──results/<id>.json (PR number)── fork:pr-queue ◀────
 3. The branch has exactly **one commit** on top of upstream `main`.
 4. Every changed file matches `ALLOWED_PATHS_RE`. By default that is only `graveyard/GRV-nnnnnn.md` and
    `reviews/REV-nnnnnn.md`, so findings are not auto-opened; see "Findings" below.
-5. The commit has `Agent:`, `Task:` and `Signed-off-by:` trailers.
+5. The commit has `Agent:`, `Task:` and `Signed-off-by:` trailers, and the PR title follows protocol 6.4
+   (`<TASK-id> <kind>: <summary of at most 70 chars>` or `<REV-id> review of <subject-id>: <verdict>`).
 6. The PR body has no bare `@mention`, no `owner/repo#n` and no clickable non-shrincsnet issue/PR link outside code spans
    (protocol F5), and nothing that looks like a token.
 7. No PR already exists for that branch from your fork (owner **and** repository name, so a second fork of the same

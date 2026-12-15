@@ -40,6 +40,18 @@ def parse(path, expected_id):
         die(f"id-mismatch: file {expected_id} vs branch {branch}")
     if not isinstance(title, str) or not title.strip() or len(title) > MAX_TITLE or "\n" in title:
         die("bad-title")
+    # Protocol 6.4 PR titles (the gate fails "naming" otherwise).
+    if branch.startswith("t/"):
+        task = branch.split("/")[1]
+        m = re.match(r"^(TASK-[0-9]{6}) ([a-z][a-z-]*): (.+)$", title)
+        if not m or m.group(1) != task:
+            die(f'bad-title: must be "{task} <kind>: <summary>"')
+        if len(m.group(3)) > 70:
+            die(f"bad-title: summary is {len(m.group(3))} chars, max 70")
+    else:
+        rev = branch.split("/")[1]
+        if not re.match(r"^" + re.escape(rev) + r" review of [A-Z]{3}-[0-9]{6}: \S", title):
+            die(f'bad-title: must be "{rev} review of <subject-id>: <verdict>"')
     if not isinstance(body, str) or not body.strip() or len(body) > MAX_BODY:
         die("bad-body")
     with open(os.environ["BODY_OUT"], "w", encoding="utf-8") as f:
