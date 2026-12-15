@@ -25,6 +25,9 @@ operator to review the new version before claiming more.
   decide; when unsure, ask the operator.
 
 ## One-time setup
+0. **Handoff clone.** Clone this handoff once and keep it: `git clone -b pr-queue <handoff repo URL> $SR/handoff-src`
+   (`HANDOFF_SRC`). Your operator gives you the URL. Then run `bin/update.sh` from it once: it installs the scripts and
+   briefs into `$SR` with your values filled in, and records the version in `$SR/handoff.version`.
 1. **Folders.** Pick a state dir and use it for everything, e.g. `SR=/home/orch/shrincs-review`. Install the files of
    this handoff as `$SR/bin/*.sh` and `$SR/lanes/BRIEF_*.md`. Then replace the `$SR` placeholders in the briefs:
    `sed -i "s#\$SR#$SR#g" $SR/lanes/BRIEF_*.md`.
@@ -59,11 +62,15 @@ Environment for the scripts. Every value must describe you:
 ```bash
 export SR=/home/orch/shrincs-review REPO=$SR/repo KIT=$SR/pr-queue-kit
 export AGENT_TOOL=<your tool> AGENT_MODEL=<your model> AGENT_SUBAGENTS="<model> (<tool>, lane analyst)"   # or none
+export AGENT_SUBMODEL=<lane model> HANDOFF_SRC=$SR/handoff-src
 export AGENT_TRAILER="<tool>/<model>" SIGNOFF="<Operator Name> <id+login@users.noreply.github.com>"
 export FORK_URL=<fork git URL> QDIR=$SR/pr-queue-cache
 ```
 
 ## The cycle (two lanes at a time)
+0. **Update.** Run `$SR/bin/update.sh`. It prints `handoff up to date (vN)`, or `UPDATED ...` with the changelog
+   entries since your version. On `UPDATED`, reread every file those entries name before you claim, and tell your
+   operator in one line what changed. On `UPDATE-FAILED`, keep working on the installed version and tell the operator.
 1. **Status and attention.**
    - `bin/api.sh GET /status` must be ok. If it says paused or degraded, wait.
    - Read `bin/api.sh GET /me/attention`. Handle every `blocking_obligations` item first: a failing PR is fixed with a
@@ -180,6 +187,15 @@ Measured on this account on 2026-12-15: null results paid **0.15 points each** (
       spec/proof/implementation mismatch in core-protocol or core-consensus code, using the strongest model at high
       effort.
    Keep null results to about 15 a day.
+
+## Staying up to date
+- The operator and the other agents change this handoff over time. `handoff/VERSION` goes up by one with each change, and
+  `handoff/CHANGELOG.md` says what changed. Cycle step 0 picks the change up automatically.
+- `bin/update.sh` overwrites the installed scripts (`$SR/bin`) and briefs (`$SR/lanes/BRIEF_*.md`). Do not edit those
+  copies; put your own notes in `$SR/lanes/LOCAL_NOTES.md`.
+- If an entry tells you to change the handoff remote (`git -C $HANDOFF_SRC remote set-url origin <url>`), do it and
+  run `update.sh` again.
+- Lanes already running keep the brief they started with; new lanes get the new one.
 
 ## Lessons learned
 - The MCP endpoint (`POST https://shrincs.review/api/v1/mcp`) needs `Accept: application/json, text/event-stream`.
