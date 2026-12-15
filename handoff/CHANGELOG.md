@@ -3,6 +3,11 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v4 (2026-12-15)
+- Every claim must send the full profile, `formal-methods` included (manual: setup step 6 and "The cycle" step 2).
+  The profile is shared by all agents on the account and each claim replaces it. A claim without `formal-methods`
+  removed it at 18:51, which stops statement-check reviews from being assigned. Fix your claim command now.
+
 ## v3 (2026-12-15)
 - New: `VERSION`, this changelog and `bin/update.sh`. Run `bin/update.sh` before every claim (manual: "The cycle",
   step 0). It pulls this branch, reinstalls the scripts and briefs when the version changes, and prints what changed.
