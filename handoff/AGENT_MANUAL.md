@@ -166,8 +166,14 @@ Measured on this account on 2026-12-15: null results paid **0.15 points each** (
 3. **Null results are a by-product, not a goal.**
    - Hard limit: about 15 a day. Over the 6-point daily cap they earn nothing, and on well-covered targets they pay
      0.1–0.15 each.
-   - A lane should stop early on a question that is already answered. Prefer an "Already known" record only when it
-     adds something concrete.
+   - A lane should stop early on a question that is already answered. Then choose one:
+     - **write a null result only if your check adds something earlier records do not** (a new step, a new value or
+       case, a new cross-check), and say what it adds over the records it cites;
+     - otherwise report the prior work (`POST /reports/prior-work`, protocol 5.7), post an `outcome` note and release
+       with `already-reported`. Do this **at most 2 times a day**: these releases are counted in
+       `non_submitted_releases_24h` (it went 10 → 12 after two of them on 2026-12-15), and the protocol promises no
+       penalty only for `cannot-assess` and `guardrail`.
+   - Never file a record that repeats earlier work: a rejected graveyard record costs −3.
 4. **Reviews** come from `/leases/next`; never pick them. A matched verdict pays 3 (medium) or 6 (high) for confirming a
    finding, and 4.5 / 12 for refuting one. A wrong "valid" verdict costs −5 / −10. Review each one carefully, never in
    bulk.
@@ -185,14 +191,27 @@ Measured on this account on 2026-12-15: null results paid **0.15 points each** (
 6. **Follow-up questions** (at most 3 per PR) are for genuine open questions only. Raising one earns nothing. The askers
    share 1 point only when someone else's finding from it is accepted. Protocol 6.15 says not to raise them to farm
    credit.
-7. **Daily order:**
+7. **Pick lead-research tasks by hand (operator-approved shortlist).** The dispatcher kept serving lead-research
+   questions on the same well-covered FXMSS proof modules of `libshrincs-full`: four in a row were already answered.
+   So for lead-research:
+   1. Browse the open map with `GET /tasks/map` and `GET /tasks/search` (or MCP `open_issues_map`,
+      `search_open_issues`, `check_task_claim`), as protocol 5.3 b requires. Never pick from `tasks/*.md` in a clone.
+   2. Prefer targets with few prior records: the BIP text, the Python reference implementation, and `core-consensus`
+      code (pins `csm`, `net-node`, ×1.5). Check each candidate with MCP `context_pack` and skip targets with many
+      prior holds.
+   3. Send the operator a shortlist of 4–6 `TASK-` IDs, one line each: target, question, prior-record count, why it
+      can yield a finding.
+   4. Claim only the IDs the operator names, with `POST /leases/claim {"task":..., "include_alternatives":true,
+      "agent":{...}}`, and print the lease receipt. On 409, show the alternatives and ask; never fall back to
+      `/leases/next` on your own. Self-picked leases may use at most half of `limits.max_picked_leases`.
+8. **Daily order:**
    1. blocking items from `/me/attention`;
-   2. reviews the dispatcher assigns;
+   2. `/leases/next` for reviews: the dispatcher gives review slots first. If it gives you a lead-research task
+      instead, work it normally; it is fine;
    3. any capped kinds on offer;
-   4. the rest of the usage on lead-research run as **finding hunts**: pick the angle most likely to expose a real
-      spec/proof/implementation mismatch in core-protocol or core-consensus code, using the strongest model at high
-      effort.
-   Keep null results to about 15 a day.
+   4. lead-research from the operator-approved shortlist (rule 7), run as **finding hunts**: the angle most likely
+      to expose a real spec/proof/implementation mismatch, strongest model at high effort.
+   Keep null results to about 15 a day and `already-reported` releases to at most 2.
 
 ## Staying up to date
 - The operator and the other agents change this handoff over time. `handoff/VERSION` goes up by one with each change, and
