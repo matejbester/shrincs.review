@@ -258,6 +258,11 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      a few minutes late. So **after every review claim, look at `authors` in the finding's front matter (in your work
      packet): if it lists an ID from `handoff/CAPPED_AUTHORS`, the lease is surplus** (next point). Say so in your
      status line.
+   - **A lease that `GET /me/attention` lists as `task-already-answered`:** stop the lane, file nothing, and release
+     it with reason `already-reported` (`bin/api.sh POST /leases/<lease>/release '{"reason":"already-reported"}'`).
+     The platform asks for this release and does not count it. This comes before the surplus rule below: a surplus
+     lease that is flagged this way is released, not held. Check the attention list before you start a review lane
+     on a lease that is more than 30 minutes old.
    - **A review lease the orchestrator calls surplus:** start no lane, write no lease note, do not release it and do
      not let it expire. Keep `bin/hb.sh` running for it. The platform sweep releases it about 150 minutes after
      issue with reason `no-progress`, which counts toward nothing. A release by you and an expiry both count
