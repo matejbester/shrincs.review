@@ -3,6 +3,14 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v18 (2026-12-16)
+- **Correction to v17:** each session has its own five-hour usage allowance (operator). Finding sessions run two
+  lanes in parallel again.
+- **New `bin/new_targets.sh`:** prints `NEW <path>` for a campaign or pin not seen before. Run it at the start of
+  every hunt round; a new target outranks everything else.
+- **Roles:** findings per pin as of 2026-12-16 (fewest and most mined), the least-covered pins for F3, and the class
+  of low findings that was accepted on the fork (wiring omissions).
+
 ## v17 (2026-12-16)
 - **Roles F: one hunt lane at a time** (manual, "Steps 2 and 3 for roles F1 to F4"). All sessions share one five-hour
   usage allowance; R, F1 and F2 used it up in under three hours and three claimed leases expired.

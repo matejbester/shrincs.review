@@ -102,8 +102,12 @@ The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; th
 - **F3, spec and reference.** The BIP text (`bip`, `bip-src`, `bip-pr`), the Python reference implementation
   (`bip-impl`), the official vectors (`bip-vectors`) and the libshrincs C code (`libshrincs`, `libshrincs-full`,
   `libshrincs-hgrind`). Look where two of them must agree and do not, and for wording that lets two implementations
-  disagree on validity. This is the most crowded area: read the prior records before every hunt. Leave the Rocq and
-  Lean proof files to lead-research.
+  disagree on validity. `bip` and `bip-impl` are crowded: read the prior records before every hunt. Start with the
+  pins that have the fewest findings (2026-12-16): `libshrincs-hgrind` 7 (a ten-file change of the H_grind padding
+  from 4 to 8 bytes across C code, proofs, hashes and KAT vectors: check that every one of them was changed the same
+  way), `libshrincs-tutorial` 12, `bip-vectors` 27, then `libshrincs-full` 46. Do not try to re-prove theorems; what
+  was accepted here are disagreements between the C code, the vectors, the proof scripts and the text, a proof-audit
+  script that misses cases, and a public header that does not compile on a supported compiler.
 - **F4, third-party implementations.** Every pin in the `auxiliary-apps` stratum of `policy/strata.yaml` (×0.75;
   only `net-explorer` is inventory at ×0.35, skip it): `famB-c`, `famB-cpp`, `famB-rs`, `famB-ledger`, `famB-lock`,
   `famB-simplicity`, `famB-spec`, `famC-hashsig`, `famC-quip`, `impl-gsr`, `impl-appliedpqc`, `impl-yuvadm`,
@@ -124,6 +128,22 @@ The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; th
     with the pins that have the fewest findings, and apply the two classes above to each.
   - Give every lane different pins, and list the pins already covered in `$SR/lanes/LOCAL_NOTES.md`, so no code is
     read twice.
+
+**Findings per pin on main, 2026-12-16 10:43 UTC** (count; "today" = filed since about 00:00 UTC):
+- fewest, spec and reference (×1.5): `libshrincs-hgrind` 7, `libshrincs-tutorial` 12, `bip-vectors` 27, `sa-lean-2` 28,
+  `libshrincs-full` 46 (19 today);
+- fewest, libraries and ecosystem (×0.75): `bdk-hashcover-miniscript` 15 (all today), `rel-ff` 22, `rel-golf` 23,
+  `famB-lock` 26, `famB-simplicity` 29, `bdk-hashcover` 34 (all today), `impl-chialisp` 37, `rel-camus` 38,
+  `famB-ledger` 46, `impl-yuvadm` 50, `impl-gsr` 53;
+- most mined: `net-node` 594, `bip` 376, `net-wallet` 288, `bip-impl` 215, `net-miniscript` 207;
+- where others filed today: the bdk-hashcover campaign 49, `net-node` 22, `net-wallet` 20, `libshrincs-full` 19,
+  `libshrincs` 13, `bip` 11.
+
+**Lows accepted on the fork (F1, F2) on 2026-12-15 were wiring omissions:** a place that handles Taproot script
+flags, deployments or signature checks and was not extended for HashCover (the kernel library API, the PSBT and
+SignTransaction flag sets, the dummy signature checker used for size estimates, the getblocktemplate rules array, fee
+bumping). To hunt this class, list every place that names the Taproot flag, deployment or checker and check each one
+for its HashCover counterpart; skip the ones already filed.
 
 In every area the defect must be in SHRINCS text or code, or in what the SHRINCS work added or changed. A defect in
 untouched upstream Bitcoin Core code, the generic C++ wallet or the desktop GUI is weighted 0.05 and pays about
@@ -156,7 +176,7 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    - run `bin/grab_slot.sh $SR/claim.json 50` **in the background, always**: start it again the moment it ends,
      before you do anything else, also while lanes are running. Use 50 minutes, not 9: every restart is a model turn
      that rereads your whole context, and with 9 minutes an idle hour cost seven turns. On 2026-12-16 this session
-     used up the account's five-hour usage window in 2.5 hours and three leases expired unworked;
+     used up its own five-hour usage allowance in 2.5 hours and three leases expired unworked;
    - it reads the public queue about every 10 seconds. A **new** digest task ("Synthesize Knowledge Web digest …",
      its DIG file not yet on main) is claimed by ID. A **refresh** of an existing digest is never claimed: digest
      points go to the record's `authors`, the gate forbids changing them, so a refresh pays the original author and
@@ -192,10 +212,12 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    - `bin/slots.sh` shows what is open right now; `bin/wait_slot.sh` waits without claiming.
 
 ### Steps 2 and 3 for roles F1 to F4 (finding hunts)
-2. **Hunt first, claim last.** Run **one hunt lane at a time** (since v17), a subagent with `BRIEF_find.md` and a time
-   box of 60 to 90 minutes, each on a different part of your area. All sessions share one five-hour usage allowance:
-   on 2026-12-16 three sessions with two lanes each used it up in under three hours, and claimed reviews expired
-   unworked. Start a second lane in parallel only when the operator says there is usage to spare. No lease is needed while you read pinned sources: the
+2. **Hunt first, claim last.** First run `bin/new_targets.sh`. A `NEW` line is a campaign or pin nobody has mined
+   yet, and it outranks everything else: tell the operator in one line and hunt it at once, whatever your role.
+   Otherwise start two hunt lanes in parallel on different parts of your area, each a subagent with `BRIEF_find.md`
+   and a time box of 60 to 90 minutes. Each session has its own five-hour usage allowance (v17 said the sessions
+   share one; that was wrong). When yours runs out, the session stops until the reset, so ship a finding that has
+   passed the gate before you start new lanes. No lease is needed while you read pinned sources: the
    unsolicited-finding lease is short (4 hours) and exists for submitting, so you claim it only when a finding has
    passed the gate and nothing is ever released.
    - Give each lane: lane dir, the sub-area (files and the invariant family to test), the pin ids and commits, and
