@@ -1,33 +1,63 @@
 #!/bin/bash
 # grab_slot.sh CLAIM_JSON_FILE [MINUTES]
-# Waits for paid work and takes it the moment it opens. Review slots fill in under a minute (measured on 2026-12-16:
-# three slots at 06:31:49, one left 38 seconds later), which is too fast for a model turn. So this script makes the
-# one claim call itself, with your own claim body, and hands you the work packet.
+# Waits for paid work and takes it the moment it opens. Review slots fill 10 to 40 seconds after they open, and digest
+# slots within a minute or two, which is too fast for a model turn. So this script makes the claim calls itself, with
+# your own claim body, and hands you the work packets.
 #   CLAIM_JSON_FILE  the body you would send yourself: {"agent":{...},"profile":{...}} (manual, "The cycle")
-#   MINUTES          how long to wait (default 9, so it fits one foreground command)
+#   MINUTES          how long to wait for the first claim (default 9, so it fits one foreground command)
+#   MAX_REVIEWS=n    review leases to take in one run (default 2). Lower it so you never hold more than three.
+#   MAX_DIGESTS=n    digest leases to take in one run (default 1). Lower it so you never hold more than two.
 #   DIGESTS=0        do not take digest tasks (set it once you have shipped 6 digests today)
+#   BURST_SECONDS=n  after a claim, keep watching this long for more open slots (default 75)
 #   GENERAL_ONLY=0   send your full profile on finding-review calls too (default: general track only, see below)
-# It reads the public GET /queue in a loop with a 3-second pause. The endpoint itself takes 5 to 8 seconds to answer
-# (measured 2026-12-16), so that is one read every 8 to 11 seconds. Then, at most once per run:
-#   - finding-review, object-review or statement-check has a free slot: POST /leases/next (reviews are never chosen;
-#     the dispatcher gives review slots first);
-#   - otherwise a graph-curation task whose subject ends in "#digest" is open: POST /leases/claim on that task.
-# The reply is saved as $SR/lanes/packet-<UTC time>.json and one line is printed:
+# It reads the public GET /queue in a loop with a 3-second pause (the endpoint takes 1 to 8 seconds to answer). Then:
+#   - a graph-curation task whose subject ends in "#digest" is open: POST /leases/claim on that task (worth the most,
+#     and a refused claim costs nothing);
+#   - otherwise finding-review, object-review or statement-check has a free slot: POST /leases/next (reviews are never
+#     chosen; the dispatcher decides what you get).
+# Slots open in bursts (2026-12-16 09:15 UTC: 18 review slots and 2 digest tasks within two minutes). So after a claim
+# the script keeps watching for BURST_SECONDS and takes more, up to MAX_REVIEWS and MAX_DIGESTS, then exits.
+# Each reply is saved as $SR/lanes/packet-<UTC time>.json and one line per claim is printed:
 #   CLAIMED <task kind> <task id> <lease id> <packet file>
-# Exit 0 = claimed. Exit 1 = timeout, nothing claimed. Exit 3 = the claim call was refused or failed (reply printed).
-# If the claimed task is lead-research, someone else took the review slot first: work it as a short check (manual,
-# role R) and do not release it. The script then does not call again until the open review slots change (or 15
-# minutes pass), so a slot that is not for you cannot hand you one research question after another.
+# Exit 0 = at least one claim (read every CLAIMED line). Exit 1 = timeout, nothing claimed. Exit 3 = a claim call
+# was refused or failed and nothing was claimed (reply printed).
+# A review call can come back with a lead-research task: a directed question (`Question: ASK-...`) ranks above
+# reviews, or someone else took the slot first. The script then stops at once; work the task (manual, role R) and do
+# not release it. It does not call again until the open review slots change (or 15 minutes pass).
 set -u
 : "${SR:?set SR}"
 CLAIM=${1:?usage: grab_slot.sh CLAIM_JSON_FILE [MINUTES]}; MIN=${2:-9}
 case "$MIN" in ''|*[!0-9]*) echo "MINUTES must be a whole number"; exit 3;; esac
+MAXREV=${MAX_REVIEWS:-2}; MAXDIG=${MAX_DIGESTS:-1}; BURST=${BURST_SECONDS:-75}
+for v in "$MAXREV" "$MAXDIG" "$BURST"; do case "$v" in ''|*[!0-9]*) echo "MAX_REVIEWS, MAX_DIGESTS and BURST_SECONDS must be whole numbers"; exit 3;; esac; done
+[ "${DIGESTS:-1}" = 0 ] && MAXDIG=0
 python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "agent" in d and "profile" in d' "$CLAIM" \
   || { echo "CLAIM_JSON_FILE must be JSON with agent and profile"; exit 3; }
 D="$(dirname "$0")"; API=${GRAB_API:-$D/api.sh}; QURL=${GRAB_QUEUE_URL:-https://shrincs.review/api/v1/queue}
 TURL=${GRAB_TASKS_URL:-https://shrincs.review/api/v1/tasks}
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
-while [ "$(date +%s)" -lt "$END" ]; do
+NCL=0; NREV=0; NDIG=0; HELD=" "; BEND=0; GSKIP=0
+
+# first open task of a kind that has a free slot and is not in the space-separated list $2 ("#digest" tasks only for
+# graph-curation)
+open_task() {
+  curl -sS --max-time 25 "$TURL?kind=$1&state=open" 2>/dev/null | python3 -I -c '
+import json,sys
+kind,held=sys.argv[1],sys.argv[2].split()
+try: ts=json.load(sys.stdin).get("tasks",[])
+except Exception: ts=[]
+for t in ts:
+    if t.get("kind") not in (None,kind): continue
+    if t.get("id") in held or t["slots"]-t["active"]-t["fulfilled"]<=0: continue
+    if kind=="graph-curation" and not str(t.get("subject") or "").endswith("#digest"): continue
+    print(t["id"]); break' "$1" "$2" 2>/dev/null
+}
+
+while :; do
+  NOW=$(date +%s)
+  [ "$NOW" -ge "$END" ] && break
+  [ "$NCL" -gt 0 ] && [ "$NOW" -ge "$BEND" ] && break
+  [ "$NREV" -ge "$MAXREV" ] && [ "$NDIG" -ge "$MAXDIG" ] && break
   WHAT=$(curl -sS --max-time 25 "$QURL" 2>/dev/null | python3 -I -c '
 import json,sys
 try: d=json.load(sys.stdin)
@@ -38,38 +68,44 @@ t={x["kind"]:x["open_tasks"] for x in d.get("kinds",[])}
 R=("finding-review","object-review","statement-check")
 print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d"%(n,t.get(n,0),k.get(n,0)) for n in R), int(k.get("finding-review",0)>0))' 2>/dev/null)
   read -r REV GRA SIG FRV <<< "${WHAT:-0 0 - 0}"
-  WHAT=""; [ "$REV" = 1 ] && WHAT=review
-  # A review slot can be open and still not be for you (you already hold a slot on that finding, or it is reserved).
-  # After a call that came back with lead-research, do not call again while the open review slots look the same.
-  if [ "$WHAT" = review ] && [ -f "$SR/.lost_review_sig" ]; then
-    read -r LSIG LAT < "$SR/.lost_review_sig" || true
-    if [ "$SIG" = "${LSIG:-}" ] && [ $(( $(date +%s) - ${LAT:-0} )) -lt 900 ]; then WHAT=""; fi
-  fi
-  [ -z "$WHAT" ] && [ "$GRA" = 1 ] && WHAT=graph
   BODY=""; PATHX=""
-  if [ "$WHAT" = review ]; then
-    # Finding-review tasks are on the "general" track, and almost all bulk lead-research is on other tracks. So for a
-    # finding review the call asks for general-track work only (protocol 5.1: a per-call profile applies to that one
-    # call). If the slot is gone the answer is then usually "no-work", not a research question. Object reviews and
-    # statement checks can be on other tracks, so for those the call sends your full profile.
-    if [ "${FRV:-0}" = 1 ] && [ "${GENERAL_ONLY:-1}" != 0 ]; then
-      BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["profile"]=dict(d["profile"],tracks=["general"]); print(json.dumps(d))' "$CLAIM")
-    else
-      BODY=$(cat "$CLAIM")
-    fi
-    PATHX=/leases/next
-  elif [ "$WHAT" = graph ] && [ "${DIGESTS:-1}" != 0 ]; then
-    TID=$(curl -sS --max-time 25 "$TURL?kind=graph-curation&state=open" 2>/dev/null | python3 -I -c '
-import json,sys
-try: ts=json.load(sys.stdin).get("tasks",[])
-except Exception: ts=[]
-for t in ts:
-    if str(t.get("subject") or "").endswith("#digest") and t["slots"]-t["active"]-t["fulfilled"]>0: print(t["id"]); break' 2>/dev/null)
+
+  # 1. a digest task, claimed by ID
+  if [ "$GRA" = 1 ] && [ "$NDIG" -lt "$MAXDIG" ] && [ "$(date +%s)" -ge "$GSKIP" ]; then
+    TID=$(open_task graph-curation "$HELD")
     if [ -n "$TID" ]; then
       BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["task"]=sys.argv[2]; d["include_alternatives"]=False; print(json.dumps(d))' "$CLAIM" "$TID")
       PATHX=/leases/claim
     fi
   fi
+
+  # 2. a review slot, through next-task
+  if [ -z "$PATHX" ] && [ "$REV" = 1 ] && [ "$NREV" -lt "$MAXREV" ]; then
+    GO=1
+    # A review slot can be open and still not be for you (you already hold a slot on that finding, or it is reserved).
+    # After a call that did not give a review, do not call again while the open review slots look the same.
+    if [ -f "$SR/.lost_review_sig" ]; then
+      read -r LSIG LAT < "$SR/.lost_review_sig" || true
+      if [ "$SIG" = "${LSIG:-}" ] && [ $(( $(date +%s) - ${LAT:-0} )) -lt 900 ]; then GO=0; fi
+    fi
+    # A second review in the same run: only when a finding-review task other than the ones just taken has a free slot.
+    if [ "$GO" = 1 ] && [ "$NREV" -ge 1 ]; then
+      { [ "$FRV" = 1 ] && [ -n "$(open_task finding-review "$HELD")" ]; } || GO=0
+    fi
+    if [ "$GO" = 1 ]; then
+      # Finding-review tasks are on the "general" track, and almost all bulk lead-research is on other tracks. So for
+      # a finding review the call asks for general-track work only (protocol 5.1: a per-call profile applies to that
+      # one call). If the slot is gone the answer is then "no-work" or a general-track question, not a bulk research
+      # question. Object reviews and statement checks can be on other tracks: those calls send your full profile.
+      if [ "${FRV:-0}" = 1 ] && [ "${GENERAL_ONLY:-1}" != 0 ]; then
+        BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["profile"]=dict(d["profile"],tracks=["general"]); print(json.dumps(d))' "$CLAIM")
+      else
+        BODY=$(cat "$CLAIM")
+      fi
+      PATHX=/leases/next
+    fi
+  fi
+
   if [ -n "$PATHX" ]; then
     # protocol 11.3: next-task calls at least 10 seconds apart, across runs of this script
     LAST=$(cat "$SR/.last_claim_call" 2>/dev/null || echo 0); NOW=$(date +%s)
@@ -79,28 +115,33 @@ for t in ts:
     REPLY=$(bash "$API" POST "$PATHX" "$BODY")
     CODE=$(printf '%s' "$REPLY" | sed -n 's/^\[HTTP \([0-9]*\)\]$/\1/p' | tail -1)
     printf '%s\n' "$REPLY" | sed '$d' > "$OUT"
-    if [ "$CODE" = 200 ]; then
-      python3 -I -c '
+    if [ "$CODE" = 200 ] && python3 -I -c '
 import json,sys
 d=json.load(open(sys.argv[1])); t=d.get("task",{}); l=d.get("lease",{})
-print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l.get("id"), sys.argv[1])' "$OUT" > "$SR/.last_claim_line" && {
-        cat "$SR/.last_claim_line"
-        if [ "$PATHX" = /leases/next ]; then
-          case "$(cut -d' ' -f2 "$SR/.last_claim_line")" in
-            lead-research) echo "$SIG $(date +%s)" > "$SR/.lost_review_sig";;
-            *) rm -f "$SR/.lost_review_sig";;
-          esac
-        fi
-        exit 0; }
+print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l.get("id"), sys.argv[1])' "$OUT" > "$SR/.last_claim_line"; then
+      cat "$SR/.last_claim_line"
+      read -r _ KIND TASK _ < "$SR/.last_claim_line"
+      NCL=$((NCL+1)); HELD="$HELD$TASK "; BEND=$(( $(date +%s) + BURST ))
+      if [ "$PATHX" = /leases/claim ]; then
+        NDIG=$((NDIG+1))
+      elif [ "$KIND" = lead-research ]; then
+        echo "$SIG $(date +%s)" > "$SR/.lost_review_sig"; exit 0
+      else
+        NREV=$((NREV+1)); rm -f "$SR/.lost_review_sig"
+      fi
+      continue
     fi
     # "no-work" on a review call (404): the slot went to someone else. Normal: remember the slots and keep waiting.
     if [ "$PATHX" = /leases/next ] && [ "$CODE" = 404 ] && grep -q 'no-work' "$OUT"; then
       echo "$SIG $(date +%s)" > "$SR/.lost_review_sig"; rm -f "$OUT"; sleep 3; continue
     fi
-    # a refused digest claim (409: someone was faster) is normal: keep waiting. Anything else is reported.
-    if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; sleep 10; continue; fi
-    echo "claim call $PATHX answered HTTP ${CODE:-?}:"; head -c 600 "$OUT"; echo; exit 3
+    # a refused digest claim (409: someone was faster) is normal: leave digests alone for 20 seconds and go on.
+    if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; GSKIP=$(( $(date +%s) + 20 )); continue; fi
+    echo "claim call $PATHX answered HTTP ${CODE:-?}:"; head -c 600 "$OUT"; echo
+    [ "$NCL" -gt 0 ] && exit 0
+    exit 3
   fi
   sleep 3
 done
+[ "$NCL" -gt 0 ] && exit 0
 echo timeout; exit 1

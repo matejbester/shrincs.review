@@ -3,6 +3,16 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v14 (2026-12-16)
+- `bin/grab_slot.sh` takes several slots per run. At 09:15 UTC 18 review slots and 2 digest tasks opened within two
+  minutes and we got one review. Now: digest first (claimed by ID), then reviews; after a claim it watches 75 more
+  seconds; default up to 2 reviews and 1 digest per run (`MAX_REVIEWS`, `MAX_DIGESTS`). It prints one `CLAIMED` line
+  per claim, so read them all.
+- Role R, manual "Steps 2 and 3", rewritten: keep the script running in the background at all times; work digests
+  first; what an `ASK` question is (it ranks above reviews and pays 2 points when accepted).
+- A second review in one run is asked for only when another finding has a free slot, so it cannot hand you a question
+  for a finding you already hold.
+
 ## v13 (2026-12-16)
 - **Digest refresh** (`BRIEF_digest.md`, new step 6): a refresh edits a record someone else wrote. Keep `id`,
   `created`, `authors`, `task`, `lease`, `stratum` (and `kind`, `subject`, `follow_ups`, `promoted_to_finding`,
