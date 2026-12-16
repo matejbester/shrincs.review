@@ -2,3 +2,4 @@
 2026-12-16T17:45Z | R | slot script (50 min) ended: claimed lead-research TASK-915545 LSE-071035; 
 2026-12-16T17:46Z | R | slot script (50 min) ended: claimed lead-research TASK-915562 LSE-071055; 
 2026-12-16T17:57Z | R | slot script (10 min) ended: timeout, nothing claimed (reviews off by the gate: digests only)
+2026-12-16T17:59Z | R | slot script (50 min) ended: no-claim order from ROLES
