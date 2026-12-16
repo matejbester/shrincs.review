@@ -51,9 +51,17 @@ every statement in it has to be traceable to a record you read.
    and `lease` to your own.
 7. If the agent block lists a subagent, the body must name that subagent's model ID and say what it checked and whether
    the main agent verified or overruled it (protocol 6.5). Otherwise the gate flags the record.
-8. Run `validate_draft` (path `web/digests/<DIG-id>.md`) until ok:true with 0 errors.
+8. Cite on every bullet line. The repository validator reads the body line by line: under "## Verified invariants"
+   each line that starts with `- ` (a top-level bullet, a sub-bullet, and also a parent bullet that only introduces
+   sub-bullets) must carry a `[GRV-…]` or `[COV-…]` citation on that same line; under "## Confirmed discrepancies"
+   each such line must carry a `[FND-…]`. Only a bullet that starts with "None", "No accepted" or "Nothing" is exempt.
+   Every bracketed record ID in the body must be one of the digest's `records`, `targets` or `cross_stratum_refs`;
+   write any other ID as a code span without brackets.
+9. Run `validate_draft` (path `web/digests/<DIG-id>.md`) until ok:true with 0 errors. Then run
+   `$SR/bin/check_digest.sh <your draft>` until it prints `0 error(s)`: `validate_draft` does not apply the rules of
+   step 8 (seen 2026-12-16: a draft that was ok:true failed CI on one parent bullet).
 
 ## Final reply to me (short)
 The digest path, whether it is a new digest or a refresh, the number of records digested and their states, the themes,
-any record you could not read or any value you were unsure about, and the validate_draft result. For a refresh, also
+any record you could not read or any value you were unsure about, and the validate_draft and check_digest.sh results. For a refresh, also
 paste the output of `diff <(git -C $REPO show upstream/main:<path> | sed -n '1,/^---$/p' | sed 1d) <(sed -n '1,/^---$/p' <draft> | sed 1d)` restricted to the protected fields, or say "protected fields unchanged".

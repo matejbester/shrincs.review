@@ -3,6 +3,20 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v21 (2026-12-16)
+- **New `bin/check_digest.sh <DIG file>`: run it before a digest is queued** (manual, role R, step 3;
+  `BRIEF_digest.md` steps 8 and 9). The repository validator wants a `[GRV-…]` or `[COV-…]` citation on every bullet
+  line under "Verified invariants" (a `[FND-…]` under "Confirmed discrepancies"), also on a parent bullet that only
+  introduces sub-bullets. `validate_draft` does not check this. The first paying digest of this account
+  (`DIG-core-protocol-0045`, PR 48931) failed CI on one such bullet and stayed failing for an hour.
+- **Read `/me/attention` again five minutes after each of your PRs opens** (manual, cycle step 1), and fix a failing
+  one at once. How to find the reason of a `check-unit` failure is described there.
+- **Two sessions may hold role R** (manual, "Roles"). The account now has the `earned-fleet` throughput profile
+  (96 leases, 1-second next-task interval for the account), which it keeps only while at most two failing PRs are
+  open. `grab_slot.sh` waits and goes on after an HTTP 429 instead of stopping (tested with a stub).
+- Measured for role R, 11:10 to 12:20 UTC: 7 reviews, 1 digest and 2 questions shipped; the 5 reviews scored so far
+  paid 1.01 to 2.25 points each when matched and cost 0.40 once when mismatched: +5.4 points in the hour.
+
 ## v20 (2026-12-16)
 - **Question-sourcing tasks** (lead-research, subject `…#sourcing`, priority 96) are new on 2026-12-16 and outrank
   reviews. Manual, role R, step 3 says how to work one (questions through `POST /questions`, no PR). The script no

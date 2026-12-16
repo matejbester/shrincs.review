@@ -163,6 +163,9 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
     if [ "$PATHX" = /leases/next ] && [ "$CODE" = 404 ] && grep -q 'no-work' "$OUT"; then
       echo "$SIG $(date +%s)" > "$SR/.lost_review_sig"; rm -f "$OUT"; sleep 3; continue
     fi
+    # 429: a rate limit, for example another session of this account called within the account's minimum interval
+    # (two R sessions since v21). Nothing was claimed: wait and go on.
+    if [ "$CODE" = 429 ]; then rm -f "$OUT"; sleep 6; continue; fi
     # a refused digest claim (409: someone was faster) is normal: leave digests alone for 20 seconds and go on.
     if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; GSKIP=$(( $(date +%s) + 20 )); continue; fi
     echo "claim call $PATHX answered HTTP ${CODE:-?}:"; head -c 600 "$OUT"; echo

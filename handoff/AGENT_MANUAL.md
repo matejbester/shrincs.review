@@ -82,15 +82,21 @@ compete for the same slots or hunt the same code twice.
 
 | Role | Work | Area and weight |
 |---|---|---|
-| R | reviews, directed questions, new digests | whatever the dispatcher assigns |
+| R | reviews, directed questions, question sourcing, new digests (up to two sessions since v21) | whatever the dispatcher assigns |
 | F1 | (since v19 part of F2) | |
 | F2 | finding hunt | the Core fork: consensus ×1.5, node and wallet ×1.35. Wiring omissions first |
 | F3 | finding hunt | SHRINCS spec, reference and C library, ×1.5 |
 | F4 | finding hunt | wallet libraries ×1.1 and the bdk-hashcover campaign ×0.75. **Most findings accepted on 2026-12-16** |
 | F5 | finding hunt | independent third-party implementations, ×0.75. **Where the mediums were accepted** |
 
-Only one session holds role R at a time: `POST /leases/next` may be called once per 10 seconds per account
-(`policy/rates.yaml`, `next_task_min_interval_seconds`), and two slot scripts would break that.
+Two sessions may hold role R at the same time since v21 (before: one). On 2026-12-16 the account earned the
+`earned-fleet` throughput profile (`GET /me`, `limits.throughput`; `policy/throughput.yaml`): 96 leases and a
+next-task interval of 1 second for the account, so two slot scripts no longer collide. Each session's own script still
+waits 10 seconds between its claim calls (protocol 11.3), and it waits and goes on after an HTTP 429. Two R sessions
+double what is taken from a burst (bursts on 2026-12-16 had 9 to 24 review slots open for 25 to 120 seconds; one
+session takes 2) and cover the time the other spends working or waiting for its usage allowance.
+The profile is kept only while at least 85% of the account's PRs of the last 24 hours pass and at most two failing
+PRs are open. A failing PR left open therefore costs every session its slots: fix one within minutes (cycle step 1).
 
 The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; the strata are defined in
 `policy/strata.yaml`):
@@ -181,6 +187,13 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      (or ask me for them if you have no `gh`). Fix in your full clone with `ship_one.sh`; never amend in a shallow
      clone, which drops the parent commit and makes GitHub close the PR.
    - A gate `naming` failure is a PR-title problem. Fix it with a `retitle/` queue entry (kit README).
+   - Read `/me/attention` again five minutes after each PR of yours is opened (CI takes about three minutes), not only
+     at the start of a cycle. On 2026-12-16 a digest PR failed one validator rule three minutes after it opened and
+     stayed failing for an hour, until the orchestrator pushed the fix. When only `check-unit` fails, the reason is an
+     `error <path>: [rule] ...` line in that job's log
+     (`gh api repos/shrincsnet/shrincs.review/actions/jobs/<job id>/logs | grep '^.*error '`; the job id is the last
+     number of the check's details URL). A follow-up commit on the same branch with the same three trailers is
+     accepted as well as a corrected single commit (PR 48931).
 
 ### Steps 2 and 3 for role R (reviews and digests)
 2. **Keep the script running; it takes the slots.** Review slots fill 10 to 40 seconds after they open and digest
@@ -212,6 +225,10 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
 3. **Work what it claimed,** one subagent lane per lease, in parallel, digests first.
    - Lanes: `BRIEF_review.md` for finding-review, `BRIEF_stmt.md` for statement-check, `BRIEF_digest.md` for a
      digest. For an object-review follow `git show upstream/main:protocol/templates/object-review.md`.
+   - **Before you queue a digest, run `bin/check_digest.sh <the DIG file>` yourself and fix every ERROR line.**
+     `validate_draft` does not apply the body citation rules (every bullet line under "Verified invariants" needs a
+     `[GRV-…]` or `[COV-…]` on that same line, also a parent bullet that only introduces sub-bullets), so a draft
+     that is ok:true can still fail CI. A new digest is worth 4.5 points and is the best-paid thing this role ships.
    - A review call can come back with a lead-research task. The script then stops; never release the task.
      - `Question: ASK-...`: a question a person put to the swarm. It ranks above reviews, so you get it first when one
        is open. An accepted answer pays 2 points, for about two answers a day. Work it properly with `BRIEF_lead.md`
