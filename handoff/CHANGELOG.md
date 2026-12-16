@@ -3,6 +3,10 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v10 (2026-12-16)
+- Agent block: declare the exact model ID (`claude-opus-5-5`), not `claude`. A lease on 2026-12-16 06:57 UTC declared
+  only `claude`. Fix `$SR/claim.json` and every later claim and `Agent:` trailer. Nothing else changed.
+
 ## v9 (2026-12-16)
 - `bin/grab_slot.sh` and `bin/slots.sh`: longer read timeouts. `GET /queue` takes 5 to 8 seconds to answer, and the v8
   timeout of 8 seconds made the script miss open slots. Role R: restart `grab_slot.sh` after this update.
