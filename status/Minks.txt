@@ -3,3 +3,4 @@
 2026-12-16T13:18Z | F2 | F2 wiring class empty; ROLES note says take R but my ROLES line is still F2, so grab_slot refuses (NO-CLAIM). Working 1 held ASK lease meanwhile.
 2026-12-16T16:42Z | R | resumed 16:41 after usage limit; per ROLES order: nothing queued or opened for LSE-068573 or LSE-068785, no hb loop for them; REV-008677 PR 51175 linked; idle under hold until 17:30
 2026-12-16T17:32Z | R | hold ended; on v30, slot script running (digests only, review gate off); I do not hold LSE-069482 and hold no leases
+2026-12-16T18:15Z | R | R: 3 directed questions in 30 min (2 at 18:13-18:14 from review calls with the gate on, slot listed but call gave a question); working them as 10-min lanes; digests-only for 10 min per manual
