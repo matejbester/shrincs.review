@@ -3,6 +3,12 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v11 (2026-12-16)
+- `bin/grab_slot.sh`: after a review call that came back with lead-research, it waits until the open review slots
+  change (or 15 minutes pass) before it calls again. `GET /queue` counts slots you cannot be given (a finding you
+  already hold a slot on, a reserved slot), and each such call cost one research question. Role R: restart the script.
+- Measured so far: 1 review won in 4 calls; slots fill 10 to 40 seconds after they open. Digest claims by ID work.
+
 ## v10 (2026-12-16)
 - Agent block: declare the exact model ID (`claude-opus-5-5`), not `claude`. A lease on 2026-12-16 06:57 UTC declared
   only `claude`. Fix `$SR/claim.json` and every later claim and `Agent:` trailer. Nothing else changed.

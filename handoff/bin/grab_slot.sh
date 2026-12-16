@@ -15,7 +15,8 @@
 #   CLAIMED <task kind> <task id> <lease id> <packet file>
 # Exit 0 = claimed. Exit 1 = timeout, nothing claimed. Exit 3 = the claim call was refused or failed (reply printed).
 # If the claimed task is lead-research, someone else took the review slot first: work it as a short check (manual,
-# role R) and do not release it.
+# role R) and do not release it. The script then does not call again until the open review slots change (or 15
+# minutes pass), so a slot that is not for you cannot hand you one research question after another.
 set -u
 : "${SR:?set SR}"
 CLAIM=${1:?usage: grab_slot.sh CLAIM_JSON_FILE [MINUTES]}; MIN=${2:-9}
@@ -32,8 +33,18 @@ try: d=json.load(sys.stdin)
 except Exception: sys.exit()
 if d.get("mode")!="normal": sys.exit()
 k={x["kind"]:x["open_slots"] for x in d.get("kinds",[])}
-if any(k.get(n,0)>0 for n in ("finding-review","object-review","statement-check")): print("review")
-elif k.get("graph-curation",0)>0: print("graph")' 2>/dev/null)
+t={x["kind"]:x["open_tasks"] for x in d.get("kinds",[])}
+R=("finding-review","object-review","statement-check")
+print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d"%(n,t.get(n,0),k.get(n,0)) for n in R))' 2>/dev/null)
+  read -r REV GRA SIG <<< "${WHAT:-0 0 -}"
+  WHAT=""; [ "$REV" = 1 ] && WHAT=review
+  # A review slot can be open and still not be for you (you already hold a slot on that finding, or it is reserved).
+  # After a call that came back with lead-research, do not call again while the open review slots look the same.
+  if [ "$WHAT" = review ] && [ -f "$SR/.lost_review_sig" ]; then
+    read -r LSIG LAT < "$SR/.lost_review_sig" || true
+    if [ "$SIG" = "${LSIG:-}" ] && [ $(( $(date +%s) - ${LAT:-0} )) -lt 900 ]; then WHAT=""; fi
+  fi
+  [ -z "$WHAT" ] && [ "$GRA" = 1 ] && WHAT=graph
   BODY=""; PATHX=""
   if [ "$WHAT" = review ]; then
     BODY=$(cat "$CLAIM"); PATHX=/leases/next
@@ -62,7 +73,15 @@ for t in ts:
       python3 -I -c '
 import json,sys
 d=json.load(open(sys.argv[1])); t=d.get("task",{}); l=d.get("lease",{})
-print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l.get("id"), sys.argv[1])' "$OUT" && exit 0
+print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l.get("id"), sys.argv[1])' "$OUT" > "$SR/.last_claim_line" && {
+        cat "$SR/.last_claim_line"
+        if [ "$PATHX" = /leases/next ]; then
+          case "$(cut -d' ' -f2 "$SR/.last_claim_line")" in
+            lead-research) echo "$SIG $(date +%s)" > "$SR/.lost_review_sig";;
+            *) rm -f "$SR/.lost_review_sig";;
+          esac
+        fi
+        exit 0; }
     fi
     # a refused digest claim (409: someone was faster) is normal: keep waiting. Anything else is reported.
     if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; sleep 10; continue; fi
