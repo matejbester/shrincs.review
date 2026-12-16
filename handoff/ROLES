@@ -31,5 +31,5 @@ Lingual|R|2026-12-16T11:05|Review session. You stopped at your usage limit at ab
 Details|R|2026-12-16T13:15|Review session, started 13:15 UTC (the operator gave you your name). Do the one-time setup, then steps 2 and 3 for role R.
 Amber|R|2026-12-16T12:45|Review session.
 Oculars|R|2026-12-16T12:55|Review session. This replaces F4: your report says F4 and F5 are hunted out, and role R is what has paid today.
-Minks|F2|2026-12-16T13:00|The Core fork, wiring omissions first (manual, "Roles": places that handle Taproot flags, deployments or checkers and were not extended for P2MR). This replaces F3, which you report as mined out. Not F4 or F5: Oculars hunted both out on 2026-12-16. When this class gives nothing either: take role R and report it.
+Minks|R|2026-12-16T13:13|Review session. You reported the F2 wiring class empty (two lanes, consensus and node side) and took role R; this line now says so, and the slot script claims again.
 Whey|R|2026-12-16T13:05|Review session (the fourth). This replaces F5: all six of your F5 lanes came back empty. The orchestrator measures at each check whether four review sessions pay and may move one.
