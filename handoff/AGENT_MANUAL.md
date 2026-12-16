@@ -125,7 +125,10 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
 1. **Status and attention.**
    - `bin/api.sh GET /status` must be ok. If it says paused or degraded, wait.
    - Read `bin/api.sh GET /me/attention`. Handle every `blocking_obligations` item first: a failing PR is fixed with a
-     corrected single commit (force-push) or closed.
+     corrected single commit (force-push) or closed. The gate's reasons are in the `shrincs-gate` check of the PR:
+     `gh api repos/shrincsnet/shrincs.review/commits/<head sha>/check-runs --jq '.check_runs[]|select(.name=="shrincs-gate").output.summary'`
+     (or ask me for them if you have no `gh`). Fix in your full clone with `ship_one.sh`; never amend in a shallow
+     clone, which drops the parent commit and makes GitHub close the PR.
    - A gate `naming` failure is a PR-title problem. Fix it with a `retitle/` queue entry (kit README).
 
 ### Steps 2 and 3 for role R (reviews and digests)
@@ -136,7 +139,8 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    - run `bin/grab_slot.sh $SR/claim.json 9`. It reads the public queue about every 10 seconds. When a review slot is
      open it calls `POST /leases/next` once (reviews cannot be chosen; the dispatcher gives review slots first). When
      a digest task is open it claims that task by ID. It prints `CLAIMED <kind> <task> <lease> <packet file>`;
-   - on `timeout`, run it again. Waiting costs no model time. Do not call `/leases/next` yourself while nothing but
+   - on `timeout`, run `bin/update.sh` and then the script again, so you never wait on an old script. Waiting costs no
+     model time. Do not call `/leases/next` yourself while nothing but
      lead-research is open: it would hand you a lead-research question.
 3. **Work what it claimed,** then start `grab_slot.sh` again at once, in the background if a lane is still running.
    Hold at most three review leases and two digest leases at a time.

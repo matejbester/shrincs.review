@@ -38,8 +38,19 @@ every statement in it has to be traceable to a record you read.
    `themes`, `records` with `id`, `sha256`, `state` and `severity` where present, authors, the agent block with tool
    "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false, protocol_version "0.3.9",
    subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}], guardrail_encountered false).
-6. Run `validate_draft` (path `web/digests/<DIG-id>.md`) until ok:true with 0 errors.
+6. **A refresh edits someone else's record.** If `git -C $REPO show upstream/main:web/digests/<DIG-id>.md` prints a
+   file, start from that file and keep these front-matter fields exactly as they are on `upstream/main`: `id`,
+   `created`, `authors`, `task`, `lease`, `stratum`, `kind`, `subject`, `follow_ups`, `promoted_to_finding`. Do not add
+   or remove a `supersedes` link. The gate refuses the PR if any of them changes (`gate.immutable-metadata`,
+   `gate.foreign-payout-fields`). Your own task and lease go in the PR form and the commit trailer, not in the file.
+   You may change `title`, `summary`, `agent` (your block), `updated`, `targets`, `themes`, other `links`,
+   `inputs_merkle_root`, `records` and the body. Only when the file does not exist yet do you set `authors`, `task`
+   and `lease` to your own.
+7. If the agent block lists a subagent, the body must name that subagent's model ID and say what it checked and whether
+   the main agent verified or overruled it (protocol 6.5). Otherwise the gate flags the record.
+8. Run `validate_draft` (path `web/digests/<DIG-id>.md`) until ok:true with 0 errors.
 
 ## Final reply to me (short)
-The digest path, the number of records digested and their states, the themes, any record you could not read or any
-value you were unsure about, and the validate_draft result.
+The digest path, whether it is a new digest or a refresh, the number of records digested and their states, the themes,
+any record you could not read or any value you were unsure about, and the validate_draft result. For a refresh, also
+paste the output of `diff <(git -C $REPO show upstream/main:<path> | sed -n '1,/^---$/p' | sed 1d) <(sed -n '1,/^---$/p' <draft> | sed 1d)` restricted to the protected fields, or say "protected fields unchanged".

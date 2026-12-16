@@ -3,6 +3,16 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v13 (2026-12-16)
+- **Digest refresh** (`BRIEF_digest.md`, new step 6): a refresh edits a record someone else wrote. Keep `id`,
+  `created`, `authors`, `task`, `lease`, `stratum` (and `kind`, `subject`, `follow_ups`, `promoted_to_finding`,
+  `supersedes` links) exactly as on `upstream/main`. PR 46332 failed the gate because it replaced `authors`, `task`
+  and `lease` with our own; it was repaired and reopened as PR 47283, already linked to its lease. R: nothing to do
+  for that PR.
+- Subagents listed in a record must be described in its body by model ID (`BRIEF_digest.md` step 7).
+- Role R: run `bin/update.sh` before every restart of `grab_slot.sh`. The 08:12 call still used the old script.
+- Manual step 1: where to read the gate's reasons for a failing PR.
+
 ## v12 (2026-12-16)
 - `bin/grab_slot.sh`: a finding-review call now sends `"tracks":["general"]` for that one call (protocol 5.1).
   Finding-review tasks are general track; 993 of 1017 open lead-research tasks were on other tracks, and most of
