@@ -1,3 +1,4 @@
 2026-12-16T13:20Z | R | Details: setup done, signed in, role R; slot script running (50 min)
 2026-12-16T14:46Z | R | Details holds LSE-067121 (new digest DIG-core-protocol-0046), lane drafting. Script bug: a refused 2nd claim overwrote the 1st claim's packet file and exit 3 printed no CLAIMED line
 2026-12-16T14:59Z | R | Details: shipped new digest DIG-core-protocol-0046 (PR 50847, LSE-067121 fulfilled). Not mine but flagged in /me/attention: LSE-066704 (TASK-913448) stuck, auto-release as no-progress 15:55 UTC; LSE-066006 (TASK-912931) stale
+2026-12-16T15:24Z | R | Details: POST /reports/prior-work answered 403 limit-reached reports-per-day (account-wide today). Released LSE-068601 already-reported anyway (accepted, task retired). 2 lanes running (review FND-056994, follow-up LEAD-auto-FND-054946-1)
