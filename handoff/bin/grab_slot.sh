@@ -31,6 +31,10 @@
 # waits (a git fetch of your handoff clone, no model time). It stops claiming as soon as that line names another role
 # or carries a hold time that has not passed. This is how the orchestrator stops the script of a session whose model
 # has run out of usage: without it the script went on claiming for up to 50 minutes and the leases expired unworked.
+# Exit 5 = REPLACED: a newer run of this script was started in the same $SR, and the newest run is the only one that
+# claims (since v27). Do nothing on exit 5: do not start another run. Before v27 two runs in one folder could call in
+# the same second, and the refused reply of one overwrote the work packet of the other (Details, 13:53 UTC 2026-12-16).
+# Since v27 a packet file name also carries the run's process ID, and a refused reply is never left under a packet name.
 # Since v26 every run ends by writing one line to status/<YourName>.claims.txt on the queue branch: what it claimed
 # (task kind, task, lease) or that it claimed nothing. It is a background git push with its own cache ($SR/.status-cache),
 # no model time. The orchestrator needs it to know whose lease it is when a session stops. CLAIM_REPORT=0 turns it off.
@@ -66,6 +70,7 @@ end_report() {
   return 0
 }
 trap end_report EXIT
+echo $$ > "$SR/.grab_slot.pid"; NCALL=0
 
 # orders: prints nothing while this session may claim. Otherwise prints the reason. It reads this session's line
 # "Name|Role|since|note|hold-until" from handoff/ROLES on the handoff clone's remote. No name, no clone or no
@@ -118,6 +123,11 @@ else:
 while :; do
   NOW=$(date +%s)
   [ "$NOW" -ge "$END" ] && break
+  if [ "$(cat "$SR/.grab_slot.pid" 2>/dev/null)" != "$$" ]; then
+    [ "$NCL" -gt 0 ] && exit 0
+    ENDWHY="replaced by a newer run"
+    echo "REPLACED: a newer run of grab_slot.sh took over in this folder. Do nothing: do not start another run."; exit 5
+  fi
   if [ "$NOW" -ge "$ONEXT" ]; then
     ONEXT=$(( NOW + ORD )); WHY=$(orders)
     if [ -n "$WHY" ]; then
@@ -210,7 +220,7 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
     LAST=$(cat "$SR/.last_claim_call" 2>/dev/null || echo 0); NOW=$(date +%s)
     [ $((NOW-LAST)) -lt 10 ] && sleep $((10-(NOW-LAST)))
     date +%s > "$SR/.last_claim_call"
-    OUT="$SR/lanes/packet-$(date -u +%Y%m%dT%H%M%SZ).json"
+    NCALL=$((NCALL+1)); OUT="$SR/lanes/packet-$(date -u +%Y%m%dT%H%M%SZ)-$$-$NCALL.json"
     REPLY=$(bash "$API" POST "$PATHX" "$BODY")
     CODE=$(printf '%s' "$REPLY" | sed -n 's/^\[HTTP \([0-9]*\)\]$/\1/p' | tail -1)
     printf '%s\n' "$REPLY" | sed '$d' > "$OUT"
@@ -247,7 +257,10 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
     if [ "$CODE" = 429 ]; then rm -f "$OUT"; sleep 6; continue; fi
     # a refused digest claim (409: someone was faster) is normal: leave digests alone for 20 seconds and go on.
     if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; GSKIP=$(( $(date +%s) + 20 )); continue; fi
+    # the account already holds this digest task (another session of the operator, or another run): not for this run
+    if [ "$PATHX" = /leases/claim ] && grep -q 'already-holds-slot' "$OUT"; then rm -f "$OUT"; HELD="$HELD$TID "; continue; fi
     echo "claim call $PATHX answered HTTP ${CODE:-?}:"; head -c 600 "$OUT"; echo
+    mv -f "$OUT" "$SR/lanes/refused-${OUT##*/packet-}" 2>/dev/null   # never leave a refusal under a packet name
     [ "$NCL" -gt 0 ] && exit 0
     exit 3
   fi

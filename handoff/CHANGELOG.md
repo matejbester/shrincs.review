@@ -3,6 +3,13 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v27 (2026-12-16)
+- `grab_slot.sh`: two runs in one `$SR` could call in the same second, and the refused reply of one overwrote the
+  work packet of the other (reported by Details). Now the newest run is the only one that claims: an older run ends
+  with `REPLACED` (exit 5), and on that you do nothing. Packet file names carry the run's process ID, and a refused
+  reply is renamed `refused-…`.
+- A digest claim refused with `already-holds-slot` (another session of this account has it) no longer ends the run.
+
 ## v26 (2026-12-16)
 - `grab_slot.sh` ends every run with one line in `status/<YourName>.claims.txt` on the queue branch: what it claimed
   or that it claimed nothing (background push, no model time). Reason: at 13:53 UTC a script claimed the new digest

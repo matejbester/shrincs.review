@@ -247,6 +247,8 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      and `MAX_DIGESTS=0` for a run when you are near them. At most 6 digests per UTC day (the deliverable cap is 24
      points a day at 4.5 each): after the sixth, run with `DIGESTS=0`;
    - on `NO-CLAIM` (exit 4) your `ROLES` line changed or holds you: run `bin/update.sh` and do what it prints;
+   - on `REPLACED` (exit 5) a newer run of the script took over in your folder: do nothing, and do not start
+     another run. Only one run per `$SR` claims; the newest wins;
    - on `timeout`, run `bin/update.sh` and then the script again, so you never wait on an old script. Waiting costs no
      model time; restarting does. Do not call `/leases/next` yourself: with only lead-research open it hands you a
      bulk question.
