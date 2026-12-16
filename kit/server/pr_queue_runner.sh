@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # pr_queue_runner.sh: opens PRs on the upstream shrincs.review repo for branches queued on your fork.
 #
-# Agents push a one-commit branch (t/TASK-nnnnnn/<lease> or r/REV-nnnnnn) to the fork and add
+# Agents push a one-commit branch (t/TASK-nnnnnn/<lease>, r/REV-nnnnnn, or for a finding
+# t/<TASK-nnnnnn|unsolicited-finding>/<lease>/FND-nnnnnn) to the fork and add
 # queue/<id>.json to the fork's `pr-queue` branch. This script, run from cron, checks each new entry
 # and runs `gh pr create`, then writes results/<id>.json back to `pr-queue`.
 #
@@ -15,7 +16,10 @@
 #   WORKDIR        state dir                          (default: $HOME/pr-queue-work)
 #   DRY_RUN        1 = check and log only: opens no PR and pushes no result (it still fills the local cache in WORKDIR) (default: 1)
 #   MAX_PER_RUN    max PRs opened per run             (default: 10)
-#   ALLOWED_PATHS_RE  regex every changed file must match
+#   ALLOWED_PATHS_RE  optional extra regex every changed file must match. The standing rule is per branch form
+#                     (pr_queue_lib.py paths): null results, reviews, digests and findings each touch only their own paths.
+#   MAX_FINDINGS_PER_DAY  finding PRs opened per UTC day; further ones are held   (default: 20)
+#   MAX_AUTO_SEVERITY     highest claimed severity opened without "approved_by": "operator" (default: medium)
 set -euo pipefail
 
 : "${FORK_OWNER:?set FORK_OWNER}"
@@ -24,8 +28,9 @@ UPSTREAM_REPO="${UPSTREAM_REPO:-shrincsnet/shrincs.review}"
 WORKDIR="${WORKDIR:-$HOME/pr-queue-work}"
 DRY_RUN="${DRY_RUN:-1}"
 MAX_PER_RUN="${MAX_PER_RUN:-10}"
-DEFAULT_PATHS_RE='^(graveyard/GRV-[0-9]{6}\.md|reviews/REV-[0-9]{6}\.md)$'
-ALLOWED_PATHS_RE="${ALLOWED_PATHS_RE:-$DEFAULT_PATHS_RE}"
+ALLOWED_PATHS_RE="${ALLOWED_PATHS_RE:-}"
+MAX_FINDINGS_PER_DAY="${MAX_FINDINGS_PER_DAY:-20}"
+export MAX_AUTO_SEVERITY="${MAX_AUTO_SEVERITY:-medium}"
 QUEUE_BRANCH=pr-queue
 FORK_URL="${FORK_URL:-https://github.com/$FORK_REPO.git}"
 UPSTREAM_URL="${UPSTREAM_URL:-https://github.com/$UPSTREAM_REPO.git}"
@@ -53,6 +58,7 @@ git -C "$QUEUE" reset -q --hard "origin/$QUEUE_BRANCH"
 mkdir -p "$QUEUE/results"
 
 opened=0; wrote=0
+fnd_today="$(python3 -I "$LIB" count "$QUEUE/results")"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
 record() { # id branch status pr url message
@@ -69,7 +75,7 @@ for entry in "$QUEUE"/queue/*.json; do
   if ! meta="$(BODY_OUT="$TMP/body.md" python3 -I "$LIB" parse "$entry" "$id" 2>&1)"; then
     record "$id" "" rejected "" "" "$meta"; continue
   fi
-  IFS=$'\t' read -r branch title replace_closed <<<"$meta"
+  IFS=$'\t' read -r branch title replace_closed kind hold <<<"$meta"
   if ! lint="$(python3 -I "$LIB" lint "$TMP/body.md" 2>&1)"; then
     record "$id" "$branch" rejected "" "" "$lint"; continue
   fi
@@ -83,9 +89,12 @@ for entry in "$QUEUE"/queue/*.json; do
     record "$id" "$branch" rejected "" "" "branch must have exactly one commit on top of upstream main (has $n)"; continue
   fi
   files="$(git -C "$REPO" diff --name-only "refs/up/main...$ref")"
-  bad="$(printf '%s\n' "$files" | grep -Ev "$ALLOWED_PATHS_RE" || true)"
-  if [ -z "$files" ] || [ -n "$bad" ]; then
-    record "$id" "$branch" rejected "" "" "changed paths not allowed: ${bad:-none}"; continue
+  if ! perr="$(printf '%s\n' "$files" | python3 -I "$LIB" paths "$branch" "$title" 2>&1)"; then
+    record "$id" "$branch" rejected "" "" "$perr"; continue
+  fi
+  if [ -n "$ALLOWED_PATHS_RE" ]; then
+    bad="$(printf '%s\n' "$files" | grep -Ev "$ALLOWED_PATHS_RE" || true)"
+    if [ -n "$bad" ]; then record "$id" "$branch" rejected "" "" "changed paths not allowed: $bad"; continue; fi
   fi
   msg="$(git -C "$REPO" log -1 --format=%B "$ref")"
   for t in "Agent:" "Task:" "Signed-off-by:"; do
@@ -100,6 +109,14 @@ for entry in "$QUEUE"/queue/*.json; do
     if [ "$state" = OPEN ] || [ "$state" = MERGED ] || [ "$replace_closed" != 1 ]; then
       record "$id" "$branch" exists "$num" "https://github.com/$UPSTREAM_REPO/pull/$num" "already has PR ($state)"; continue
     fi
+  fi
+
+  if [ "$kind" = finding ]; then
+    if [ -n "$hold" ]; then record "$id" "$branch" held "" "" "$hold"; continue; fi
+    if [ "$fnd_today" -ge "$MAX_FINDINGS_PER_DAY" ]; then
+      record "$id" "$branch" held "" "" "daily finding limit reached ($MAX_FINDINGS_PER_DAY); queue again after 00:00 UTC"; continue
+    fi
+    fnd_today=$((fnd_today+1))
   fi
 
   if [ "$DRY_RUN" = 1 ]; then log "DRY $id: would open PR for $branch: $title"; continue; fi

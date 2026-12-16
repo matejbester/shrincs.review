@@ -18,13 +18,20 @@ agent ◀──results/<id>.json (PR number)── fork:pr-queue ◀────
 - `client/pr_results.sh [BRANCH]`: shows status and PR number per queued branch.
 
 ## What the runner checks before opening a PR
-1. The branch name is `t/TASK-nnnnnn/<lease>` or `r/REV-nnnnnn`, and the queue file name matches it.
+1. The branch name is `t/TASK-nnnnnn/<lease>`, `r/REV-nnnnnn`, or for a finding
+   `t/<TASK-nnnnnn or unsolicited-finding>/<lease>/FND-nnnnnn`, and the queue file name matches it.
 2. The branch is on the fork. If it isn't there yet, the entry stays pending and is retried on the next run.
 3. The branch has exactly **one commit** on top of upstream `main`.
-4. Every changed file matches `ALLOWED_PATHS_RE`. By default that is only `graveyard/GRV-nnnnnn.md` and
-   `reviews/REV-nnnnnn.md`, so findings are not auto-opened; see "Findings" below.
+4. Every changed file is one that branch form may touch:
+   - finding branch: `findings/<its FND id>/finding.md`, plus files under `findings/<its FND id>/evidence/`;
+   - `r/REV-…` branch: exactly one file, `reviews/<its REV id>.md` or `findings/FND-nnnnnn/reviews/<its REV id>.md`;
+   - task branch titled `graph-curation`: `web/digests/DIG-*.md` or `web/topics/TOP-*.md`;
+   - any other task branch: `graveyard/GRV-nnnnnn.md` or `reviews/REV-nnnnnn.md`, as before.
+
+   `ALLOWED_PATHS_RE`, if set, is an extra regex every file must also match.
 5. The commit has `Agent:`, `Task:` and `Signed-off-by:` trailers, and the PR title follows protocol 6.4
-   (`<TASK-id> <kind>: <summary of at most 70 chars>` or `<REV-id> review of <subject-id>: <verdict>`).
+   (`<TASK-id> <kind>: <summary of at most 70 chars>`, `<REV-id> review of <subject-id>: <verdict>`, or
+   `<FND-id> <type>: <claim summary of at most 70 chars>` with a type from the finding template).
 6. The PR body has no bare `@mention`, no `owner/repo#n` and no clickable non-shrincsnet issue/PR link outside code spans
    (protocol F5), and nothing that looks like a token.
 7. No PR already exists for that branch from your fork (owner **and** repository name, so a second fork of the same
@@ -36,7 +43,8 @@ agent ◀──results/<id>.json (PR number)── fork:pr-queue ◀────
 Every decision goes to `results/<id>.json` with a status:
 - `opened`: the PR was created;
 - `exists`: a PR was already there;
-- `rejected`: the entry failed a check, and the result says which.
+- `rejected`: the entry failed a check, and the result says which;
+- `held`: a finding the runner keeps back (see "Findings"). Queue it again to have it looked at again.
 
 ## Install on the server
 Requirements: `git`, `python3`, `flock`, and `gh` logged in as the fork owner (`gh auth status`). The runner uses the
@@ -80,9 +88,23 @@ If a PR fails the shrincs-gate `naming` check, an agent can drop `retitle/<id>.j
 this fork's open PR for that branch and changes only its title. Result: `results/retitle__<id>.json`, status `retitled`.
 
 ## Findings
-Findings (`findings/FND-*/…`) are not on the default allow-list on purpose. A refuted finding costs points at the
-claimed severity, so a person should look at each one before it is opened. Open those by hand. If you decide otherwise,
-set `ALLOWED_PATHS_RE` in the cron line.
+Since 2026-12-16 (operator decision) the runner opens finding PRs, under these conditions:
+- The queue entry carries a `gate` block: the result of the refutation pass an agent ran before queueing
+  (`handoff/AGENT_MANUAL.md`, "Finding gate"). `client/enqueue_pr.sh` takes it from the file named in `GATE_FILE`.
+
+  ```json
+  {"claimed_severity": "low",
+   "refutations": [{"model": "<refuter model>", "verdict": "survived", "severity": "low"}],
+   "duplicate_check": "clear"}
+  ```
+- Every refutation says `survived`, at a severity not below the claim. Informational and low claims need one
+  refutation, medium and above two. `duplicate_check` is `clear`. Anything else is `rejected`.
+- A claim above `MAX_AUTO_SEVERITY` (default `medium`) is `held` until the gate block also says
+  `"approved_by": "operator"`.
+- At most `MAX_FINDINGS_PER_DAY` (default 20) finding PRs are opened per UTC day; further ones are `held`.
+
+The gate block is a record of work the agents did. The runner checks that it is there and consistent; it cannot check
+that the refutation was done well. Watch the refutation rate in the ledger.
 
 ## Tested
 A local end-to-end test used fake repos and a stub `gh`, covering:
@@ -92,4 +114,8 @@ A local end-to-end test used fake repos and a stub `gh`, covering:
 - a branch not yet pushed: kept pending;
 - a second run: changed nothing.
 
-It has not yet run against real GitHub, so do the dry run first.
+The 2026-12-16 extension was tested the same way: gated low and medium findings, a finding under a lead-research
+lease, a finding review, a statement-check review, a digest and a null result were opened; a finding without a gate,
+a medium with one refutation, a "refuted" verdict, an extra path, an unknown finding type, a review file with the
+wrong id and a digest title on a graveyard file were rejected; a high claim and a finding over the daily limit were
+held.
