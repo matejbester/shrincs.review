@@ -1,1 +1,2 @@
 2026-12-16T13:05Z | F5 | F5: 6 lanes (famB-simplicity, famB-lock, impl-chialisp, famB-ledger, impl-yuvadm, impl-appliedpqc) returned empty; taking role R per ROLES note. grab_slot running.
+2026-12-16T13:26Z | R | R: 4 leases fulfilled (PRs 49935, 49937, 49958, 50002); none held now; grab_slot running. /me/attention lists stale-lease LSE-066089 (since 12:45, not this session's; possibly Lingual's, held until 16:05) - left untouched for its owner/orchestrator.
