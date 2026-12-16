@@ -5,3 +5,4 @@
 2026-12-16T17:32Z | R | hold ended; on v30, slot script running (digests only, review gate off); I do not hold LSE-069482 and hold no leases
 2026-12-16T18:15Z | R | R: 3 directed questions in 30 min (2 at 18:13-18:14 from review calls with the gate on, slot listed but call gave a question); working them as 10-min lanes; digests-only for 10 min per manual
 2026-12-16T18:32Z | R | R: access token expired 18:22 (api.sh has no refresh); refreshed via /auth/refresh at 18:32; other sessions may hit the same 24h expiry
+2026-12-16T18:35Z | R | R: took over LSE-069482 (TASK-914865, REV-008709) per order; approach note posted 18:36, heartbeat running, one review lane started; also working 1 directed question
