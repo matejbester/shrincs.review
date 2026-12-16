@@ -11,6 +11,8 @@ entry names before your next claim, then tell your operator in one line what cha
 - Four of the held batch leases are worked after all, one each by Minks, Whey, Amber and Lingual (see your ROLES
   line). The pay cap counts paid reviews in finding-ID order, and these four findings come early in that order.
   Every other surplus lease stays surplus, and a new review claim on a capped author is still surplus.
+- Correction, 18:35 UTC: the automatic review ruled on three of those four findings before a lane could start. Only
+  Amber's lease (FND-065014, still contested) is worked; the orders for Minks, Whey and Lingual are withdrawn.
 
 ## v32 (2026-12-16)
 - `bin/grab_slot.sh` makes a finding-review call only when the public task list shows a review this account can take
