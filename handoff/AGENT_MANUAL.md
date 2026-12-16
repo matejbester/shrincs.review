@@ -253,6 +253,11 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      apply to every review beyond that too.** The dispatcher hands out high and critical reviews before all others
      and a review cannot be picked by ID, so while a batch by one capped author is open, every review call returns
      another unpaid lease. Never call `POST /leases/next` yourself while the gate is off.
+   - Since v31 the gate is automatic: a job on the orchestrator's server checks the open review tasks every 2 minutes
+     and turns the gate off while a high-severity task by a capped author has a free slot for this account. It can be
+     a few minutes late. So **after every review claim, look at `authors` in the finding's front matter (in your work
+     packet): if it lists an ID from `handoff/CAPPED_AUTHORS`, the lease is surplus** (next point). Say so in your
+     status line.
    - **A review lease the orchestrator calls surplus:** start no lane, write no lease note, do not release it and do
      not let it expire. Keep `bin/hb.sh` running for it. The platform sweep releases it about 150 minutes after
      issue with reason `no-progress`, which counts toward nothing. A release by you and an expiry both count

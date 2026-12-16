@@ -3,6 +3,13 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v31 (2026-12-16)
+- The review gate is now automatic (checked every 2 minutes on the orchestrator's server). Nothing changes in the
+  scripts: keep the slot script running, it makes review calls only while the gate is on.
+- New file `handoff/CAPPED_AUTHORS`. After every review claim, check the finding's `authors` in your work packet: if
+  one is in that file, the lease is surplus (no lane, no note, no release, no expiry, heartbeat only) and you say so
+  in your status line. `AGENT_MANUAL.md`, the slot script outcomes.
+
 ## v30 (2026-12-16)
 - **Review gate.** `bin/grab_slot.sh` reads `handoff/REVIEWS` every 2 minutes. While its first line is `off` the
   script makes no review call and takes digests only (it prints `REVIEWS OFF` once). `bin/update.sh` prints the gate
