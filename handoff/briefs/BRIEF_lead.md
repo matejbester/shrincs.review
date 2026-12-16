@@ -46,7 +46,7 @@ known issue, and stop early if the question is already answered and you would ad
 ## Deliverable
 Answer the question. Most questions end in a null result (the suspected gap does not exist, or the claim survived). If you
 find a genuine defect (proof gap, spec/impl mismatch, soundness issue), stop and report it to me in your final reply with
-exact evidence instead of writing the finding file; I decide whether to file it. Give the lowest severity the evidence supports, the exact pinned lines on every side,
+exact evidence instead of writing the finding file; I run it through the refutation gate and file it if it survives. Give the lowest severity the evidence supports, the exact pinned lines on every side,
 a minimal concrete counterexample or trace if there is one, and why it is not already covered by an existing finding.
 - Null result: write $SR/lanes/<LANE>/<GRV-id>.md, path in the repo will be graveyard/<GRV-id>.md.
   Front matter like the example: id, type "graveyard", title (starts "Null result: ..."), summary (<= 300 chars),

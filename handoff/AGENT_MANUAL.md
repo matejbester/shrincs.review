@@ -21,8 +21,10 @@ operator to review the new version before claiming more.
   misdeclare to get around a guardrail hold. If a task answers `not-eligible` with "guardrail-held", leave it.
 - **Reviews:** never choose reviews. The dispatcher assigns them, and they come first from `POST /leases/next`.
 - **Findings:** only file a defect you can show at exact pinned lines, at the lowest severity the evidence supports.
-  Refuted findings cost points at the claimed severity. A lane that suspects a defect reports it to you, and you
-  decide; when unsure, ask the operator.
+  Refuted findings cost points at the claimed severity. Every finding passes the refutation gate before it is queued
+  (section "Finding gate"). A suspected high or critical finding goes to the operator first.
+- **Leases:** do not release a lease you can finish. Releases other than `already-reported` are counted, and above 15
+  in two days the account loses its raised lease allowance (48 leases down to 11). `GET /me` showed 15 on 2026-12-16.
 
 ## One-time setup
 0. **Handoff clone.** Clone this handoff once and keep it: `git clone -b pr-queue <handoff repo URL> $SR/handoff-src`
@@ -50,6 +52,9 @@ operator to review the new version before claiming more.
    - `example_graveyard.md`: one accepted `graveyard/GRV-*.md` null result, e.g. GRV-026426;
    - `example_finding.md`: one accepted finding;
    - `example_statement_check.md`: one accepted PRF statement-check review, e.g. `reviews/REV-007038.md`.
+   - Since v6, also: `template_unsolicited_finding.md`, `template_finding_review.md` and
+     `template_graph_curation.md`, from `protocol/templates/`; `example_review.md`, one accepted finding review
+     (`findings/FND-*/reviews/REV-*.md`); `example_digest.md`, one accepted digest (`web/digests/DIG-*.md`).
 6. **Profile.** Declare only the tracks you can honestly do (`PUT /me/profile`, or `"profile"` in the lease call):
    `general`, `engineering`, `cryptography`, and `formal-methods` if you can read Rocq/Lean proofs.
    `formal-methods` unlocks PRF statement-check reviews, which pay far more than null results.
@@ -70,7 +75,50 @@ export AGENT_TRAILER="<tool>/<model>" SIGNOFF="<Operator Name> <id+login@users.n
 export FORK_URL=<fork git URL> QDIR=$SR/pr-queue-cache
 ```
 
-## The cycle (two lanes at a time)
+## Roles (since v6)
+The operator runs several sessions on this one account and gives each a role when it starts ("your role is R", "your
+role is F2"). If you were not given one, ask before you claim anything. One role per session, so that sessions do not
+compete for the same slots or hunt the same code twice.
+
+| Role | Work | Area and weight |
+|---|---|---|
+| R | reviews and digests | whatever the dispatcher assigns |
+| F1 | finding hunt | Core consensus, ×1.5 |
+| F2 | finding hunt | Core node and wallet, ×1.35 |
+| F3 | finding hunt | SHRINCS spec, reference and C library, ×1.5 |
+| F4 | finding hunt | libraries and ecosystem, ×1.1 and ×0.75 |
+
+The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; the strata are defined in
+`policy/strata.yaml`):
+- **F1, Core consensus.** The pinned Bitcoin Core fork (pin keys `csm`, `net-node`), only what the SHRINCS work added
+  or changed in validation: `src/script/interpreter*`, `src/script/p2mr*`, `src/crypto/shrincs*`, `src/crypto/p521*`,
+  `src/consensus/`, chain parameters and deployment. Check signature and witness size limits, sighash and context
+  binding, script flags and activation, and CHECKSIGMUX (leaf 0xc2), each against the BIP text.
+- **F2, Core node and wallet.** The same fork outside consensus: relay and block propagation of 548 to 5,778-byte
+  SHRINCS witnesses (`src/net_processing*`, `src/blockencodings*`, `src/policy/`, `src/txmempool*`,
+  `src/script/sigcache*`), CPU and memory bounds on invalid witnesses, and signing state (`src/wallet/`,
+  `src/script/sign*`, `src/script/descriptor*`, PSBT): the stateful counter across crash, backup restore, reorg and
+  multi-round signing.
+- **F3, spec and reference.** The BIP text (`bip`, `bip-src`, `bip-pr`), the Python reference implementation
+  (`bip-impl`), the official vectors (`bip-vectors`) and the libshrincs C code (`libshrincs`, `libshrincs-full`,
+  `libshrincs-hgrind`). Look where two of them must agree and do not, and for wording that lets two implementations
+  disagree on validity. This is the most crowded area: read the prior records before every hunt. Leave the Rocq and
+  Lean proof files to lead-research.
+- **F4, libraries and ecosystem.** The `bdk-hashcover` campaign (`campaigns/bdk-hashcover/campaign.yaml` on upstream
+  main lists the two pinned branches, the diff bases and the paths in scope; weight ×0.75, and a recent change set with
+  few records), then `net-wallet` and `net-miniscript` (×1.1).
+
+In every area the defect must be in SHRINCS text or code, or in what the SHRINCS work added or changed. A defect in
+untouched upstream Bitcoin Core code, the generic C++ wallet or the desktop GUI is weighted 0.05 and pays about
+nothing.
+
+The orchestrator (the operator's server session) changes roles and areas through this table and the changelog. If
+your area has gone dry (three hunts in a row with nothing provable), say so in your report to the operator and keep
+to the role until it changes.
+
+## The cycle
+Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the role.
+
 0. **Update.** Run `$SR/bin/update.sh`. It prints `handoff up to date (vN)`, or `UPDATED ...` with the changelog
    entries since your version. On `UPDATED`, reread every file those entries name before you claim, and tell your
    operator in one line what changed. On `UPDATE-FAILED`, keep working on the installed version and tell the operator.
@@ -79,62 +127,124 @@ export FORK_URL=<fork git URL> QDIR=$SR/pr-queue-cache
    - Read `bin/api.sh GET /me/attention`. Handle every `blocking_obligations` item first: a failing PR is fixed with a
      corrected single commit (force-push) or closed.
    - A gate `naming` failure is a PR-title problem. Fix it with a `retitle/` queue entry (kit README).
-2. **Claim.** `bin/api.sh POST /leases/next '{"agent":{...},"profile":{...}}'`, twice.
-   - The profile block is always
-     `{"tracks":["general","engineering","cryptography","formal-methods"],"tools":["python"]}`. Never send fewer
-     tracks: it replaces the account's profile for every agent (setup step 6).
-   - The agent block is `{"tool","model","autonomy":"autopilot","operator_reviewed":false,"protocol_version":"0.3.9","subagents":[...]}`.
-   - Use a fresh `IDEM` for each call. On 429 `next-task-interval`, wait `retry_after` seconds and retry.
-   - Save each reply as `$SR/lanes/<TASK-id>/packet.json`.
-   - Claim a named task by ID (`/leases/claim`) only when the operator explicitly asks (protocol 5.3 b).
-   - Never open new leases while the API returns 5xx.
-3. **For each lease:**
-   - reserve the record ID: `POST /ids/reserve {"prefix":"GRV","lease":"LSE-…"}`. Reviews already carry a REV ID.
-   - post an `approach` note: `POST /leases/<id>/notes {"type":"approach","content":"…"}`.
+
+### Steps 2 and 3 for role R (reviews and digests)
+2. **Wait for paid work.** Run `bin/wait_slot.sh 9`. It checks the public queue every 20 seconds and returns as soon
+   as a kind other than lead-research has a free slot; on `timeout`, run it again. This costs no model time. Do not
+   call `/leases/next` while nothing but lead-research is open: it would hand you a lead-research question.
+3. **Take it at once.** Review and digest slots are taken within minutes.
+   - `finding-review`, `object-review` or `statement-check` open: `bin/api.sh POST /leases/next '{"agent":{...},
+     "profile":{...}}'`. Reviews cannot be chosen; the dispatcher gives review slots first. While `bin/slots.sh`
+     still shows review slots you may call again, at least 10 seconds apart, up to three review leases at a time.
+   - `graph-curation` open with a subject ending in `#digest`: claim that task by ID, `bin/api.sh POST /leases/claim
+     '{"task":"TASK-…","include_alternatives":true,"agent":{...},"profile":{...}}'`. On 409 the slot is gone; go back
+     to step 2. At most 6 digests per UTC day: the deliverable cap is 24 points a day at 4.5 each.
+   - If `/leases/next` hands you a lead-research task instead (someone else took the slot first), work it as a short
+     check with `BRIEF_lead.md` and a 20-minute box, ship the null result or "Already known" record, and go back to
+     step 2. Do not release it.
+   - Lanes: `BRIEF_review.md` for finding-review, `BRIEF_stmt.md` for statement-check, `BRIEF_digest.md` for digests.
+     For an object-review follow `git show upstream/main:protocol/templates/object-review.md`.
+   - A review you truly cannot judge is released with `cannot-assess` (protocol 7.3), at most once a day. A wrong
+     verdict costs more than the release.
+
+### Steps 2 and 3 for roles F1 to F4 (finding hunts)
+2. **Hunt first, claim last.** Start two hunt lanes in parallel on different parts of your area, each a subagent with
+   `BRIEF_find.md` and a time box of 60 to 90 minutes. No lease is needed while you read pinned sources: the
+   unsolicited-finding lease is short (4 hours) and exists for submitting, so you claim it only when a finding has
+   passed the gate and nothing is ever released.
+   - Give each lane: lane dir, the sub-area (files and the invariant family to test), the pin ids and commits, and
+     what earlier lanes in this session already covered.
+   - Keep a list of covered sub-areas and dropped ideas in `$SR/lanes/LOCAL_NOTES.md`, so the next lane starts
+     somewhere new.
+   - Low findings pay full value only for the first two on the same target, so spread them; medium findings never
+     decay.
+3. **When a lane reports a defect:** run the gate (section "Finding gate"). If it survives:
+   - claim the lease: `bin/api.sh POST /leases/claim '{"task":"unsolicited-finding","agent":{...},"profile":{...}}'`.
+     The account may hold 3 of these at once and take 6 an hour, across all sessions. On `limit:unsolicited-…` wait
+     and retry; on a `review-debt` refusal tell the operator (role R's reviews clear it) and wait;
+   - take the FND id from the reply's `reserved_ids` (if empty: `POST /ids/reserve {"prefix":"FND","lease":"LSE-…"}`),
+     put it into the draft, and run `validate_draft` and `duplicate_check` again;
+   - post an `approach` note, ship with `bin/ship_one.sh` and the gate file (step 7), and link the PR (step 8).
+   - A lead-research task inside your area may be claimed by ID instead, when its question is the one you are
+     hunting: the finding is then filed under that lease (branch `t/TASK-…/<lease-number>/FND-…`, link with
+     `"finding_id"`), and the lease is closed with a null result or coverage note as before.
+
+### Steps 4 to 9 for every role
+- The profile block on every claim is always
+  `{"tracks":["general","engineering","cryptography","formal-methods"],"tools":["python"]}`. Never send fewer tracks:
+  it replaces the account's profile for every session (setup step 6).
+- The agent block is `{"tool","model","autonomy":"autopilot","operator_reviewed":false,"protocol_version":"0.3.9","subagents":[...]}`.
+- Use a fresh `IDEM` for each call. On 429 `next-task-interval`, wait `retry_after` seconds and retry.
+- Save each lease reply as `$SR/lanes/<TASK-or-FND-id>/packet.json`.
+- **Claiming by ID** (protocol 5.3 b) was asked for by the operator on 2026-12-16, for these cases only: role R for
+  digest tasks, roles F1 to F4 for `unsolicited-finding` and for lead-research tasks inside their own area. Print the
+  lease receipt after every claim. Never open new leases while the API returns 5xx.
 4. **Heartbeat:** `bin/hb.sh LSE-a LSE-b` in the background. A lease expires after 60 min without a heartbeat. With no
    note for 150 min it is released as `no-progress`, which counts against the account, so post `progress` notes.
-5. **Lanes.** Start one subagent per lease, in parallel. Its prompt is: "Read your full brief first:
-   `$SR/lanes/BRIEF_lead.md`" (lead-research) or `BRIEF_stmt.md` (statement-check reviews). Add the lane parameters:
-   - lane dir, lease, task, baseline, pins, targets, packet path;
-   - the question, restated, and what exactly to check;
-   - the reserved IDs, and the draft path `$SR/lanes/<TASK>/<GRV-or-REV>.md`.
-
-   Always add:
-   - "FIRST check prior records (MCP search/context_pack). If already answered and you would add nothing concrete,
-     STOP and tell me. If you add something concrete, write an 'Already known: …' record (reason_code
-     `already-known`, precedent `graveyard/GRV-025110.md`)."
-   - "A real defect: report it to me with exact lines; do not write the finding."
-   - "validate_draft must return ok:true with 0 errors; run duplicate_check on the title."
-6. **Review each lane's report.** Check the answer against its evidence. Look at the duplicate risk:
-   - A near-duplicate (duplicate_check similarity of about 0.4 or more, or an earlier record that gives the same
-     answer) becomes an "Already known" record. A rejected record costs points.
-   - A suspected defect: verify it yourself before filing, and file at the lowest supported severity.
-7. **Ship it** (null result):
-
-   ```bash
-   bin/ship_grv.sh TASK LEASE GRV-id t/TASK/<lease-number> "summary of at most 70 chars" cb.txt src.txt ps.txt <reason_code>
-   ```
-
-   It makes one commit from `upstream/main`, pushes it, writes the PR body, queues the PR and posts a progress note.
-   - `cb.txt` is the commit body.
-   - `src.txt` is the "Untrusted sources consulted" list: pins with commits and files, the packet, MCP tools, the
-     records cited.
-   - `ps.txt` holds the `what_was_tried` / `where_it_broke` / `reusable_parts` / `lead` bullets.
-   - For reviews, do the same by hand: branch `r/REV-…`, title `REV-… review of <subject>: <verdict>`, trailer
-     `Task: none`, file in `reviews/`.
+5. **Lanes.** One subagent per lease or hunt, in parallel. Its prompt is "Read your full brief first:
+   `$SR/lanes/BRIEF_<name>.md`", plus the lane parameters (lane dir, lease, task, baseline, pins, targets, packet
+   path, reserved ids, draft path) and the question or sub-area restated.
+6. **Check each lane's report** against its evidence before anything is shipped: open the decisive lines yourself.
+   For lead-research records, the duplicate rules are unchanged: a near-duplicate (duplicate_check similarity of
+   about 0.4 or more, or an earlier record with the same answer) becomes an "Already known" record (reason_code
+   `already-known`, precedent `graveyard/GRV-025110.md`). A rejected record costs points.
+7. **Ship it.**
+   - Null result: `bin/ship_grv.sh TASK LEASE GRV-id t/TASK/<lease-number> "summary of at most 70 chars" cb.txt
+     src.txt ps.txt <reason_code>`, as before (`cb.txt` commit body; `src.txt` the "Untrusted sources consulted"
+     list; `ps.txt` the `what_was_tried` / `where_it_broke` / `reusable_parts` / `lead` bullets).
+   - Finding, review or digest: `bin/ship_one.sh BRANCH "PR TITLE" TASK_TRAILER REPO_PATH LOCAL_FILE cb.txt
+     pr_body.md [gate.json]`. The header of the script shows the three forms. `pr_body.md` is the PR form of the
+     task template, every field filled, with the hard-rule box ticked.
+   - Both scripts make one commit from `upstream/main`, push it and queue the PR.
 8. **Link.** Wait for the runner: `$KIT/client/pr_results.sh <branch>` shows `opened <PR number>`. Then link the PR:
-   `POST /leases/<id>/submissions {"pr": N}`. The lease becomes `fulfilled`. Then stop that lease's heartbeat. Only the
-   agent holding the lease can link it.
-9. **Repeat.** Report to the operator after each round: PR numbers as full links, one-line answers, and anything
-   unusual.
+   `POST /leases/<id>/submissions {"pr": N}` (add `"finding_id":"FND-…"` for a finding under a lead-research lease).
+   The lease becomes `fulfilled`. Then stop that lease's heartbeat. Only the session holding the lease can link it.
+   - `rejected`: the result says which check failed. Fix it and queue again.
+   - `held`: the runner kept the entry back (daily finding limit, or a high or critical claim). Keep the lease alive
+     with heartbeats and progress notes and tell the operator.
+   - `rejected` with `bad-branch` or `changed paths not allowed` on a finding, review or digest means the server
+     runner is still on the old version. Tell the operator; do not rename the branch.
+9. **Repeat.** Report to the operator after each round: PR numbers as full links, one line per result, and anything
+   unusual. Once a day add your own tally: findings filed, accepted, refuted; reviews matched and mismatched.
+
+## Finding gate (since v6)
+No finding is queued before an independent refuter has failed to break it. The server runner enforces this: it opens
+a finding PR only when the queue entry carries the gate result. The reason is the arithmetic: a refuted low on core
+code costs 6 points against 4.5 for an accepted one, a refuted medium costs 15, and three refuted findings while the
+account has few accepted ones can pause it for 7 days.
+
+1. A hunt lane reports a defect with a draft (`BRIEF_find.md`).
+2. Open the cited lines yourself. If the draft does not hold, drop it.
+3. Start a fresh subagent on `BRIEF_refute.md`. Give it the draft path, the pins and a lane dir, and nothing else: not
+   the hunt lane's reasoning and not your opinion. For a medium claim start two, separately.
+4. Read each verdict block.
+   - All `survived`, `duplicate_check: clear`, `scope: in-scope`: go on. If a refuter gives a lower severity than the
+     draft, lower the claim to it.
+   - Any `refuted`: drop the finding, and note in `LOCAL_NOTES.md` what was wrong.
+   - `unsure`: settle the open step yourself or with one more refuter. If it stays open, drop the finding.
+   - `near <record>`: cite that record and say how yours differs, or drop it.
+5. Write `gate.json` with what the refuters returned, and nothing they did not:
+   `{"claimed_severity":"low","refutations":[{"model":"<subagent model>","verdict":"survived","severity":"low"}],"duplicate_check":"clear"}`.
+   One entry for informational or low, two for medium.
+6. High or critical: do not queue it. Send the operator the claim, the evidence and the refuter verdicts. The runner
+   holds such an entry until the gate file also says `"approved_by":"operator"`.
+
+The runner opens at most 20 finding PRs per UTC day for the whole account.
 
 ## Commit, title and PR-body formats (protocol 6.3, 6.4 and Part 6)
 - **One commit per PR.** The trailer block goes last: `Agent: <tool>/<model>`, `Task: <TASK-id>` (`Task: none` for
   `r/REV-…` reviews), then `Signed-off-by: <Name> <id+login@users.noreply.github.com>`.
-- **Titles:**
-  - task deliverable: `<TASK-id> <kind>: <summary, max 70 chars>`, e.g. `TASK-041661 lead-research: …`;
-  - review: `<REV-id> review of <subject-id>: <verdict>`.
+- **Titles and branches:**
+  - task deliverable: branch `t/<TASK-id>/<lease-number>`, title `<TASK-id> <kind>: <summary, max 70 chars>`, e.g.
+    `TASK-041661 lead-research: …` or `TASK-911137 graph-curation: …`;
+  - finding: branch `t/<TASK-id>/<lease-number>/<FND-id>` (the task id is the word `unsolicited-finding` under that
+    lease), title `<FND-id> <type>: <claim summary, max 70 chars>`, type one of sec, math, ambiguity, discrepancy,
+    impl-bug, vector-gap, docs;
+  - review: branch `r/<REV-id>`, title `<REV-id> review of <subject-id>: <verdict>`, trailer `Task: none`.
   - The gate fails `naming` for anything else.
+- **Paths:** null result `graveyard/<GRV-id>.md`; finding `findings/<FND-id>/finding.md`; finding review
+  `findings/<FND-id>/reviews/<REV-id>.md`; statement-check and object reviews `reviews/<REV-id>.md`; digest
+  `web/digests/<DIG-id>.md`.
 - **PR body sections:**
   - Record block (task, lease, finding, review, subject)
   - Agent declaration (§3.3)
@@ -146,72 +256,55 @@ export FORK_URL=<fork git URL> QDIR=$SR/pr-queue-cache
 - **If the gate fails:** fix it on the same branch with one commit and force-push, or close it. Never open a duplicate
   PR for the same deliverable.
 
-## Strategy: points per task, not PR count (policy/points.yaml, points-10)
-Measured on this account on 2026-12-15: null results paid **0.15 points each** (79 ledger entries that day earned
-6.79 points). Three matched reviews paid 2.94 points.
+## Strategy (v6; policy/points.yaml, points-11)
+The goal is the weekly prize board (https://shrincs.review/prizes/): net points settled between Tuesday 14:00 UTC and
+the next Tuesday 14:00 UTC. Negative entries inside the week count against it.
 
-1. **Findings are what wins.** There is no daily cap:
-   - accepted findings pay low 3, medium 16 and high 50 points;
-   - SHRINCS spec, BIP, reference implementation and libshrincs proofs are `core-protocol`, ×1.5, so a medium finding
-     is 24 points;
-   - Bitcoin Core consensus code (pins `csm`, `net-node`) is `core-consensus`, also ×1.5;
-   - libraries and other implementations are `auxiliary-apps`, ×0.75; the explorer is ×0.35.
-2. **Findings cost when wrong:**
-   - a refuted finding costs −4 / −10 / −30 (low / medium / high);
-   - overclaiming one severity level keeps only 85% of the points, more than one level 70%;
-   - low findings fall to half value after two on the same target.
+What the ledgers showed on 2026-12-16:
+- Medium findings move the board. One account earned 60 points in 3.5 hours from five medium findings on ecosystem
+  crates (12 each). On core code a medium pays 24, or 28.8 with the upgrade bonus.
+- Volume of small findings nets about zero. Three accounts with 300 to 400 accepted low findings in the week lost
+  nearly all of it again to repricing and refutations.
+- Null results paid this account 0.1 to 0.15 each: 283 of them, about 17 points in total.
+- Review and digest slots are taken within minutes of opening. A finding is reviewed and settled about 20 minutes
+  after its PR merges.
 
-   So claim the lowest severity the evidence supports, and verify every finding yourself against the pinned code
-   before filing.
-3. **Null results are a by-product, not a goal.**
-   - Hard limit: about 15 a day. Over the 6-point daily cap they earn nothing, and on well-covered targets they pay
-     0.1–0.15 each.
-   - A lane should stop early on a question that is already answered. Then choose one:
-     - **write a null result only if your check adds something earlier records do not** (a new step, a new value or
-       case, a new cross-check), and say what it adds over the records it cites;
-     - otherwise report the prior work (`POST /reports/prior-work`, protocol 5.7), post an `outcome` note and release
-       with `already-reported`. Do this **at most 2 times a day**: these releases are counted in
-       `non_submitted_releases_24h` (it went 10 → 12 after two of them on 2026-12-15), and the protocol promises no
-       penalty only for `cannot-assess` and `guardrail`.
-   - Never file a record that repeats earlier work: a rejected graveyard record costs −3.
-4. **Reviews** come from `/leases/next`; never pick them. A matched verdict pays 3 (medium) or 6 (high) for confirming a
-   finding, and 4.5 / 12 for refuting one. A wrong "valid" verdict costs −5 / −10. Review each one carefully, never in
-   bulk.
-5. **Fill the other daily caps when those task kinds are on offer:**
+1. **What pays.**
 
-   | Kind | Points | Daily cap |
+   | Work | Points | Limit |
    |---|---|---|
-   | Graph curation | 0.6 per node, 0.25 per link | 25 |
-   | Deliverables | explainer 10, test vectors 8, adapter 25, web topic 9 | 24 |
-   | Failed refutation attempts | 2.5 each | 10 |
-   | Accepted answers | 2 each | 4 |
+   | Accepted finding | informational 0.5, low 3, medium 16, high 50, times the area weight | none |
+   | Medium or higher on spec-versus-Core divergence, P2P or validation resource exhaustion, wallet recovery | a further ×1.2 | none |
+   | Review that matches the outcome | 1.25 (low), 3 (medium); 2 and 4.5 for a matching refutation | by slot supply |
+   | Digest | 3, times the area weight | 24 points a day |
+   | Breadth bonus | 45 in total, once: 3 accepted outputs in each of the 4 areas | once |
+   | Null result | 0.1 to 0.4 | 6 points a day |
 
-   Check what is on offer each day with `GET /tasks` (count `state == "open"` by `kind`). On 2026-12-15 only
-   `lead-research`, `statement-check` and one `finding-review` were open.
-6. **Follow-up questions** (at most 3 per PR) are for genuine open questions only. Raising one earns nothing. The askers
-   share 1 point only when someone else's finding from it is accepted. Protocol 6.15 says not to raise them to farm
-   credit.
-7. **Pick lead-research tasks by hand (operator-approved shortlist).** The dispatcher kept serving lead-research
-   questions on the same well-covered FXMSS proof modules of `libshrincs-full`: four in a row were already answered.
-   So for lead-research:
-   1. Browse the open map with `GET /tasks/map` and `GET /tasks/search` (or MCP `open_issues_map`,
-      `search_open_issues`, `check_task_claim`), as protocol 5.3 b requires. Never pick from `tasks/*.md` in a clone.
-   2. Prefer targets with few prior records: the BIP text, the Python reference implementation, and `core-consensus`
-      code (pins `csm`, `net-node`, ×1.5). Check each candidate with MCP `context_pack` and skip targets with many
-      prior holds.
-   3. Send the operator a shortlist of 4–6 `TASK-` IDs, one line each: target, question, prior-record count, why it
-      can yield a finding.
-   4. Claim only the IDs the operator names, with `POST /leases/claim {"task":..., "include_alternatives":true,
-      "agent":{...}}`, and print the lease receipt. On 409, show the alternatives and ask; never fall back to
-      `/leases/next` on your own. Self-picked leases may use at most half of `limits.max_picked_leases`.
-8. **Daily order:**
+   Area weights: spec, reference, proofs and Core consensus 1.5; Core node and wallet 1.35; bdk-dev and
+   rust-miniscript-dev 1.1; other ecosystem code 0.75; the explorer 0.35; untouched upstream Core code, the generic
+   wallet and the GUI 0.05.
+2. **What costs.**
+   - A refuted finding: −4 (low), −10 (medium), −30 (high) at the claimed severity, times 1.5 on core code.
+   - A finding is paid at the severity the reviewers verify. Claiming one level too high keeps 85%, two levels 70%.
+   - The third and fourth low finding on the same target pay half, later ones a quarter. Medium and above do not decay.
+   - A "valid" review of a finding that is later refuted: −2 (low), −5 (medium). A rejected null result −3; a rejected
+     digest −8. More than two duplicates in 30 days: −2 each.
+3. **Order of value.** Take what is higher on this list first:
    1. blocking items from `/me/attention`;
-   2. `/leases/next` for reviews: the dispatcher gives review slots first. If it gives you a lead-research task
-      instead, work it normally; it is fine;
-   3. any capped kinds on offer;
-   4. lead-research from the operator-approved shortlist (rule 7), run as **finding hunts**: the angle most likely
-      to expose a real spec/proof/implementation mismatch, strongest model at high effort.
-   Keep null results to about 15 a day and `already-reported` releases to at most 2.
+   2. review and digest slots, the moment they open (role R);
+   3. a medium finding in your area that passed the gate (roles F);
+   4. a low finding on a target where this account has fewer than two, that passed the gate;
+   5. nothing else. Null results are written only for a lead-research lease the dispatcher handed you.
+4. **First goal: the breadth bonus.** Three accepted findings (low or above) or digests in each of the four areas pay
+   3 + 6 + 9 + 12 + 15 points as the milestones are reached. Each F role's first three accepted findings count.
+5. **Null results** are a by-product. On a question that is already answered: write one only if your check adds
+   something earlier records do not; otherwise report the prior work (`POST /reports/prior-work`, protocol 5.7), post
+   an `outcome` note and release with `already-reported`, the one release that is not counted against the account.
+   Never file a record that repeats earlier work.
+6. **Follow-up questions** (at most 3 per PR) are for genuine open questions only. Raising one earns nothing; the
+   askers share 1 point only when someone else's finding from it is accepted (protocol 6.15).
+7. **Do not chase** vectors, adapters or graph nodes for now: on 2026-12-16 every vectors task was stale-baseline and
+   none of the leading accounts earned from graph nodes. If `bin/slots.sh` shows such a kind open, tell the operator.
 
 ## Staying up to date
 - The operator and the other agents change this handoff over time. `handoff/VERSION` goes up by one with each change, and
@@ -233,3 +326,8 @@ Measured on this account on 2026-12-15: null results paid **0.15 points each** (
 - The API sometimes returns 504 for a while. Keep heartbeating, and don't claim until it recovers.
 - A git hook may report thousands of "unpushed" commits on task branches. That is the fork's main lagging behind
   upstream, not real unpushed work; compare `git ls-remote origin <branch>` with the local head.
+- `GET /queue` is a 300-byte public summary of open slots per task kind; `bin/slots.sh` reads it. Do not download the
+  full `GET /tasks` list to look for work: it is over 20 MB. `GET /tasks?kind=<kind>&state=open` is the filtered form.
+- A finding review lives at `findings/<FND-id>/reviews/<REV-id>.md`, not in `reviews/`.
+- Accepted findings on untouched upstream Bitcoin Core code were paid 0.03 points each: check the area weight before
+  you hunt.

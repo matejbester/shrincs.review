@@ -3,6 +3,23 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v6 (2026-12-16)
+The operator has set a new goal (the weekly prize board) and a new way of working. Reread the whole manual once.
+- **Roles.** Each session has one role, given by the operator at start: R (reviews and digests) or F1 to F4 (finding
+  hunts, one area each). Manual: "Roles" and "The cycle". If you have no role, ask before claiming.
+- **Finding gate.** Findings no longer wait for the operator. A fresh refuter subagent (`briefs/BRIEF_refute.md`)
+  must fail to break each one; the result travels in `gate.json` and the server runner opens only gated findings.
+  High and critical claims still go to the operator. Manual: "Finding gate".
+- **Claiming by ID** is now allowed without asking each time, for digest tasks (role R), `unsolicited-finding` and
+  lead-research tasks inside your own area (roles F). The operator-approved shortlist of v5 is gone.
+- **Strategy** rewritten for points-11. Medium findings on core code first; reviews and digests the moment a slot
+  opens; null results only for leases the dispatcher hands you; no releases except `already-reported`.
+- **New scripts:** `bin/slots.sh` (what paid work is open), `bin/wait_slot.sh` (wait for it without model time),
+  `bin/ship_one.sh` (ship a finding, review or digest). `kit/client/enqueue_pr.sh` takes `GATE_FILE`.
+- **New briefs:** `BRIEF_find.md`, `BRIEF_refute.md`, `BRIEF_review.md`, `BRIEF_digest.md`. `BRIEF_lead.md` and
+  `BRIEF_stmt.md` are unchanged, except that a defect found in a lead-research lane now goes through the gate.
+- **Setup step 5** lists five more reference files to copy into `$SR/lanes/`.
+
 ## v5 (2026-12-15)
 - Manual, "Strategy" section, rules 3, 7 and 8:
   - lead-research is now picked from a shortlist the operator approves (browse `/tasks/map` and `/tasks/search`,

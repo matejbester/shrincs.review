@@ -4,6 +4,7 @@
 # Push BRANCH to the fork first. Any agent with push access to the fork can use this.
 #   FORK_URL   fork git URL (required), e.g. https://github.com/<owner>/shrincs.review-fork.git
 #   QDIR       local cache of the queue branch (default: ~/.cache/pr-queue)
+#   GATE_FILE  optional JSON file; its content is stored as "gate" in the entry (required for findings)
 set -euo pipefail
 : "${FORK_URL:?set FORK_URL}"
 BRANCH="$1"; TITLE="$2"; BODY="$3"; RC="${4:-}"
@@ -13,9 +14,11 @@ git -C "$QDIR" fetch -q origin pr-queue && git -C "$QDIR" reset -q --hard origin
 ID="${BRANCH//\//__}"
 mkdir -p "$QDIR/queue"
 python3 -I - "$BRANCH" "$TITLE" "$BODY" "$RC" "$QDIR/queue/$ID.json" <<'EOF'
-import json, sys
+import json, os, sys
 branch, title, body_file, rc, out = sys.argv[1:]
 e = {"branch": branch, "title": title, "body": open(body_file, encoding="utf-8").read()}
+if os.environ.get("GATE_FILE"):
+    e["gate"] = json.load(open(os.environ["GATE_FILE"], encoding="utf-8"))
 if rc == "replace_closed":
     e["replace_closed"] = True
 json.dump(e, open(out, "w", encoding="utf-8"), indent=1)
