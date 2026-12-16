@@ -59,7 +59,9 @@ mkdir -p "$QUEUE/results"
 
 opened=0; wrote=0
 fnd_today="$(python3 -I "$LIB" count "$QUEUE/results")"
-TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+# Scratch files go under WORKDIR, not /tmp: on 2026-12-16 the server's /tmp filled up, and a body file that cannot
+# be written would have marked a good entry as rejected.
+TMP="$(mktemp -d -p "$WORKDIR" runtmp.XXXXXX)"; trap 'rm -rf "$TMP"' EXIT
 
 record() { # id branch status pr url message
   if [ "$DRY_RUN" = 1 ]; then log "DRY $1: $3 ${4:+PR $4 }$6"; return; fi
