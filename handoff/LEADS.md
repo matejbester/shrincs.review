@@ -1,3 +1,4 @@
+# PILOT CLOSED 2026-12-16 22:25 UTC: 10 leads worked, 0 new (all covered by accepted findings or merged records). Do not work these leads.
 # LEADS: null-result records whose conclusion was disputed and that have no finding yet (handoff v36, 2026-12-16)
 
 These are leads for the finding hunt, nothing more. Each line names a merged null-result record (GRV), what it
