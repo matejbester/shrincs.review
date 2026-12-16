@@ -3,6 +3,14 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v24 (2026-12-16)
+- **Restart your slot script now if it is running** (stop it, then start it again): the new `grab_slot.sh` reads your
+  line of `handoff/ROLES` every two minutes while it waits and stops claiming (`NO-CLAIM`, exit 4) when the line
+  names another role or carries a hold. Lingual ran out of usage at 13:08 UTC and its old script could still claim.
+- `ROLES` lines may end with a hold-until time; `bin/update.sh` prints `HOLD until ...` (manual, "Roles").
+- After a stop: check every lease you held before you ship anything for it (manual, "Roles").
+- New session **Details** (role R). Lingual is held until 16:05 UTC.
+
 ## v23 (2026-12-16)
 - **Do not ask the operator which role to take next.** When your area is exhausted or you are blocked, the note on
   your line in `handoff/ROLES` says what to take; take it and go on (manual, "Roles").

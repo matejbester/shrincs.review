@@ -22,7 +22,12 @@
 # Each reply is saved as $SR/lanes/packet-<UTC time>.json and one line per claim is printed:
 #   CLAIMED <task kind> <task id> <lease id> <packet file>
 # Exit 0 = at least one claim (read every CLAIMED line). Exit 1 = timeout, nothing claimed. Exit 3 = a claim call
-# was refused or failed and nothing was claimed (reply printed).
+# was refused or failed and nothing was claimed (reply printed). Exit 4 = your line in handoff/ROLES says you must not
+# claim now (another role, or a hold): nothing claimed, run bin/update.sh.
+# Since v24 the script reads your line of handoff/ROLES when it starts and every ORDERS_SECONDS (default 120) while it
+# waits (a git fetch of your handoff clone, no model time). It stops claiming as soon as that line names another role
+# or carries a hold time that has not passed. This is how the orchestrator stops the script of a session whose model
+# has run out of usage: without it the script went on claiming for up to 50 minutes and the leases expired unworked.
 # A review call can come back with a lead-research task: a directed question (`Question: ASK-...`) ranks above
 # reviews, or someone else took the slot first. The script then stops at once; work the task (manual, role R) and do
 # not release it. It does not call again until the open review slots change (or 15 minutes pass).
@@ -40,6 +45,22 @@ TURL=${GRAB_TASKS_URL:-https://shrincs.review/api/v1/tasks}
 DURL=${GRAB_DIGEST_URL:-https://raw.githubusercontent.com/shrincsnet/shrincs.review/main/web/digests}
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
 NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0
+ORD=${ORDERS_SECONDS:-120}; case "$ORD" in ''|*[!0-9]*) ORD=120;; esac; ONEXT=0
+
+# orders: prints nothing while this session may claim. Otherwise prints the reason. It reads this session's line
+# "Name|Role|since|note|hold-until" from handoff/ROLES on the handoff clone's remote. No name, no clone or no
+# network: prints nothing (the script then works as before v24).
+orders() {
+  local src=${HANDOFF_SRC:-$SR/handoff-src} name line role hold
+  name=$(head -1 "$SR/.session_name" 2>/dev/null | tr -dc 'A-Za-z0-9_-'); [ -n "$name" ] || return 0
+  [ -d "$src/.git" ] || return 0
+  git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 -C "$src" fetch -q origin pr-queue 2>/dev/null || return 0
+  line=$(git -C "$src" show FETCH_HEAD:handoff/ROLES 2>/dev/null | grep -v '^#' | awk -F'|' -v n="$name" 'tolower($1)==tolower(n) {print; exit}')
+  [ -n "$line" ] || return 0
+  role=$(printf '%s' "$line" | cut -d'|' -f2); hold=$(printf '%s' "$line" | cut -d'|' -f5 | tr -dc '0-9T:-')
+  if [ "$role" != R ]; then echo "your line in handoff/ROLES says role $role, not R"; return 0; fi
+  if [ -n "$hold" ] && [ "$(date -u +%Y-%m-%dT%H:%M)" \< "$hold" ]; then echo "your line in handoff/ROLES holds you until $hold UTC"; fi
+}
 
 # first open task of a kind that has a free slot and is not in the space-separated list $2 ("#digest" tasks only for
 # graph-curation)
@@ -69,6 +90,14 @@ for t in ts:
 while :; do
   NOW=$(date +%s)
   [ "$NOW" -ge "$END" ] && break
+  if [ "$NOW" -ge "$ONEXT" ]; then
+    ONEXT=$(( NOW + ORD )); WHY=$(orders)
+    if [ -n "$WHY" ]; then
+      echo "NO-CLAIM: $WHY. Run bin/update.sh and do what it says."
+      [ "$NCL" -gt 0 ] && exit 0
+      exit 4
+    fi
+  fi
   [ "$NCL" -gt 0 ] && [ "$NOW" -ge "$BEND" ] && break
   [ "$NREV" -ge "$MAXREV" ] && [ "$NDIG" -ge "$MAXDIG" ] && break
   WHAT=$(curl -sS --max-time 25 "$QURL" 2>/dev/null | python3 -I -c '

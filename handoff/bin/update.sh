@@ -32,9 +32,18 @@ role_report() {
     echo "ROLE-UNKNOWN: no line for \"$name\" in $F. Keep your current role and tell the operator."
     return 0
   fi
-  IFS='|' read -r _ role since note <<< "$line"
+  local hold
+  IFS='|' read -r _ role since note hold <<< "$line"
+  hold=$(printf '%s' "${hold:-}" | tr -dc '0-9T:-')
   old=$(head -1 "$SR/.role" 2>/dev/null | tr -dc 'A-Za-z0-9_-')
   echo "ROLE $name: $role (since $since UTC). $note"
+  if [ -n "$hold" ]; then
+    if [ "$(date -u +%Y-%m-%dT%H:%M)" \< "$hold" ]; then
+      echo "HOLD until $hold UTC: claim nothing before then (the slot script refuses too). Finish and ship what you hold."
+    else
+      echo "(a hold until $hold UTC has passed: you may claim again)"
+    fi
+  fi
   if [ "$role" != "$old" ]; then
     echo "ROLE-CHANGED ${old:-(none recorded)} -> $role. If $role is not the role you are working now: start nothing new"
     echo "  for the old role, finish and ship what you hold (never release a lease), then reread \"Roles\" and the steps"

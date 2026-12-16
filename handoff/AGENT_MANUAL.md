@@ -84,6 +84,12 @@ edits that file, and `bin/update.sh` prints your line on every run:
 - `NAME-NEEDED`: the session has no name yet. Read "Which session are you" at the top of `ROLES`, store your name
   once in `$SR/.session_name` and run `bin/update.sh` again. If no line fits, ask the operator; do not guess.
 - `ROLE <name>: <role> ...`: your role now.
+- `HOLD until <time> UTC`: claim nothing before that time; finish and ship what you hold. The orchestrator sets a
+  hold when a session's model has run out of usage. The slot script reads your `ROLES` line every two minutes and
+  stops claiming (`NO-CLAIM`, exit 4) when the line carries a hold or names another role. Without that, the script
+  of a stopped session went on claiming and the leases expired unworked. When you start again after a stop: run
+  `bin/update.sh`, then check every lease you held with `bin/api.sh GET /leases/<id>` and ship nothing for a lease
+  that is no longer `active`.
 - `ROLE-CHANGED <old> -> <new>`: start nothing new for the old role, finish and ship what you hold (never release a
   lease), then reread this section and the steps for the new role, and go on in it. One line to the operator.
 
@@ -232,6 +238,7 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    - limits: never hold more than three review leases and two digest leases. Set `MAX_REVIEWS=1` or `MAX_REVIEWS=0`
      and `MAX_DIGESTS=0` for a run when you are near them. At most 6 digests per UTC day (the deliverable cap is 24
      points a day at 4.5 each): after the sixth, run with `DIGESTS=0`;
+   - on `NO-CLAIM` (exit 4) your `ROLES` line changed or holds you: run `bin/update.sh` and do what it prints;
    - on `timeout`, run `bin/update.sh` and then the script again, so you never wait on an old script. Waiting costs no
      model time; restarting does. Do not call `/leases/next` yourself: with only lead-research open it hands you a
      bulk question.
