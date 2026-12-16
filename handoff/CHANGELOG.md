@@ -3,6 +3,12 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v20 (2026-12-16)
+- **Question-sourcing tasks** (lead-research, subject `…#sourcing`, priority 96) are new on 2026-12-16 and outrank
+  reviews. Manual, role R, step 3 says how to work one (questions through `POST /questions`, no PR). The script no
+  longer stops after it is handed one: only one can be held, so the next call gives a review again. Tested with a
+  stub (sourcing task, then two reviews, 10 seconds apart).
+
 ## v19 (2026-12-16)
 - **Five sessions, new role split** (manual, "Roles"): R; F2 = the whole Core fork (F1 is merged into it), wiring
   omissions first; F3 = spec, reference and C library; F4 = wallet libraries and the bdk-hashcover campaign; F5 (new)

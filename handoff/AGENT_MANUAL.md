@@ -217,6 +217,14 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
        is open. An accepted answer pays 2 points, for about two answers a day. Work it properly with `BRIEF_lead.md`
        and a 30-minute box.
      - `Follow-up: LEAD-auto-...`: a follow-up to an earlier record. Same treatment.
+     - `List new security questions about …` (subject ends in `#sourcing`): a **question-sourcing task**. It ranks
+       above reviews (priority 96), you may hold one at a time and take 10 a day, and while you hold one the next
+       call gives reviews again, so the script goes on taking them. There is no PR and no file: one lane sends up to
+       25 new questions, each with `POST /questions {"title","question","why","targets":[…],"lease":"LSE-…"}`, as
+       the work packet says. A question that repeats existing work is refused and not counted. The lease ends by
+       itself when 25 are in; if the part has no more good questions, end it with
+       `POST /leases/<lease>/sourcing-done`. A full batch pays 1.25 points, fewer pro rata. One lane, 30-minute box;
+       send questions a reviewer could turn into a finding, not filler. Never release it.
      - any other lead-research task (it came with an object-review or statement-check call): a short check with
        `BRIEF_lead.md` and a 20-minute box; ship the null result or "Already known" record.
 

@@ -39,7 +39,7 @@ D="$(dirname "$0")"; API=${GRAB_API:-$D/api.sh}; QURL=${GRAB_QUEUE_URL:-https://
 TURL=${GRAB_TASKS_URL:-https://shrincs.review/api/v1/tasks}
 DURL=${GRAB_DIGEST_URL:-https://raw.githubusercontent.com/shrincsnet/shrincs.review/main/web/digests}
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
-NCL=0; NREV=0; NDIG=0; HELD=" "; BEND=0; GSKIP=0
+NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0
 
 # first open task of a kind that has a free slot and is not in the space-separated list $2 ("#digest" tasks only for
 # graph-curation)
@@ -146,7 +146,14 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
       if [ "$PATHX" = /leases/claim ]; then
         NDIG=$((NDIG+1))
       elif [ "$KIND" = lead-research ]; then
-        echo "$SIG $(date +%s)" > "$SR/.lost_review_sig"; exit 0
+        # A question-sourcing task (subject "<area>#sourcing") outranks reviews, but only one may be held at a
+        # time: with it in hand the next call gives a review again, so go on. Any other lead-research task
+        # (a directed question, a follow-up) means the review slot was not for us: stop and wait.
+        if [ "$NSRC" = 0 ] && python3 -I -c 'import json,sys; t=json.load(open(sys.argv[1])).get("task",{}); sys.exit(0 if str(t.get("subject") or "").endswith("#sourcing") else 1)' "$OUT" 2>/dev/null; then
+          NSRC=1
+        else
+          echo "$SIG $(date +%s)" > "$SR/.lost_review_sig"; exit 0
+        fi
       else
         NREV=$((NREV+1)); rm -f "$SR/.lost_review_sig"
       fi
