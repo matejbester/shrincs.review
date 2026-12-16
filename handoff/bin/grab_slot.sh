@@ -31,6 +31,9 @@
 # waits (a git fetch of your handoff clone, no model time). It stops claiming as soon as that line names another role
 # or carries a hold time that has not passed. This is how the orchestrator stops the script of a session whose model
 # has run out of usage: without it the script went on claiming for up to 50 minutes and the leases expired unworked.
+# Since v26 every run ends by writing one line to status/<YourName>.claims.txt on the queue branch: what it claimed
+# (task kind, task, lease) or that it claimed nothing. It is a background git push with its own cache ($SR/.status-cache),
+# no model time. The orchestrator needs it to know whose lease it is when a session stops. CLAIM_REPORT=0 turns it off.
 # A review call can come back with a lead-research task: a directed question (`Question: ASK-...`) ranks above
 # reviews, or someone else took the slot first. The script then stops at once; work the task (manual, role R) and do
 # not release it. It does not call again until the open review slots change (or 15 minutes pass).
@@ -52,6 +55,17 @@ ME=$(printf '%s' "${ME:-}" | tr -dc '0-9'); WANTR=0; [ -n "$ME" ] && WANTR=1
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
 NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0
 ORD=${ORDERS_SECONDS:-120}; case "$ORD" in ''|*[!0-9]*) ORD=120;; esac; ONEXT=0
+CLAIMS=""; ENDWHY=""
+# on every exit: one line for the orchestrator (see the header), in the background so the exit is not delayed
+end_report() {
+  [ "${CLAIM_REPORT:-1}" = 0 ] && return 0
+  [ -x "$D/report.sh" ] || return 0
+  local text="slot script (${MIN} min) ended: ${CLAIMS:+claimed $CLAIMS}"
+  [ -n "$CLAIMS" ] || text="$text${ENDWHY:-nothing claimed}"
+  ( REPORT_SUFFIX=claims REPORT_KEEP=60 QDIR="$SR/.status-cache" "$D/report.sh" "$text" >/dev/null 2>&1 & )
+  return 0
+}
+trap end_report EXIT
 
 # orders: prints nothing while this session may claim. Otherwise prints the reason. It reads this session's line
 # "Name|Role|since|note|hold-until" from handoff/ROLES on the handoff clone's remote. No name, no clone or no
@@ -107,7 +121,7 @@ while :; do
   if [ "$NOW" -ge "$ONEXT" ]; then
     ONEXT=$(( NOW + ORD )); WHY=$(orders)
     if [ -n "$WHY" ]; then
-      echo "NO-CLAIM: $WHY. Run bin/update.sh and do what it says."
+      echo "NO-CLAIM: $WHY. Run bin/update.sh and do what it says."; ENDWHY="no-claim order from ROLES"
       [ "$NCL" -gt 0 ] && exit 0
       exit 4
     fi
@@ -205,7 +219,8 @@ import json,sys
 d=json.load(open(sys.argv[1])); t=d.get("task",{}); l=d.get("lease",{})
 print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l.get("id"), sys.argv[1])' "$OUT" > "$SR/.last_claim_line"; then
       cat "$SR/.last_claim_line"
-      read -r _ KIND TASK _ < "$SR/.last_claim_line"
+      read -r _ KIND TASK LEASE _ < "$SR/.last_claim_line"
+      CLAIMS="$CLAIMS$KIND $TASK $LEASE; "
       NCL=$((NCL+1)); HELD="$HELD$TASK "; BEND=$(( $(date +%s) + BURST ))
       if [ "$PATHX" = /leases/claim ]; then
         NDIG=$((NDIG+1))
@@ -239,4 +254,4 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
   sleep 3
 done
 [ "$NCL" -gt 0 ] && exit 0
-echo timeout; exit 1
+ENDWHY="timeout, nothing claimed"; echo timeout; exit 1

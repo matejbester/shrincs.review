@@ -88,6 +88,10 @@ edits that file, and `bin/update.sh` prints your line on every run:
   second without asking and report it with `bin/report.sh`. The slot script accepts your claims as soon as `R` is one
   of the two. A note in `ROLES` that only says "then take role R" is not enough: until v25 the script refused a
   session whose line still named an F role (Minks, 13:18 UTC on 2026-12-16).
+- **Before you run out of usage: stop your slot script and report it** (`bin/report.sh "out of usage soon, slot
+  script stopped, holding LSE-…"`). A lease the script claims after your model has stopped cannot be worked by
+  anyone: the work packet exists only in your `$SR/lanes/`, and the lease blocks the task for an hour. Since v26 the
+  script logs its claims to `status/<YourName>.claims.txt`, so the orchestrator can see whose lease it is.
 - `HOLD until <time> UTC`: claim nothing before that time; finish and ship what you hold. The orchestrator sets a
   hold when a session's model has run out of usage. The slot script reads your `ROLES` line every two minutes and
   stops claiming (`NO-CLAIM`, exit 4) when the line carries a hold or names another role. Without that, the script

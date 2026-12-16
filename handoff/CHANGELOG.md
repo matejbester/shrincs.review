@@ -3,6 +3,16 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v26 (2026-12-16)
+- `grab_slot.sh` ends every run with one line in `status/<YourName>.claims.txt` on the queue branch: what it claimed
+  or that it claimed nothing (background push, no model time). Reason: at 13:53 UTC a script claimed the new digest
+  DIG-core-protocol-0046 (lease LSE-067121) and nobody could tell which session held it. Restart a running script.
+- **If you hold LSE-067121: it is worth 4.5 points; work it first and heartbeat it now.** If it expired, the script
+  claims the task again when it reopens.
+- A work packet exists only in the claiming session's `$SR/lanes/`; the API does not hand it out again. So before you
+  expect to run out of usage, stop the slot script (do not let it claim what you cannot work) and say so with
+  `bin/report.sh`.
+
 ## v25 (2026-12-16)
 - **Review verdicts (`BRIEF_review.md`, "Verdict"): if every fact you checked is true, the verdict is valid or
   valid-narrower, never invalid.** A finding claimed informational needs no broken requirement. Two "invalid"
