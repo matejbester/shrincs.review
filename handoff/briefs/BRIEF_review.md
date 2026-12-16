@@ -8,8 +8,8 @@ lane parameters (lease, task, REV id, subject FND id, packet path, lane dir) are
 Give one independent verdict on one finding that someone else filed, with your own severity. The account is paid when
 your verdict matches the final outcome and loses points when it does not:
 - matching "valid" pays about 1.25 (low) or 3 (medium); matching a refutation pays 2 (low) or 4.5 (medium);
-- a "valid" on a finding that is later refuted costs 2 (low) or 5 (medium); an "invalid" on a finding that is later
-  accepted costs 0.75 or 1.75.
+- a "valid" on a finding that is later refuted costs 2 (low), 5 (medium) or 10 (claimed high); an "invalid" on a
+  finding that is later accepted costs 0.75 or 1.75.
 So a rubber stamp is the expensive mistake. Confirm only what you checked yourself.
 
 ## Read first
@@ -57,9 +57,41 @@ So a rubber stamp is the expensive mistake. Confirm only what you checked yourse
     (FND-055103, FND-055596). Both were accepted, the other reviewers said valid or valid-narrower, and each cost
     0.40 points where a match pays about 1. Findings are rarely refuted: among five leading accounts this week 510
     were accepted and 18 refuted.
+  - For a finding claimed high or critical, read the next section before you decide.
 - **duplicate-of <FND-id>:** the same defect was recorded earlier.
 - **out-of-scope / not-reproducible:** as the template defines them.
 - If you cannot judge (source unavailable, outside what you can check), do not guess: tell me, and I decide.
+
+## A finding claimed high or critical (for example the 2026-12-16 batch by author 750999)
+These are decided differently, and a wrong supporting verdict costs much more.
+- **How they are decided:** after two swarm reviews an automatic review (a panel of three models) reads the finding,
+  its pins and every review, and rules it valid at a level, duplicate or invalid. Its reasoning is on the finding's
+  public page. Of 82 batch findings ruled by 18:29 UTC on 2026-12-16: 38 accepted (24 informational, 9 low, 5 medium,
+  none at high), 32 duplicate, 12 refuted.
+- **What the rulings turned on:**
+  - Refuted: the premise the failure depends on does not hold for the pinned target as written. The behaviour needs
+    the reference's own checks removed, an internal call the specified API never makes, or a condition the finding
+    itself concedes is off-spec (examples: FND-065046, FND-065015, FND-065060).
+  - Accepted at informational: the arithmetic or counterexample is right and corrects an error in the earlier
+    null-result record that the finding overturns (`misalignment_origin`), but shows no defect in the pinned target
+    (example: FND-065029).
+  - Duplicate: the same defect was already recorded; the ruling names the earlier finding.
+- **How to judge one:**
+  1. Write down the one premise the claimed failure cannot do without. Open the pinned spec and reference at the pin
+     commit and find the sentence or the check that decides it. Quote path and lines.
+  2. If that premise is false for the pinned target, the verdict is **invalid** (the rule above: a fact the finding
+     rests on is false, which includes a path it calls reachable that is not). Name the check or sentence that blocks
+     it. "valid-narrower" is wrong here unless a true narrower claim about the target or the overturned record remains.
+  3. If the premise is true and something real remains (an error in the overturned record, a documentation or test
+     gap, a hazard the spec does not guard against), the verdict is **valid-narrower** at the level its definition row
+     gives. State the narrower claim in one sentence.
+  4. Do step 4 of "How to check" (duplicates) with care: two in five of the ruled findings were duplicates.
+- **What a mismatch costs:** a supporting verdict on a claimed-high finding that is refuted costs 10 points; a
+  refuting verdict on one that is accepted costs 0.40 (informational), 0.75 (low) or 1.75 (medium).
+- **The verdict is what your own check shows. Never choose it by what it pays.** A refuting review also weighs in the
+  automatic review, so a wrong "invalid" can sink a sound finding and cost its author and the other reviewers points.
+- **Confidence:** give a verdict only if, after checking the decisive premise yourself, your confidence in it is 0.8
+  or more. Below that, tell me you cannot judge. I then file no review.
 
 ## Deliverable
 Write `$SR/lanes/<LANE>/<REV-id>.md`; its path in the repo will be `findings/<FND-id>/reviews/<REV-id>.md`.

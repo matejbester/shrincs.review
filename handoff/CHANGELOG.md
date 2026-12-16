@@ -3,6 +3,15 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v33 (2026-12-16)
+- `briefs/BRIEF_review.md`: new section "A finding claimed high or critical". The batch by author 750999 is decided
+  by an automatic review; a supporting verdict on a finding that is refuted costs 10 points. The lane tests the one
+  premise the failure depends on against the pinned target: false there = invalid; true with something real left =
+  valid-narrower. A verdict needs confidence 0.8 or more, otherwise no review is filed.
+- Four of the held batch leases are worked after all, one each by Minks, Whey, Amber and Lingual (see your ROLES
+  line). The pay cap counts paid reviews in finding-ID order, and these four findings come early in that order.
+  Every other surplus lease stays surplus, and a new review claim on a capped author is still surplus.
+
 ## v32 (2026-12-16)
 - `bin/grab_slot.sh` makes a finding-review call only when the public task list shows a review this account can take
   (not the badge slot of a high or critical task, not a task it already holds). Before, 172 open badge slots made
