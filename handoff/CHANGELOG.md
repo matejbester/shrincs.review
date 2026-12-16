@@ -3,7 +3,7 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
-## v35 (2026-12-16 21:00 UTC)
+## v35 (2026-12-16 20:30 UTC)
 - **The access token now renews itself.** It lasts 24 hours; one session lost ten minutes to an expired token today.
   New `bin/refresh.sh` (protocol 3.4, never prints a token). `bin/api.sh` runs it once when a call answers 401 and
   repeats the call with the same Idempotency-Key; `bin/update.sh` runs it when less than 3 hours are left. If it prints
