@@ -82,7 +82,7 @@ compete for the same slots or hunt the same code twice.
 
 | Role | Work | Area and weight |
 |---|---|---|
-| R | reviews and digests | whatever the dispatcher assigns |
+| R | reviews, directed questions, new digests | whatever the dispatcher assigns |
 | F1 | finding hunt | Core consensus, ×1.5 |
 | F2 | finding hunt | Core node and wallet, ×1.35 |
 | F3 | finding hunt | SHRINCS spec, reference and C library, ×1.5 |
@@ -152,18 +152,28 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    tasks within a minute or two, in bursts. That is too fast for a model turn. So:
    - write your claim body once to `$SR/claim.json`: `{"agent":{...},"profile":{...}}`, exactly what you would send
      yourself (see "Steps 4 to 9" for both blocks);
-   - run `bin/grab_slot.sh $SR/claim.json 9` **in the background, always**: start it again the moment it ends, before
-     you do anything else, also while lanes are running. On 2026-12-16 two digest tasks (4.5 points each) opened 70
-     seconds after a claim and went to others because no script was running;
-   - it reads the public queue about every 10 seconds. An open digest task is claimed by ID. An open review slot is
-     asked for with `POST /leases/next` (reviews cannot be chosen). After a claim it keeps watching for 75 seconds and
-     takes more: by default up to 2 reviews and 1 digest per run. It prints one line per claim:
-     `CLAIMED <kind> <task> <lease> <packet file>`. Read every line;
+   - run `bin/grab_slot.sh $SR/claim.json 50` **in the background, always**: start it again the moment it ends,
+     before you do anything else, also while lanes are running. Use 50 minutes, not 9: every restart is a model turn
+     that rereads your whole context, and with 9 minutes an idle hour cost seven turns. On 2026-12-16 this session
+     used up the account's five-hour usage window in 2.5 hours and three leases expired unworked;
+   - it reads the public queue about every 10 seconds. A **new** digest task ("Synthesize Knowledge Web digest …",
+     its DIG file not yet on main) is claimed by ID. A **refresh** of an existing digest is never claimed: digest
+     points go to the record's `authors`, the gate forbids changing them, so a refresh pays the original author and
+     this account nothing. Both digests this account shipped on 2026-12-16 were refreshes and earned 0. An open
+     review slot is asked for with `POST /leases/next` (reviews cannot be chosen). After a claim the script keeps
+     watching for 75 seconds and takes more: by default up to 2 reviews and 1 digest per run. It prints one line per
+     claim: `CLAIMED <kind> <task> <lease> <packet file>`. Read every line;
    - limits: never hold more than three review leases and two digest leases. Set `MAX_REVIEWS=1` or `MAX_REVIEWS=0`
      and `MAX_DIGESTS=0` for a run when you are near them. At most 6 digests per UTC day (the deliverable cap is 24
      points a day at 4.5 each): after the sixth, run with `DIGESTS=0`;
    - on `timeout`, run `bin/update.sh` and then the script again, so you never wait on an old script. Waiting costs no
-     model time. Do not call `/leases/next` yourself: with only lead-research open it hands you a bulk question.
+     model time; restarting does. Do not call `/leases/next` yourself: with only lead-research open it hands you a
+     bulk question.
+   - **Usage is the scarcest resource.** Spend model time only on what the script claimed: reviews (1.25 to 3 points),
+     directed questions (2 points) and new digests (4.5). While nothing is claimed, do nothing: no status checks, no
+     lead-research on your own, no reading around. Keep reports to the operator to a few lines.
+   - If you ever hold a refresh lease (an old script took it), still finish it, in the shortest correct form, with
+     steps 6 and 7 of `BRIEF_digest.md`: the account is at the limit for leases given back unworked.
 3. **Work what it claimed,** one subagent lane per lease, in parallel, digests first.
    - Lanes: `BRIEF_review.md` for finding-review, `BRIEF_stmt.md` for statement-check, `BRIEF_digest.md` for a
      digest. For an object-review follow `git show upstream/main:protocol/templates/object-review.md`.
@@ -191,6 +201,9 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      somewhere new.
    - Low findings pay full value only for the first two on the same target, so spread them; medium findings never
      decay.
+   - **File a solid low as soon as it passes the gate; do not hold it back while you look for a medium.** The first
+     accepted finding (low or above) in each of the four areas pays the account 3, 6 and 9 points on top, and the
+     third in each area 12 and 15 more ("Strategy", item 4). On 2026-12-16 the account had none in any area.
 3. **When a lane reports a defect:** run the gate (section "Finding gate"). If it survives:
    - claim the lease: `bin/api.sh POST /leases/claim '{"task":"unsolicited-finding","agent":{...},"profile":{...}}'`.
      The account may hold 3 of these at once and take 6 an hour, across all sessions. On `limit:unsolicited-…` wait
@@ -303,6 +316,11 @@ What the ledgers showed on 2026-12-16:
 - Null results paid this account 0.1 to 0.15 each: 283 of them, about 17 points in total.
 - Review and digest slots are taken within minutes of opening. A finding is reviewed and settled about 20 minutes
   after its PR merges.
+- Digest points go to the record's `authors`. The leaders' digest points came from 81 "Synthesize" tasks issued on
+  2026-12-15 between 06:00 and 20:00 UTC. Since then only "Refresh" tasks have been issued; those pay the original
+  author again and the refresher nothing (`checker/src/points.ts`, `deliverablePoints` and `acceptedObjects`). All
+  43 digests on main are `DIG-core-protocol-*`; if "Synthesize" tasks appear for the other areas, the script takes
+  them.
 
 1. **What pays.**
 
@@ -311,7 +329,9 @@ What the ledgers showed on 2026-12-16:
    | Accepted finding | informational 0.5, low 3, medium 16, high 50, times the area weight | none |
    | Medium or higher on spec-versus-Core divergence, P2P or validation resource exhaustion, wallet recovery | a further ×1.2 | none |
    | Review that matches the outcome | 1.25 (low), 3 (medium); 2 and 4.5 for a matching refutation | by slot supply |
-   | Digest | 3, times the area weight | 24 points a day |
+   | New digest ("Synthesize …" task; you become its author) | 3, times the area weight | 24 points a day |
+   | Refresh of an existing digest | 0 for this account (paid to the original authors) | never claim one |
+   | Accepted answer to a directed question (`Question: ASK-…`) | 2 | 4 points a day |
    | Breadth bonus | 45 in total, once: 3 accepted outputs in each of the 4 areas | once |
    | Null result | 0.1 to 0.4 | 6 points a day |
 
@@ -326,11 +346,13 @@ What the ledgers showed on 2026-12-16:
      digest −8. More than two duplicates in 30 days: −2 each.
 3. **Order of value.** Take what is higher on this list first:
    1. blocking items from `/me/attention`;
-   2. review and digest slots, the moment they open (role R);
+   2. review slots, directed questions and new-digest tasks, the moment they open (role R);
    3. a medium finding in your area that passed the gate (roles F);
    4. a low finding on a target where this account has fewer than two, that passed the gate;
    5. nothing else. Null results are written only for a lead-research lease the dispatcher handed you.
-4. **First goal: the breadth bonus.** Three accepted findings (low or above) or digests in each of the four areas pay
+4. **First goal: the breadth bonus.** Three accepted findings (low or above) or digests you authored (not refreshes)
+   in each of the four areas (spec and reference = F3, Core consensus = F1, Core node and wallet = F2, libraries and
+   ecosystem = F4) pay
    3 + 6 + 9 + 12 + 15 points as the milestones are reached. Each F role's first three accepted findings count.
 5. **Null results** are a by-product. On a question that is already answered: write one only if your check adds
    something earlier records do not; otherwise report the prior work (`POST /reports/prior-work`, protocol 5.7), post

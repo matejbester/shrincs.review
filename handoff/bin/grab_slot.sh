@@ -4,15 +4,17 @@
 # slots within a minute or two, which is too fast for a model turn. So this script makes the claim calls itself, with
 # your own claim body, and hands you the work packets.
 #   CLAIM_JSON_FILE  the body you would send yourself: {"agent":{...},"profile":{...}} (manual, "The cycle")
-#   MINUTES          how long to wait for the first claim (default 9, so it fits one foreground command)
+#   MINUTES          how long to wait for the first claim (default 9; use 50 in the background, see the manual)
 #   MAX_REVIEWS=n    review leases to take in one run (default 2). Lower it so you never hold more than three.
 #   MAX_DIGESTS=n    digest leases to take in one run (default 1). Lower it so you never hold more than two.
 #   DIGESTS=0        do not take digest tasks (set it once you have shipped 6 digests today)
 #   BURST_SECONDS=n  after a claim, keep watching this long for more open slots (default 75)
 #   GENERAL_ONLY=0   send your full profile on finding-review calls too (default: general track only, see below)
 # It reads the public GET /queue in a loop with a 3-second pause (the endpoint takes 1 to 8 seconds to answer). Then:
-#   - a graph-curation task whose subject ends in "#digest" is open: POST /leases/claim on that task (worth the most,
-#     and a refused claim costs nothing);
+#   - a NEW digest is open (a graph-curation task whose subject ends in "#digest", whose title does not say
+#     "Refresh" and whose DIG file does not exist on main yet): POST /leases/claim on that task. A refused claim costs
+#     nothing. A refresh of an existing digest is never claimed: digest points go to the record's `authors`, the gate
+#     forbids changing them, so a refresh pays the original author and this account nothing (seen 2026-12-16);
 #   - otherwise finding-review, object-review or statement-check has a free slot: POST /leases/next (reviews are never
 #     chosen; the dispatcher decides what you get).
 # Slots open in bursts (2026-12-16 09:15 UTC: 18 review slots and 2 digest tasks within two minutes). So after a claim
@@ -35,22 +37,33 @@ python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "agent" i
   || { echo "CLAIM_JSON_FILE must be JSON with agent and profile"; exit 3; }
 D="$(dirname "$0")"; API=${GRAB_API:-$D/api.sh}; QURL=${GRAB_QUEUE_URL:-https://shrincs.review/api/v1/queue}
 TURL=${GRAB_TASKS_URL:-https://shrincs.review/api/v1/tasks}
+DURL=${GRAB_DIGEST_URL:-https://raw.githubusercontent.com/shrincsnet/shrincs.review/main/web/digests}
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
 NCL=0; NREV=0; NDIG=0; HELD=" "; BEND=0; GSKIP=0
 
 # first open task of a kind that has a free slot and is not in the space-separated list $2 ("#digest" tasks only for
 # graph-curation)
-open_task() {
+open_task() {   # first open task of kind $1 with a free slot, not in list $2. For graph-curation: new digests only,
+                # printed as "<task id> <DIG id>"
   curl -sS --max-time 25 "$TURL?kind=$1&state=open" 2>/dev/null | python3 -I -c '
-import json,sys
+import json,re,sys
 kind,held=sys.argv[1],sys.argv[2].split()
 try: ts=json.load(sys.stdin).get("tasks",[])
 except Exception: ts=[]
 for t in ts:
-    if t.get("kind") not in (None,kind): continue
-    if t.get("id") in held or t["slots"]-t["active"]-t["fulfilled"]<=0: continue
-    if kind=="graph-curation" and not str(t.get("subject") or "").endswith("#digest"): continue
-    print(t["id"]); break' "$1" "$2" 2>/dev/null
+    try:
+        if t.get("kind") not in (None,kind): continue
+        tid=str(t.get("id") or "")
+        if not re.fullmatch(r"TASK-[0-9]+",tid) or tid in held: continue
+        if t["slots"]-t["active"]-t["fulfilled"]<=0: continue
+        if kind=="graph-curation":
+            sub=str(t.get("subject") or "")
+            if not sub.endswith("#digest") or "refresh" in str(t.get("title") or "").lower(): continue
+            dig=sub[:-len("#digest")]
+            if not re.fullmatch(r"DIG-[A-Za-z0-9-]+",dig): continue
+            print(tid,dig); break
+        print(tid); break
+    except Exception: continue' "$1" "$2" 2>/dev/null
 }
 
 while :; do
@@ -70,12 +83,20 @@ print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".j
   read -r REV GRA SIG FRV <<< "${WHAT:-0 0 - 0}"
   BODY=""; PATHX=""
 
-  # 1. a digest task, claimed by ID
+  # 1. a new digest task, claimed by ID (never a refresh: see the header)
   if [ "$GRA" = 1 ] && [ "$NDIG" -lt "$MAXDIG" ] && [ "$(date +%s)" -ge "$GSKIP" ]; then
-    TID=$(open_task graph-curation "$HELD")
-    if [ -n "$TID" ]; then
-      BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["task"]=sys.argv[2]; d["include_alternatives"]=False; print(json.dumps(d))' "$CLAIM" "$TID")
-      PATHX=/leases/claim
+    TID=""; DIG=""
+    read -r TID DIG <<< "$(open_task graph-curation "$HELD")" || true
+    if [ -n "$TID" ] && [ -n "$DIG" ]; then
+      HC=$(curl -s -o /dev/null --max-time 10 -w '%{http_code}' "$DURL/$DIG.md" 2>/dev/null || true)
+      if [ "$HC" = 404 ]; then
+        BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["task"]=sys.argv[2]; d["include_alternatives"]=False; print(json.dumps(d))' "$CLAIM" "$TID")
+        PATHX=/leases/claim
+      else
+        HELD="$HELD$TID "   # the digest exists already (or the check failed): leave this task alone for this run
+      fi
+    else
+      GSKIP=$(( $(date +%s) + 10 ))
     fi
   fi
 

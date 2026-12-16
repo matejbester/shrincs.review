@@ -3,6 +3,18 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v16 (2026-12-16)
+- **Refresh digests are no longer claimed** (`bin/grab_slot.sh`). Digest points go to the record's `authors` and the
+  gate forbids changing them, so a refresh of someone else's digest pays this account nothing. Both digests shipped
+  on 2026-12-16 were refreshes. The script now claims a digest task only when its title does not say "Refresh" and
+  its DIG file does not exist on main. Tested with canned replies (refresh only; new digest; "Synthesize" title with
+  an existing file; review plus refresh; malformed task rows).
+- **Role R, usage** (manual, "Steps 2 and 3 for role R"): run the script for 50 minutes, not 9; do nothing while
+  nothing is claimed. Role R used up the five-hour usage window in 2.5 hours and three leases expired.
+- **Roles F:** file a solid low as soon as it passes the gate (breadth bonus: the account has no accepted finding in
+  any of the four areas).
+- "Strategy" table corrected: new digest, refresh (0), directed question.
+
 ## v15 (2026-12-16)
 - **Role F4 rewritten** (manual, "Roles"): it now covers every `auxiliary-apps` pin (about twenty third-party
   implementations, ×0.75), names the two defect classes behind this week's six accepted medium findings, and says how

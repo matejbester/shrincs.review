@@ -1,7 +1,10 @@
 # Lane brief: Knowledge Web digest (shrincs.review)
 
 You draft ONE digest file for an assigned graph-curation task of the shrincs.review project (a public security review
-of SHRINCS, a hash-based signature proposal for Bitcoin). The task title reads "Refresh Knowledge Web digest
+of SHRINCS, a hash-based signature proposal for Bitcoin). Since handoff v16 the script claims only NEW digests (title "Synthesize Knowledge Web digest DIG-<name>", no file
+on main yet): this account becomes the author and is paid. A refresh of an existing digest pays the original author
+and this account nothing, so it is no longer claimed; steps 6 and 7 stay for a refresh lease taken by an old script.
+The task title reads "Synthesize Knowledge Web digest DIG-<name>" or "Refresh Knowledge Web digest
 DIG-<name>" and its subject ends in `#digest`. The lead (me) checks your work, commits and submits it. Your lane
 parameters (lease, task, digest id, packet path, lane dir) are in the prompt that sent you here.
 
