@@ -31,6 +31,12 @@
 # waits (a git fetch of your handoff clone, no model time). It stops claiming as soon as that line names another role
 # or carries a hold time that has not passed. This is how the orchestrator stops the script of a session whose model
 # has run out of usage: without it the script went on claiming for up to 50 minutes and the leases expired unworked.
+# Since v30 the same fetch also reads handoff/REVIEWS, the orchestrator's review gate. While its first line is "off"
+# the script makes no review call (POST /leases/next) and takes digests only; the second line says why. The gate is
+# off when the next review the dispatcher would hand out cannot be paid: the account is paid for at most 3 reviews
+# per finding author in 30 days (penalties still apply to the rest), the dispatcher hands out high and critical
+# reviews before all others, and a review cannot be picked by ID. On 2026-12-16 at 16:30 UTC five sessions took 13
+# such leases in five minutes. Never call next-task yourself while the gate is off.
 # Exit 5 = REPLACED: a newer run of this script was started in the same $SR, and the newest run is the only one that
 # claims (since v27). Do nothing on exit 5: do not start another run. Before v27 two runs in one folder could call in
 # the same second, and the refused reply of one overwrote the work packet of the other (Details, 13:53 UTC 2026-12-16).
@@ -57,7 +63,7 @@ ME=${MY_ID:-$(printf '%s' "${SIGNOFF:-}" | sed -n 's/.*<\([0-9][0-9]*\)+.*/\1/p'
 [ -n "$ME" ] || ME=$(git -C "${REPO:-$SR/repo}" config user.email 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)+.*/\1/p')
 ME=$(printf '%s' "${ME:-}" | tr -dc '0-9'); WANTR=0; [ -n "$ME" ] && WANTR=1
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
-NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0
+NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0; REVOFF=0; GATESAID=0
 ORD=${ORDERS_SECONDS:-120}; case "$ORD" in ''|*[!0-9]*) ORD=120;; esac; ONEXT=0
 CLAIMS=""; ENDWHY=""
 # on every exit: one line for the orchestrator (see the header), in the background so the exit is not delayed
@@ -80,6 +86,8 @@ orders() {
   name=$(head -1 "$SR/.session_name" 2>/dev/null | tr -dc 'A-Za-z0-9_-'); [ -n "$name" ] || return 0
   [ -d "$src/.git" ] || return 0
   git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 -C "$src" fetch -q origin pr-queue 2>/dev/null || return 0
+  # the review gate (v30): keep its two lines where the main loop reads them. No file on the branch = reviews on.
+  git -C "$src" show FETCH_HEAD:handoff/REVIEWS 2>/dev/null | head -2 > "$SR/.reviews_gate.tmp"; mv -f "$SR/.reviews_gate.tmp" "$SR/.reviews_gate" 2>/dev/null
   line=$(git -C "$src" show FETCH_HEAD:handoff/ROLES 2>/dev/null | grep -v '^#' | awk -F'|' -v n="$name" 'tolower($1)==tolower(n) {print; exit}')
   [ -n "$line" ] || return 0
   role=$(printf '%s' "$line" | cut -d'|' -f2); hold=$(printf '%s' "$line" | cut -d'|' -f5 | tr -dc '0-9T:-')
@@ -136,6 +144,12 @@ while :; do
       exit 4
     fi
   fi
+  REVOFF=0; [ "$(head -1 "$SR/.reviews_gate" 2>/dev/null | tr -dc 'a-z')" = off ] && REVOFF=1
+  if [ "$REVOFF" = 1 ] && [ "$GATESAID" = 0 ]; then
+    echo "REVIEWS OFF (the orchestrator's gate): $(sed -n 2p "$SR/.reviews_gate" 2>/dev/null | cut -c1-260)"
+    echo "  This run takes digests only. Do not call next-task yourself."
+    GATESAID=1
+  fi
   [ "$NCL" -gt 0 ] && [ "$NOW" -ge "$BEND" ] && break
   [ "$NREV" -ge "$MAXREV" ] && [ "$NDIG" -ge "$MAXDIG" ] && break
   WHAT=$(curl -sS --max-time 25 "$QURL" 2>/dev/null | python3 -I -c '
@@ -189,7 +203,7 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
   fi
 
   # 2. a review slot, through next-task
-  if [ -z "$PATHX" ] && [ "$REV" = 1 ] && [ "$NREV" -lt "$MAXREV" ]; then
+  if [ -z "$PATHX" ] && [ "$REV" = 1 ] && [ "$NREV" -lt "$MAXREV" ] && [ "$REVOFF" = 0 ]; then
     GO=1
     # A review slot can be open and still not be for you (you already hold a slot on that finding, or it is reserved).
     # After a call that did not give a review, do not call again while the open review slots look the same.
@@ -267,4 +281,5 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
   sleep 3
 done
 [ "$NCL" -gt 0 ] && exit 0
-ENDWHY="timeout, nothing claimed"; echo timeout; exit 1
+ENDWHY="timeout, nothing claimed"; [ "$REVOFF" = 1 ] && ENDWHY="timeout, nothing claimed (reviews off by the gate: digests only)"
+echo timeout; exit 1

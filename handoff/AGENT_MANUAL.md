@@ -247,6 +247,16 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      and `MAX_DIGESTS=0` for a run when you are near them. At most 6 digests per UTC day (the deliverable cap is 24
      points a day at 4.5 each): after the sixth, run with `DIGESTS=0`;
    - on `NO-CLAIM` (exit 4) your `ROLES` line changed or holds you: run `bin/update.sh` and do what it prints;
+   - `REVIEWS OFF` (since v30) is not an exit: the script prints it once and goes on, taking digests only. The
+     orchestrator's gate (`handoff/REVIEWS`, read every 2 minutes) is off when the next review the dispatcher would
+     hand out cannot be paid. **The account is paid for at most 3 reviews per finding author in 30 days; penalties
+     apply to every review beyond that too.** The dispatcher hands out high and critical reviews before all others
+     and a review cannot be picked by ID, so while a batch by one capped author is open, every review call returns
+     another unpaid lease. Never call `POST /leases/next` yourself while the gate is off.
+   - **A review lease the orchestrator calls surplus:** start no lane, write no lease note, do not release it and do
+     not let it expire. Keep `bin/hb.sh` running for it. The platform sweep releases it about 150 minutes after
+     issue with reason `no-progress`, which counts toward nothing. A release by you and an expiry both count
+     toward the lease penalty (more than 15 releases or 10 expiries in 2 days: one lease at a time for 2 days).
    - on `REPLACED` (exit 5) a newer run of the script took over in your folder: do nothing, and do not start
      another run. Only one run per `$SR` claims; the newest wins;
    - on `timeout`, run `bin/update.sh` and then the script again, so you never wait on an old script. Waiting costs no

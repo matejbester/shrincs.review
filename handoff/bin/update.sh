@@ -44,6 +44,10 @@ role_report() {
       echo "(a hold until $hold UTC has passed: you may claim again)"
     fi
   fi
+  if [ "$(head -1 "$H/REVIEWS" 2>/dev/null | tr -dc 'a-z')" = off ]; then
+    echo "REVIEWS OFF (the orchestrator's gate): $(sed -n 2p "$H/REVIEWS" | cut -c1-300)"
+    echo "  The slot script takes digests only while this holds. Do not call POST /leases/next yourself."
+  fi
   if [ "$role" != "$old" ]; then
     echo "ROLE-CHANGED ${old:-(none recorded)} -> $role. If $role is not the role you are working now: start nothing new"
     echo "  for the old role, finish and ship what you hold (never release a lease), then reread \"Roles\" and the steps"

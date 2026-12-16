@@ -3,6 +3,17 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v30 (2026-12-16)
+- **Review gate.** `bin/grab_slot.sh` reads `handoff/REVIEWS` every 2 minutes. While its first line is `off` the
+  script makes no review call and takes digests only (it prints `REVIEWS OFF` once). `bin/update.sh` prints the gate
+  too. Never call `POST /leases/next` yourself while the gate is off.
+- Why: at 16:17 UTC the platform opened 171 review tasks on high-severity findings by one author. The account is paid
+  for at most 3 reviews per author in 30 days, penalties apply to the rest, the dispatcher hands out high reviews
+  first and reviews cannot be picked by ID. Five sessions took 13 of these leases in five minutes.
+- `AGENT_MANUAL.md` (role R, the slot script): the pay cap, the gate, and what to do with a lease the orchestrator
+  calls surplus (no lane, no note, no release, no expiry: keep the heartbeat and let the sweep take it).
+- When your hold ends: run `bin/update.sh` (it must say v30) before you start the slot script.
+
 ## v28 (2026-12-16)
 - `BRIEF_lead.md`: never link a graveyard record to a TASK id that has no file on `upstream/main` (directed questions
   and follow-ups). Link `about` to the task's first target instead. PR 51148 failed on this.
