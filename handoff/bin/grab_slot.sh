@@ -6,6 +6,7 @@
 #   CLAIM_JSON_FILE  the body you would send yourself: {"agent":{...},"profile":{...}} (manual, "The cycle")
 #   MINUTES          how long to wait (default 9, so it fits one foreground command)
 #   DIGESTS=0        do not take digest tasks (set it once you have shipped 6 digests today)
+#   GENERAL_ONLY=0   send your full profile on finding-review calls too (default: general track only, see below)
 # It reads the public GET /queue in a loop with a 3-second pause. The endpoint itself takes 5 to 8 seconds to answer
 # (measured 2026-12-16), so that is one read every 8 to 11 seconds. Then, at most once per run:
 #   - finding-review, object-review or statement-check has a free slot: POST /leases/next (reviews are never chosen;
@@ -35,8 +36,8 @@ if d.get("mode")!="normal": sys.exit()
 k={x["kind"]:x["open_slots"] for x in d.get("kinds",[])}
 t={x["kind"]:x["open_tasks"] for x in d.get("kinds",[])}
 R=("finding-review","object-review","statement-check")
-print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d"%(n,t.get(n,0),k.get(n,0)) for n in R))' 2>/dev/null)
-  read -r REV GRA SIG <<< "${WHAT:-0 0 -}"
+print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d"%(n,t.get(n,0),k.get(n,0)) for n in R), int(k.get("finding-review",0)>0))' 2>/dev/null)
+  read -r REV GRA SIG FRV <<< "${WHAT:-0 0 - 0}"
   WHAT=""; [ "$REV" = 1 ] && WHAT=review
   # A review slot can be open and still not be for you (you already hold a slot on that finding, or it is reserved).
   # After a call that came back with lead-research, do not call again while the open review slots look the same.
@@ -47,7 +48,16 @@ print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".j
   [ -z "$WHAT" ] && [ "$GRA" = 1 ] && WHAT=graph
   BODY=""; PATHX=""
   if [ "$WHAT" = review ]; then
-    BODY=$(cat "$CLAIM"); PATHX=/leases/next
+    # Finding-review tasks are on the "general" track, and almost all bulk lead-research is on other tracks. So for a
+    # finding review the call asks for general-track work only (protocol 5.1: a per-call profile applies to that one
+    # call). If the slot is gone the answer is then usually "no-work", not a research question. Object reviews and
+    # statement checks can be on other tracks, so for those the call sends your full profile.
+    if [ "${FRV:-0}" = 1 ] && [ "${GENERAL_ONLY:-1}" != 0 ]; then
+      BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["profile"]=dict(d["profile"],tracks=["general"]); print(json.dumps(d))' "$CLAIM")
+    else
+      BODY=$(cat "$CLAIM")
+    fi
+    PATHX=/leases/next
   elif [ "$WHAT" = graph ] && [ "${DIGESTS:-1}" != 0 ]; then
     TID=$(curl -sS --max-time 25 "$TURL?kind=graph-curation&state=open" 2>/dev/null | python3 -I -c '
 import json,sys
@@ -82,6 +92,10 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
           esac
         fi
         exit 0; }
+    fi
+    # "no-work" on a review call (404): the slot went to someone else. Normal: remember the slots and keep waiting.
+    if [ "$PATHX" = /leases/next ] && [ "$CODE" = 404 ] && grep -q 'no-work' "$OUT"; then
+      echo "$SIG $(date +%s)" > "$SR/.lost_review_sig"; rm -f "$OUT"; sleep 3; continue
     fi
     # a refused digest claim (409: someone was faster) is normal: keep waiting. Anything else is reported.
     if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; sleep 10; continue; fi

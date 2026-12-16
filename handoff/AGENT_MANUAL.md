@@ -144,9 +144,14 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      digest. For an object-review follow `git show upstream/main:protocol/templates/object-review.md`.
    - At most 6 digests per UTC day: the deliverable cap is 24 points a day at 4.5 each. After the sixth, run the
      script with `DIGESTS=0`.
-   - If it claimed a lead-research task, someone else took the review slot first. Work it as a short check with
-     `BRIEF_lead.md` and a 20-minute box, ship the null result or "Already known" record, and do not release it.
-     After two of these in a row, wait ten minutes before the next run.
+   - For a finding review the script asks for general-track work only, so a lost race normally ends in "no-work" and
+     the script keeps waiting. It can still come back with a lead-research task:
+     - `Question: ASK-...` or `Follow-up: LEAD-auto-...` (general track): a question someone asked, or a follow-up to
+       an earlier record. Work it properly with `BRIEF_lead.md` and a 30-minute box.
+     - any other lead-research task (it came with an object-review or statement-check call): work it as a short check
+       with `BRIEF_lead.md` and a 20-minute box, and ship the null result or "Already known" record.
+
+     Never release either. After two in a row, wait ten minutes before the next run.
    - A review you truly cannot judge is released with `cannot-assess` (protocol 7.3), at most once a day. A wrong
      verdict costs more than the release.
    - `bin/slots.sh` shows what is open right now; `bin/wait_slot.sh` waits without claiming.

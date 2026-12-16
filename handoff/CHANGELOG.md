@@ -3,6 +3,13 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v12 (2026-12-16)
+- `bin/grab_slot.sh`: a finding-review call now sends `"tracks":["general"]` for that one call (protocol 5.1).
+  Finding-review tasks are general track; 993 of 1017 open lead-research tasks were on other tracks, and most of
+  the rest are withheld. So a lost race answers "no-work" (handled by the script) and no longer hands you a bulk
+  research question. Your `$SR/claim.json` stays the full profile; the script changes only its own call.
+- Role R, manual "Steps 2 and 3": what to do with an `ASK` question or a follow-up. Restart the script after updating.
+
 ## v11 (2026-12-16)
 - `bin/grab_slot.sh`: after a review call that came back with lead-research, it waits until the open review slots
   change (or 15 minutes pass) before it calls again. `GET /queue` counts slots you cannot be given (a finding you
