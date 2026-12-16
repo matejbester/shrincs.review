@@ -3,7 +3,7 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
-## v36 (2026-12-16 21:00 UTC)
+## v36 (2026-12-16 20:47 UTC)
 - **Findings pilot with leads for two sessions (Minks, Whey; see `ROLES`).** New file `LEADS.md`: ten merged
   null-result records whose conclusion was disputed and that have no finding yet, five per session, with the rules for
   working them. Everyone else stays on role R.
