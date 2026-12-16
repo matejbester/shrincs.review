@@ -1,1 +1,2 @@
 2026-12-16T16:30Z | R | Lingual resumed 16:05 UTC on v29, role R; no active leases of mine (LSE-066006 released, LSE-066089 expired during the stop); slot script restarted
+2026-12-16T16:38Z | R | Lingual 16:50 UTC: hold leases issued after 16:29 (author 750999): LSE-069494 TASK-914879 FND-065017 (issued 16:31:14), LSE-069513 TASK-914897 FND-065035 (issued 16:32:01); lanes paused, hb.sh running for both, nothing released. Takeover: REV-008695 (FND-058254) drafted valid informational, verified
