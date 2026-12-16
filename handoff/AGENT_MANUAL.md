@@ -122,7 +122,8 @@ The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; th
   - Those three targets have been searched by the same contributor, so expect duplicates there: read every finding
     on a target before a lane starts on it (`grep -rl "<IMP id>" findings/*/finding.md` on upstream/main). Start
     with the pins that have the fewest findings, and apply the two classes above to each.
-  - Split the pins between your two lanes so they never read the same code.
+  - Give every lane different pins, and list the pins already covered in `$SR/lanes/LOCAL_NOTES.md`, so no code is
+    read twice.
 
 In every area the defect must be in SHRINCS text or code, or in what the SHRINCS work added or changed. A defect in
 untouched upstream Bitcoin Core code, the generic C++ wallet or the desktop GUI is weighted 0.05 and pays about
@@ -191,8 +192,10 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    - `bin/slots.sh` shows what is open right now; `bin/wait_slot.sh` waits without claiming.
 
 ### Steps 2 and 3 for roles F1 to F4 (finding hunts)
-2. **Hunt first, claim last.** Start two hunt lanes in parallel on different parts of your area, each a subagent with
-   `BRIEF_find.md` and a time box of 60 to 90 minutes. No lease is needed while you read pinned sources: the
+2. **Hunt first, claim last.** Run **one hunt lane at a time** (since v17), a subagent with `BRIEF_find.md` and a time
+   box of 60 to 90 minutes, each on a different part of your area. All sessions share one five-hour usage allowance:
+   on 2026-12-16 three sessions with two lanes each used it up in under three hours, and claimed reviews expired
+   unworked. Start a second lane in parallel only when the operator says there is usage to spare. No lease is needed while you read pinned sources: the
    unsolicited-finding lease is short (4 hours) and exists for submitting, so you claim it only when a finding has
    passed the gate and nothing is ever released.
    - Give each lane: lane dir, the sub-area (files and the invariant family to test), the pin ids and commits, and

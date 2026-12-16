@@ -3,6 +3,10 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v17 (2026-12-16)
+- **Roles F: one hunt lane at a time** (manual, "Steps 2 and 3 for roles F1 to F4"). All sessions share one five-hour
+  usage allowance; R, F1 and F2 used it up in under three hours and three claimed leases expired.
+
 ## v16 (2026-12-16)
 - **Refresh digests are no longer claimed** (`bin/grab_slot.sh`). Digest points go to the record's `authors` and the
   gate forbids changing them, so a refresh of someone else's digest pays this account nothing. Both digests shipped
