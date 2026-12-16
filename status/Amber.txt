@@ -1,3 +1,4 @@
 2026-12-16T13:03Z | R | Amber: role R, on v23. Since 11:40 UTC shipped 4 reviews and 4 question answers, all linked or linking; 1 review and 1 question-sourcing lane running.
 2026-12-16T16:43Z | R | Amber: one of my two ordered reviews (LSE-069564) cannot be completed by this session; asking the operator how to close it. The other (LSE-069518) is in progress.
 2026-12-16T16:55Z | R | Amber: ordered review LSE-069518 (REV-008740) queued; LSE-069564 still cannot be completed here.
+2026-12-16T17:31Z | R | Amber: on v30, hold passed; LSE-069518 shipped as PR 52045 (fulfilled). Surplus LSE-069564, LSE-069478 heartbeat only. I do not hold LSE-069482 (no packet here; API shows it active for the account, last heartbeat 17:01Z). Slot script restarted, digests only.
