@@ -205,7 +205,7 @@ This digest covers the 40 merged graveyard records (all `kind: null-result`) ass
 ### Stateless digest split and FORS indexes
 
 - **Layout and active bits.** `slh_dsa_digest_message` slices the 24-byte prefix of one MGF1-SHA-256 block into 17 FORS bytes, 5 tree bytes and 2 leaf bytes. It reads the indexes big-endian and keeps the low 36 and 9 bits by modulo, while `base_2b` takes the leading 130 FORS bits. 175 bits are used and 17 are ignored: 6 FORS, 4 tree, 7 leaf. Each index value has equally many preimages: 16 for the tree, 128 for the leaf. In the record's run on one key and one message, flipping any of the 175 used bits made `slh_dsa_verify` reject, and flipping any of the 17 ignored bits did not. Assumptions: R1, uniform-digest model, and signer and verifier sharing one function [GRV-002626] [GRV-002803] [GRV-003112] [GRV-003257] [GRV-002721].
-- **Effect of wrong parses in a port.** These are hypothetical ports, not the pins:
+- **Effect of wrong parses in a port.** These are hypothetical ports, not the pins [GRV-002626] [GRV-002588] [GRV-003058] [GRV-003119] [GRV-002721]:
   - A contiguous MSB-first 175-bit parse keeps the FORS indexes but gave a different tree index for all 200,000 digests tested. The (tree, leaf) pair agrees with probability 2^-45 [GRV-002626].
   - A little-endian leaf read agrees for 1/256 of digests [GRV-002588].
   - Taking the high bits shifted down agrees with probability 2^-36 for the tree and 2^-9 for the leaf. Masking them in place puts the tree out of range for 15/16 of digests and the leaf for 127/128 [GRV-003058].
