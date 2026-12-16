@@ -1,0 +1,1 @@
+2026-12-16T13:05Z | F5 | F5: 6 lanes (famB-simplicity, famB-lock, impl-chialisp, famB-ledger, impl-yuvadm, impl-appliedpqc) returned empty; taking role R per ROLES note. grab_slot running.
