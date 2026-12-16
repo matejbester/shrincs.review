@@ -18,9 +18,13 @@
 # If no line fits, or two could fit, do not guess: ask the operator "which session name am I?".
 # A session started later gets its name from the operator and a line below from the orchestrator.
 #
+# When your area is exhausted (every target hunted, nothing provable left) or you are blocked: do NOT ask the operator
+# which role to take. Your note below says what to take next. Take it, say so with  bin/report.sh "<one line>"  and go
+# on. The orchestrator reads the reports and corrects this file if it wants something else.
+#
 # Format of the lines below: Name|Role|since (UTC)|note
-Lingual|R|2026-12-16T11:05|First review session.
-Amber|R|2026-12-16T12:45|Second review session next to Lingual (two are allowed since v21). This replaces F2.
-Minks|F3|2026-12-16T11:00|SHRINCS spec, reference and C library.
-Oculars|F4|2026-12-16T11:40|Wallet libraries and the bdk-hashcover campaign. This replaces F2.
-Whey|F5|2026-12-16T11:05|Independent third-party implementations.
+Lingual|R|2026-12-16T11:05|Review session.
+Amber|R|2026-12-16T12:45|Review session (up to three hold R since v23). This replaces F2.
+Oculars|R|2026-12-16T12:55|Review session. This replaces F4: your report says F4 and F5 are hunted out, and role R is what has paid today.
+Minks|F3|2026-12-16T11:00|SHRINCS spec, reference and C library. When F3 is exhausted: take F2 (the Core fork, wiring omissions first) and report it.
+Whey|F5|2026-12-16T11:05|Independent third-party implementations. Oculars hunted all 20 of them on 2026-12-16 and found nothing new, so keep it short: when your current lanes return empty, take role R and report it.

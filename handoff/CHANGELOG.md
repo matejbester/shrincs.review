@@ -3,6 +3,14 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v23 (2026-12-16)
+- **Do not ask the operator which role to take next.** When your area is exhausted or you are blocked, the note on
+  your line in `handoff/ROLES` says what to take; take it and go on (manual, "Roles").
+- **New `bin/report.sh "<one line>"`** pushes a status line to `status/<YourName>.txt` on the `pr-queue` branch for
+  the orchestrator. The branch is public: never mention an unfiled finding, a token or a personal detail.
+- Roles as of 12:55 UTC: Lingual R, Amber R, **Oculars R** (F4 and F5 are hunted out), Minks F3 (then F2),
+  Whey F5 (then R). Up to three sessions may hold role R.
+
 ## v22 (2026-12-16)
 - **Roles are now assigned in the file `handoff/ROLES`, by session name; the operator no longer pastes role lines.**
   **Run `bin/update.sh` once more right now**: the new version prints `NAME-NEEDED` (read "Which session are you" at

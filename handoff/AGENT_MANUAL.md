@@ -87,20 +87,27 @@ edits that file, and `bin/update.sh` prints your line on every run:
 - `ROLE-CHANGED <old> -> <new>`: start nothing new for the old role, finish and ship what you hold (never release a
   lease), then reread this section and the steps for the new role, and go on in it. One line to the operator.
 
+**When your area is exhausted or you are blocked, do not ask the operator which role to take** (since v23). The
+note on your `ROLES` line says what to take next: take it, push one line with `bin/report.sh "<text>"` and go on.
+`bin/report.sh` writes to `status/<YourName>.txt` on the public `pr-queue` branch, where the orchestrator reads it at
+every check; use it also when you take a new role or expect to run out of usage soon. Never put a token, a personal
+detail or anything about an unfiled finding in a report. Ask the operator only for what only they can do (a login,
+a permission, a decision about money or their account).
+
 So run `bin/update.sh` often enough to notice a change: role R before every start of the slot script (as before),
 roles F1 to F5 before every lane you start and every time a lane returns. A role the operator gives you directly,
 after the `since` time of your line, still wins; tell them that the file disagrees.
 
 | Role | Work | Area and weight |
 |---|---|---|
-| R | reviews, directed questions, question sourcing, new digests (up to two sessions since v21) | whatever the dispatcher assigns |
+| R | reviews, directed questions, question sourcing, new digests (up to three sessions since v23) | whatever the dispatcher assigns |
 | F1 | (since v19 part of F2) | |
 | F2 | finding hunt | the Core fork: consensus ×1.5, node and wallet ×1.35. Wiring omissions first |
 | F3 | finding hunt | SHRINCS spec, reference and C library, ×1.5 |
 | F4 | finding hunt | wallet libraries ×1.1 and the bdk-hashcover campaign ×0.75. **Most findings accepted on 2026-12-16** |
 | F5 | finding hunt | independent third-party implementations, ×0.75. **Where the mediums were accepted** |
 
-Two sessions may hold role R at the same time since v21 (before: one). On 2026-12-16 the account earned the
+Up to three sessions may hold role R at the same time (v21: two; v23: three; before: one). On 2026-12-16 the account earned the
 `earned-fleet` throughput profile (`GET /me`, `limits.throughput`; `policy/throughput.yaml`): 96 leases and a
 next-task interval of 1 second for the account, so two slot scripts no longer collide. Each session's own script still
 waits 10 seconds between its claim calls (protocol 11.3), and it waits and goes on after an HTTP 429. Two R sessions
