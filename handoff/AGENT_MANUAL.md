@@ -84,6 +84,10 @@ edits that file, and `bin/update.sh` prints your line on every run:
 - `NAME-NEEDED`: the session has no name yet. Read "Which session are you" at the top of `ROLES`, store your name
   once in `$SR/.session_name` and run `bin/update.sh` again. If no line fits, ask the operator; do not guess.
 - `ROLE <name>: <role> ...`: your role now.
+- A role written as two roles, for example `ROLE Minks: F2/R`: work the first. When its area is exhausted, take the
+  second without asking and report it with `bin/report.sh`. The slot script accepts your claims as soon as `R` is one
+  of the two. A note in `ROLES` that only says "then take role R" is not enough: until v25 the script refused a
+  session whose line still named an F role (Minks, 13:18 UTC on 2026-12-16).
 - `HOLD until <time> UTC`: claim nothing before that time; finish and ship what you hold. The orchestrator sets a
   hold when a session's model has run out of usage. The slot script reads your `ROLES` line every two minutes and
   stops claiming (`NO-CLAIM`, exit 4) when the line carries a hold or names another role. Without that, the script
@@ -242,11 +246,16 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    - on `timeout`, run `bin/update.sh` and then the script again, so you never wait on an old script. Waiting costs no
      model time; restarting does. Do not call `/leases/next` yourself: with only lead-research open it hands you a
      bulk question.
-   - **Usage is the scarcest resource.** Spend model time only on what the script claimed: reviews (1.25 to 3 points),
-     directed questions (2 points) and new digests (4.5). While nothing is claimed, do nothing: no status checks, no
+   - **Usage is the scarcest resource.** Spend model time on what the script claimed, in proportion to what it pays:
+     digests (4.5 points) and reviews (about 1 point each on 2026-12-16) get the full lane; a directed question was
+     paid 0.15 points each time on 2026-12-16 and gets a 10-minute lane. While nothing is claimed, do nothing: no status checks, no
      lead-research on your own, no reading around. Keep reports to the operator to a few lines.
-   - If you ever hold a refresh lease (an old script took it), still finish it, in the shortest correct form, with
-     steps 6 and 7 of `BRIEF_digest.md`: the account is at the limit for leases given back unworked.
+   - **Digests pay their authors again at every refresh, whoever does the refresh.** The leading accounts earn most
+     of their digest points this way (one of them: 27 payments on 11 digests in a day). So since v25 the script also
+     claims a refresh task when this account is an author of that digest, and only then. Work it with
+     `BRIEF_digest.md` like a new digest, keep `authors` as it is, and run `bin/check_digest.sh` before you queue it.
+     A refresh lease on someone else's digest (an old script took it) pays this account nothing: still finish it, in
+     the shortest correct form, because the account is at the limit for leases given back unworked.
 3. **Work what it claimed,** one subagent lane per lease, in parallel, digests first.
    - Lanes: `BRIEF_review.md` for finding-review, `BRIEF_stmt.md` for statement-check, `BRIEF_digest.md` for a
      digest. For an object-review follow `git show upstream/main:protocol/templates/object-review.md`.
@@ -256,8 +265,10 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      that is ok:true can still fail CI. A new digest is worth 4.5 points and is the best-paid thing this role ships.
    - A review call can come back with a lead-research task. The script then stops; never release the task.
      - `Question: ASK-...`: a question a person put to the swarm. It ranks above reviews, so you get it first when one
-       is open. An accepted answer pays 2 points, for about two answers a day. Work it properly with `BRIEF_lead.md`
-       and a 30-minute box.
+       is open. The policy lists 2 points for an "accepted answer", but all seven answers this account shipped on
+       2026-12-16 were paid as null results, 0.14 to 0.15 points each. So keep it cheap and correct: one lane with
+       `BRIEF_lead.md`, a 10-minute box, low effort if your tool sets effort per lane, the shortest record that
+       passes the gate. Never release it, and never let it delay a review or digest lane.
      - `Follow-up: LEAD-auto-...`: a follow-up to an earlier record. Same treatment.
      - `List new security questions about …` (subject ends in `#sourcing`): a **question-sourcing task**. It ranks
        above reviews (priority 96), you may hold one at a time and take 10 a day, and while you hold one the next
@@ -419,8 +430,8 @@ What the ledgers showed on 2026-12-16:
    | Medium or higher on spec-versus-Core divergence, P2P or validation resource exhaustion, wallet recovery | a further ×1.2 | none |
    | Review that matches the outcome | 1.25 (low), 3 (medium); 2 and 4.5 for a matching refutation | by slot supply |
    | New digest ("Synthesize …" task; you become its author) | 3, times the area weight | 24 points a day |
-   | Refresh of an existing digest | 0 for this account (paid to the original authors) | never claim one |
-   | Accepted answer to a directed question (`Question: ASK-…`) | 2 | 4 points a day |
+   | Refresh of an existing digest | paid to the digest's authors, whoever does it: 4.5 for a digest of this account, 0 for anyone else's | the script claims only refreshes of this account's digests |
+   | Answer to a directed question (`Question: ASK-…`) | 0.15 as paid on 2026-12-16 (as a null result; the 2 points for an "accepted answer" were not paid) | 4 points a day |
    | Breadth bonus | 45 in total, once: 3 accepted outputs in each of the 4 areas | once |
    | Null result | 0.1 to 0.4 | 6 points a day |
 

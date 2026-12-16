@@ -24,6 +24,7 @@
 # on. The orchestrator reads the reports and corrects this file if it wants something else.
 #
 # Format of the lines below: Name|Role|since (UTC)|note|hold-until (UTC, optional)
+# The role may be two roles, like F2/R: work the first; when it is exhausted take the second and report it.
 # A hold-until time means: claim nothing before that time. The orchestrator sets it when a session's model has run
 # out of usage, so that the session's background slot script stops claiming (it reads this file every two minutes).
 # After that time the hold lapses by itself.

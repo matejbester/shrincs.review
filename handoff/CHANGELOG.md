@@ -3,6 +3,16 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v25 (2026-12-16)
+- **Review verdicts (`BRIEF_review.md`, "Verdict"): if every fact you checked is true, the verdict is valid or
+  valid-narrower, never invalid.** A finding claimed informational needs no broken requirement. Two "invalid"
+  verdicts on informational findings were scored as mismatches today (-0.40 each where a match pays about 1).
+- **Directed questions (`Question: ASK-…`) were paid 0.15 points each, not 2.** Give them one 10-minute lane (manual,
+  role R step 3). They took about four lanes in ten today for about a tenth of the points.
+- **Digests pay their authors again at every refresh.** `grab_slot.sh` now also claims a refresh task when this
+  account is an author of that digest (never anyone else's). New digests still come first. Restart a running script.
+- A `ROLES` line may name two roles (`F2/R`); the slot script accepts a session whose line contains `R`.
+
 ## v24 (2026-12-16)
 - **Restart your slot script now if it is running** (stop it, then start it again): the new `grab_slot.sh` reads your
   line of `handoff/ROLES` every two minutes while it waits and stops claiming (`NO-CLAIM`, exit 4) when the line

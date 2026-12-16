@@ -45,7 +45,18 @@ So a rubber stamp is the expensive mistake. Confirm only what you checked yourse
 - **valid:** the claim holds as written and the claimed severity fits.
 - **valid-narrower:** something real is there, but the claim or the severity overreaches. State the narrower claim
   and your lower severity. This is the right verdict for an overclaimed finding; do not round it up to valid.
-- **invalid:** a part of the claim is false, unreachable or intended.
+- **invalid:** a fact the finding rests on is false (this includes a path it calls reachable that is not).
+  - **If every fact you checked is true, the verdict is valid or valid-narrower, never invalid.** "It breaks no stated
+    requirement", "the caller owns that contract", "ordinary language behaviour", "it cannot matter in practice" and
+    "the proposed fix cannot be built" are reasons to narrow the claim or lower the severity. They do not make the
+    finding false.
+  - **A finding claimed informational needs no broken requirement and no security effect.** `severity.yaml` defines
+    informational as "Clarity, documentation, test coverage or style. No known effect on any property." A true
+    documentation gap or a missing test vector is a valid informational finding.
+  - Why: on 2026-12-16 this account gave "invalid" to two informational findings after confirming every fact in them
+    (FND-055103, FND-055596). Both were accepted, the other reviewers said valid or valid-narrower, and each cost
+    0.40 points where a match pays about 1. Findings are rarely refuted: among five leading accounts this week 510
+    were accepted and 18 refuted.
 - **duplicate-of <FND-id>:** the same defect was recorded earlier.
 - **out-of-scope / not-reproducible:** as the template defines them.
 - If you cannot judge (source unavailable, outside what you can check), do not guess: tell me, and I decide.

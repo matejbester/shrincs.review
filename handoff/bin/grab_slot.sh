@@ -13,8 +13,11 @@
 # It reads the public GET /queue in a loop with a 3-second pause (the endpoint takes 1 to 8 seconds to answer). Then:
 #   - a NEW digest is open (a graph-curation task whose subject ends in "#digest", whose title does not say
 #     "Refresh" and whose DIG file does not exist on main yet): POST /leases/claim on that task. A refused claim costs
-#     nothing. A refresh of an existing digest is never claimed: digest points go to the record's `authors`, the gate
-#     forbids changing them, so a refresh pays the original author and this account nothing (seen 2026-12-16);
+#     nothing;
+#   - no new digest, but a REFRESH of a digest this account is an author of is open: the same claim (since v25).
+#     Digest points go to the record's `authors`, whoever does the refresh, and the gate forbids changing them. So a
+#     refresh of your own digest pays you again (4.5), and a refresh of anyone else's pays you nothing and is never
+#     claimed. Your numeric ID comes from MY_ID, else from SIGNOFF, else from user.email of your fork clone;
 #   - otherwise finding-review, object-review or statement-check has a free slot: POST /leases/next (reviews are never
 #     chosen; the dispatcher decides what you get).
 # Slots open in bursts (2026-12-16 09:15 UTC: 18 review slots and 2 digest tasks within two minutes). So after a claim
@@ -43,6 +46,9 @@ python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "agent" i
 D="$(dirname "$0")"; API=${GRAB_API:-$D/api.sh}; QURL=${GRAB_QUEUE_URL:-https://shrincs.review/api/v1/queue}
 TURL=${GRAB_TASKS_URL:-https://shrincs.review/api/v1/tasks}
 DURL=${GRAB_DIGEST_URL:-https://raw.githubusercontent.com/shrincsnet/shrincs.review/main/web/digests}
+ME=${MY_ID:-$(printf '%s' "${SIGNOFF:-}" | sed -n 's/.*<\([0-9][0-9]*\)+.*/\1/p')}
+[ -n "$ME" ] || ME=$(git -C "${REPO:-$SR/repo}" config user.email 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)+.*/\1/p')
+ME=$(printf '%s' "${ME:-}" | tr -dc '0-9'); WANTR=0; [ -n "$ME" ] && WANTR=1
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
 NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0
 ORD=${ORDERS_SECONDS:-120}; case "$ORD" in ''|*[!0-9]*) ORD=120;; esac; ONEXT=0
@@ -58,19 +64,22 @@ orders() {
   line=$(git -C "$src" show FETCH_HEAD:handoff/ROLES 2>/dev/null | grep -v '^#' | awk -F'|' -v n="$name" 'tolower($1)==tolower(n) {print; exit}')
   [ -n "$line" ] || return 0
   role=$(printf '%s' "$line" | cut -d'|' -f2); hold=$(printf '%s' "$line" | cut -d'|' -f5 | tr -dc '0-9T:-')
-  if [ "$role" != R ]; then echo "your line in handoff/ROLES says role $role, not R"; return 0; fi
+  # the role field may name two roles ("F2/R": F2 first, then R): R anywhere in it allows claiming
+  case "/$role/" in */R/*) ;; *) echo "your line in handoff/ROLES says role $role, not R"; return 0;; esac
   if [ -n "$hold" ] && [ "$(date -u +%Y-%m-%dT%H:%M)" \< "$hold" ]; then echo "your line in handoff/ROLES holds you until $hold UTC"; fi
 }
 
 # first open task of a kind that has a free slot and is not in the space-separated list $2 ("#digest" tasks only for
 # graph-curation)
-open_task() {   # first open task of kind $1 with a free slot, not in list $2. For graph-curation: new digests only,
-                # printed as "<task id> <DIG id>"
+open_task() {   # first open task of kind $1 with a free slot, not in list $2. For graph-curation: the first new
+                # digest, printed as "<task id> <DIG id> new"; if there is none and $3 is 1, the first refresh task,
+                # printed as "<task id> <DIG id> refresh" (the caller checks whose digest it is)
   curl -sS --max-time 25 "$TURL?kind=$1&state=open" 2>/dev/null | python3 -I -c '
 import json,re,sys
 kind,held=sys.argv[1],sys.argv[2].split()
 try: ts=json.load(sys.stdin).get("tasks",[])
 except Exception: ts=[]
+refresh=None; want=len(sys.argv)>3 and sys.argv[3]=="1"
 for t in ts:
     try:
         if t.get("kind") not in (None,kind): continue
@@ -79,12 +88,17 @@ for t in ts:
         if t["slots"]-t["active"]-t["fulfilled"]<=0: continue
         if kind=="graph-curation":
             sub=str(t.get("subject") or "")
-            if not sub.endswith("#digest") or "refresh" in str(t.get("title") or "").lower(): continue
+            if not sub.endswith("#digest"): continue
             dig=sub[:-len("#digest")]
             if not re.fullmatch(r"DIG-[A-Za-z0-9-]+",dig): continue
-            print(tid,dig); break
+            if "refresh" in str(t.get("title") or "").lower():
+                if refresh is None: refresh=(tid,dig)
+                continue
+            print(tid,dig,"new"); break
         print(tid); break
-    except Exception: continue' "$1" "$2" 2>/dev/null
+    except Exception: continue
+else:
+    if refresh and want: print(refresh[0],refresh[1],"refresh")' "$1" "$2" "${3:-0}" 2>/dev/null
 }
 
 while :; do
@@ -112,17 +126,38 @@ print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".j
   read -r REV GRA SIG FRV <<< "${WHAT:-0 0 - 0}"
   BODY=""; PATHX=""
 
-  # 1. a new digest task, claimed by ID (never a refresh: see the header)
+  # 1. a digest task, claimed by ID: a new digest, or a refresh of a digest this account is an author of (header)
   if [ "$GRA" = 1 ] && [ "$NDIG" -lt "$MAXDIG" ] && [ "$(date +%s)" -ge "$GSKIP" ]; then
-    TID=""; DIG=""
-    read -r TID DIG <<< "$(open_task graph-curation "$HELD")" || true
+    TID=""; DIG=""; DK=""
+    read -r TID DIG DK <<< "$(open_task graph-curation "$HELD" "$WANTR")" || true
     if [ -n "$TID" ] && [ -n "$DIG" ]; then
-      HC=$(curl -s -o /dev/null --max-time 10 -w '%{http_code}' "$DURL/$DIG.md" 2>/dev/null || true)
-      if [ "$HC" = 404 ]; then
+      TAKE=0
+      if [ "$DK" = refresh ]; then
+        curl -sS --max-time 15 "$DURL/$DIG.md" 2>/dev/null | python3 -I -c '
+import re,sys
+me=sys.argv[1]; m=re.match(r"---\r?\n(.*?)\r?\n---",sys.stdin.read(),re.S)
+if not m: sys.exit(1)
+fm=m.group(1).split("\n"); ids=[]
+for i,l in enumerate(fm):
+    if l.startswith("authors:"):
+        ids=re.findall(r"[0-9]+",l[8:])
+        if not ids:
+            for l2 in fm[i+1:]:
+                if not re.match(r"\s*-\s",l2): break
+                ids+=re.findall(r"[0-9]+",l2)
+        break
+sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
+      else
+        HC=$(curl -s -o /dev/null --max-time 10 -w '%{http_code}' "$DURL/$DIG.md" 2>/dev/null || true)
+        [ "$HC" = 404 ] && TAKE=1
+      fi
+      if [ "$TAKE" = 1 ]; then
         BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["task"]=sys.argv[2]; d["include_alternatives"]=False; print(json.dumps(d))' "$CLAIM" "$TID")
         PATHX=/leases/claim
       else
-        HELD="$HELD$TID "   # the digest exists already (or the check failed): leave this task alone for this run
+        # not for this account: a new digest whose file exists already, a refresh of someone else's digest, or the
+        # check failed. Leave this task alone for this run.
+        HELD="$HELD$TID "
       fi
     else
       GSKIP=$(( $(date +%s) + 10 ))
