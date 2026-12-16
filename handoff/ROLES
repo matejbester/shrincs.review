@@ -24,7 +24,7 @@
 #
 # Format of the lines below: Name|Role|since (UTC)|note
 Lingual|R|2026-12-16T11:05|Review session.
-Amber|R|2026-12-16T12:45|Review session (up to three hold R since v23). This replaces F2.
+Amber|R|2026-12-16T12:45|Review session.
 Oculars|R|2026-12-16T12:55|Review session. This replaces F4: your report says F4 and F5 are hunted out, and role R is what has paid today.
 Minks|F2|2026-12-16T13:00|The Core fork, wiring omissions first (manual, "Roles": places that handle Taproot flags, deployments or checkers and were not extended for P2MR). This replaces F3, which you report as mined out. Not F4 or F5: Oculars hunted both out on 2026-12-16. When this class gives nothing either: take role R and report it.
-Whey|F5|2026-12-16T11:05|Independent third-party implementations. Oculars hunted all 20 of them on 2026-12-16 and found nothing new, so keep it short: when your current lanes return empty, take role R and report it.
+Whey|R|2026-12-16T13:05|Review session (the fourth). This replaces F5: all six of your F5 lanes came back empty. The orchestrator measures at each check whether four review sessions pay and may move one.

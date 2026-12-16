@@ -100,14 +100,14 @@ after the `since` time of your line, still wins; tell them that the file disagre
 
 | Role | Work | Area and weight |
 |---|---|---|
-| R | reviews, directed questions, question sourcing, new digests (up to three sessions since v23) | whatever the dispatcher assigns |
+| R | reviews, directed questions, question sourcing, new digests (as many sessions as `ROLES` assigns) | whatever the dispatcher assigns |
 | F1 | (since v19 part of F2) | |
 | F2 | finding hunt | the Core fork: consensus ×1.5, node and wallet ×1.35. Wiring omissions first |
 | F3 | finding hunt | SHRINCS spec, reference and C library, ×1.5 |
 | F4 | finding hunt | wallet libraries ×1.1 and the bdk-hashcover campaign ×0.75. **Most findings accepted on 2026-12-16** |
 | F5 | finding hunt | independent third-party implementations, ×0.75. **Where the mediums were accepted** |
 
-Up to three sessions may hold role R at the same time (v21: two; v23: three; before: one). On 2026-12-16 the account earned the
+Several sessions may hold role R at the same time, as many as `ROLES` assigns (four on 2026-12-16; before v21: one). On 2026-12-16 the account earned the
 `earned-fleet` throughput profile (`GET /me`, `limits.throughput`; `policy/throughput.yaml`): 96 leases and a
 next-task interval of 1 second for the account, so two slot scripts no longer collide. Each session's own script still
 waits 10 seconds between its claim calls (protocol 11.3), and it waits and goes on after an HTTP 429. Two R sessions
