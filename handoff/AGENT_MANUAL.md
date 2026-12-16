@@ -86,7 +86,7 @@ compete for the same slots or hunt the same code twice.
 | F1 | finding hunt | Core consensus, ×1.5 |
 | F2 | finding hunt | Core node and wallet, ×1.35 |
 | F3 | finding hunt | SHRINCS spec, reference and C library, ×1.5 |
-| F4 | finding hunt | libraries and ecosystem, ×1.1 and ×0.75 |
+| F4 | finding hunt | third-party implementations, ×0.75 (and ×1.1). **Where mediums were accepted this week** |
 
 The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; the strata are defined in
 `policy/strata.yaml`):
@@ -104,9 +104,25 @@ The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; th
   `libshrincs-hgrind`). Look where two of them must agree and do not, and for wording that lets two implementations
   disagree on validity. This is the most crowded area: read the prior records before every hunt. Leave the Rocq and
   Lean proof files to lead-research.
-- **F4, libraries and ecosystem.** The `bdk-hashcover` campaign (`campaigns/bdk-hashcover/campaign.yaml` on upstream
-  main lists the two pinned branches, the diff bases and the paths in scope; weight ×0.75, and a recent change set with
-  few records), then `net-wallet` and `net-miniscript` (×1.1).
+- **F4, third-party implementations.** Every pin in the `auxiliary-apps` stratum of `policy/strata.yaml` (×0.75;
+  only `net-explorer` is inventory at ×0.35, skip it): `famB-c`, `famB-cpp`, `famB-rs`, `famB-ledger`, `famB-lock`,
+  `famB-simplicity`, `famB-spec`, `famC-hashsig`, `famC-quip`, `impl-gsr`, `impl-appliedpqc`, `impl-yuvadm`,
+  `impl-flockroot`, `impl-mpc`, `impl-chialisp`, `impl-rue`, `impl-bench`, `rel-golf`, `rel-camus`, `rel-ff`, and the
+  `bdk-hashcover` campaign (`campaigns/bdk-hashcover/campaign.yaml` on upstream main). Then `net-wallet` and
+  `net-miniscript` (×1.1).
+  - This is the only area where medium findings were accepted in the prize week so far (six at 12 points each, on
+    `bdk-hashcover`, `famC-quip` and `famC-hashsig`, all on 2026-12-16). Two defect classes paid:
+    1. **Signing state on disk** in a stateful signer: a state, counter or lock file that can be rolled back or
+       replaced, so a one-time leaf is used twice. Look at temporary files and renames, symlinks followed on write,
+       missing or misplaced fsync (file and directory), lock files removed by the wrong owner, crash between "sign"
+       and "persist", restore from backup, two processes on one store.
+    2. **Construction or parameters that differ from the specification** the code claims to implement: a digest or
+       index truncated to fewer bits than the parameter set needs, a keyed or masked hash called without its key or
+       mask, a wrong address or domain separator, a profile whose constants do not match its name.
+  - Those three targets have been searched by the same contributor, so expect duplicates there: read every finding
+    on a target before a lane starts on it (`grep -rl "<IMP id>" findings/*/finding.md` on upstream/main). Start
+    with the pins that have the fewest findings, and apply the two classes above to each.
+  - Split the pins between your two lanes so they never read the same code.
 
 In every area the defect must be in SHRINCS text or code, or in what the SHRINCS work added or changed. A defect in
 untouched upstream Bitcoin Core code, the generic C++ wallet or the desktop GUI is weighted 0.05 and pays about
