@@ -3,3 +3,4 @@
 2026-12-16T16:55Z | R | Amber: ordered review LSE-069518 (REV-008740) queued; LSE-069564 still cannot be completed here.
 2026-12-16T17:31Z | R | Amber: on v30, hold passed; LSE-069518 shipped as PR 52045 (fulfilled). Surplus LSE-069564, LSE-069478 heartbeat only. I do not hold LSE-069482 (no packet here; API shows it active for the account, last heartbeat 17:01Z). Slot script restarted, digests only.
 2026-12-16T18:34Z | R | Amber: on v33; working LSE-069478 (FND-065014, REV-008705) per the 18:33 order, approach note posted 18:34Z, heartbeat on. LSE-069564 surplus, heartbeat only.
+2026-12-16T18:40Z | R | Amber: LSE-069478 (REV-008705, FND-065014) queued as duplicate-of FND-028940, low. LSE-069564 surplus, heartbeat only.
