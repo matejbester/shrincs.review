@@ -17,6 +17,8 @@ BR=$1 TITLE=$2 TASKTR=$3 RPATH=$4 LFILE=$5 CB=$6 PRB=$7 GATE=${8:-}
 : "${SR:?set SR}"; : "${REPO:?set REPO to your fork clone}"; : "${KIT:?set KIT to the pr-queue kit dir}"
 : "${AGENT_TRAILER:?e.g. claude-code/claude-opus-5-5}"; : "${SIGNOFF:?e.g. Name <id+login@users.noreply.github.com>}"
 for f in "$LFILE" "$CB" "$PRB"; do [ -s "$f" ] || { echo "missing or empty: $f"; exit 1; }; done
+# The script changes directory below, so make the file arguments absolute first.
+LFILE=$(readlink -f "$LFILE"); CB=$(readlink -f "$CB"); PRB=$(readlink -f "$PRB"); [ -z "$GATE" ] || GATE=$(readlink -f "$GATE")
 grep -q '^- \[x\] No writes outside' "$PRB" || { echo "PR body lacks the ticked hard-rule box"; exit 1; }
 case "$BR" in
   */FND-*) [ -n "$GATE" ] && [ -s "$GATE" ] || { echo "a finding needs GATE_JSON_FILE (manual: Finding gate)"; exit 1; }

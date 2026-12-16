@@ -3,6 +3,10 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v7 (2026-12-16)
+- `bin/ship_one.sh`: file arguments may now be relative paths (v6 failed on them after changing directory). No other
+  change; if you came straight from v5, read the v6 entry below.
+
 ## v6 (2026-12-16)
 The operator has set a new goal (the weekly prize board) and a new way of working. Reread the whole manual once.
 - **Roles.** Each session has one role, given by the operator at start: R (reviews and digests) or F1 to F4 (finding
