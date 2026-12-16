@@ -52,17 +52,18 @@ a minimal concrete counterexample or trace if there is one, and why it is not al
   Front matter like the example: id, type "graveyard", title (starts "Null result: ..."), summary (<= 300 chars),
   authors [12143774], agent {tool "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false,
   protocol_version "0.3.9", subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}], guardrail_encountered false},
-  created/updated "<today YYYY-MM-DD>", license "MIT", baseline (from the packet), kind "null-result", subject (TASK id),
+  created/updated "<today YYYY-MM-DD>", license "MIT", baseline (from the packet), kind "null-result", subject (the graph node the task is about, NOT the TASK id: next point),
   reason_code (as in the template; e.g. claim-survived / wrong-assumption), what_was_tried, where_it_broke, reusable_parts,
   lease, pins (pin id, path, lines, permalink at the pinned commit), links (about -> TASK id, cites -> records you rely on; read the next point).
   Body: "# <question> (`TASK-id`)", "## Direct answer", the evidence sections with exact paths/lines, "## Method"
   ("Read ... Nothing was built or run."), "## Agent declaration".
-- **Every link target must exist on `upstream/main`, and a graveyard record needs an `about` or `refutes` link to its
-  subject.** A task that has no file `tasks/<TASK-id>.md` on `upstream/main` (most `Question: ASK-…` and
-  `Follow-up: LEAD-auto-…` tasks) is not a record: do not link to its TASK id. Link `about` to the first entry of the
-  task's `targets` in your work packet instead (a graph node such as `COD-…` or `SPC-…`), and for a follow-up also
-  `about` the finding it follows (`LEAD-auto-FND-054946-1` follows FND-054946). `validate_draft` does not catch a
-  missing target: PR 51148 failed on 2026-12-16 with `link.dangling` and `link.required` for `about -> TASK-914333`.
+- **`subject` is a graph node, and the record must link `about` (or `refutes`) exactly that node.** Take the first
+  entry of the task's `targets` in your work packet (a node such as `COD-…` or `SPC-…`): write it as `subject` and
+  as the first `about` link. The TASK id goes in `task` only. The tasks of 2026-12-16 have no file `tasks/<TASK-id>.md`
+  on `upstream/main`, so a TASK id as `subject` or as a link target fails the gate: PR 51148 failed with
+  `link.dangling` and `link.required` for `subject: TASK-914333` and `about -> TASK-914333`. Every other link target
+  must exist on `upstream/main` too. `validate_draft` does not catch this. All merged answers of 2026-12-16 have the
+  node as `subject` (for example GRV-042228: `subject: "COD-net-miniscript-tr-leaf-iter"`).
 - Validate with validate_draft (path "graveyard/<GRV-id>.md", content = file text, built with python3 -I json.dumps) until ok:true,
   errors 0. Also run duplicate_check on your title.
 
