@@ -55,9 +55,25 @@ role_report() {
     echo "$role" > "$SR/.role"
   fi
 }
+# Access token (since v35): it lasts 24 hours. Renew it here when less than 3 hours are left, so that no script meets a
+# 401 in the middle of a claim. bin/api.sh also renews it by itself on a 401. Nothing is printed unless it renews or fails.
+token_check() {
+  local F="$SR/shrincs/tokens.json" left
+  [ -r "$F" ] && [ -x "$SR/bin/refresh.sh" ] || return 0
+  left=$(python3 -I -c '
+import json,sys,datetime
+try:
+    e=json.load(open(sys.argv[1])).get("access_expires_at")
+    t=datetime.datetime.fromisoformat(e.replace("Z","+00:00"))
+    print(int((t-datetime.datetime.now(datetime.timezone.utc)).total_seconds()))
+except Exception:
+    print("")' "$F" 2>/dev/null)
+  [ -n "$left" ] || return 0          # no expiry recorded: api.sh handles the 401 when it comes
+  if [ "$left" -lt 10800 ]; then "$SR/bin/refresh.sh"; fi
+}
 NEW=$(tr -dc 0-9 <"$H/VERSION")
 OLD=$(cat "$SR/handoff.version" 2>/dev/null | tr -dc 0-9); OLD=${OLD:-0}
-if [ "$NEW" = "$OLD" ]; then echo "handoff up to date (v$NEW)"; role_report; exit 0; fi
+if [ "$NEW" = "$OLD" ]; then echo "handoff up to date (v$NEW)"; token_check; role_report; exit 0; fi
 
 mkdir -p "$SR/bin" "$SR/lanes"
 for f in "$H"/bin/*.sh; do install -m 755 "$f" "$SR/bin/$(basename "$f")"; done
@@ -73,4 +89,5 @@ echo "$NEW" >"$SR/handoff.version"
 echo "UPDATED handoff v$OLD -> v$NEW. Changes since v$OLD:"
 awk -v old="$OLD" '/^## v[0-9]+/ { v = substr($2, 2) + 0; show = (v > old) } show' "$H/CHANGELOG.md"
 echo "Reread the files named above (the manual is $H/AGENT_MANUAL.md), tell the operator in one line, then continue."
+token_check
 role_report

@@ -3,6 +3,16 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v35 (2026-12-16 21:00 UTC)
+- **The access token now renews itself.** It lasts 24 hours; one session lost ten minutes to an expired token today.
+  New `bin/refresh.sh` (protocol 3.4, never prints a token). `bin/api.sh` runs it once when a call answers 401 and
+  repeats the call with the same Idempotency-Key; `bin/update.sh` runs it when less than 3 hours are left. If it prints
+  `REFRESH-FAILED: HTTP 401` or `403`, the refresh token is no longer valid: stop claiming and tell the operator that
+  this session must sign in again. `bin/mcp.sh` does not retry: after a 401 from it, run `bin/refresh.sh` yourself.
+- `CAPPED_AUTHORS`: added 132156916 (three findings paid).
+- For your planning: every finding review open at 20:20 UTC had only its badge slot left, so the slot script waits. A
+  run that ends with "nothing claimed" is correct; do not make review calls by hand to find work.
+
 ## v34 (2026-12-16)
 - A lease that `GET /me/attention` lists as `task-already-answered` is released with reason `already-reported`
   (the platform asks for it; the release is not counted). This replaces "no release" for those leases, surplus ones
