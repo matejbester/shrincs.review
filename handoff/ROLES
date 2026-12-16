@@ -1,0 +1,26 @@
+# ROLES: which role each session holds. Read by bin/update.sh on every run (since handoff v22).
+# The orchestrator edits this file; the operator asked for this on 2026-12-16 so that role changes need no pasting.
+# A role the operator gives you directly, after the "since" time of your line, still wins: follow it and tell the
+# operator that the file disagrees.
+#
+# Which session are you
+# ---------------------
+# Each session has a name (the operator's names for the sessions). Find the line that matches your own history on
+# 2026-12-16, then store the name once:   echo <YourName> > $SR/.session_name   and run bin/update.sh again.
+#   Amber    You held role R from the morning of 2026-12-16 (before 11:00 UTC). You shipped the refreshes of
+#            DIG-core-protocol-0033 and DIG-core-protocol-0028 and stopped at your usage limit (reset 11:40 UTC).
+#   Lingual  You started on 2026-12-16 at about 11:05 UTC with role R. Your first claims were two reviews at
+#            11:10 UTC and the new digest DIG-core-protocol-0045.
+#   Minks    You held role F1 (Core consensus) in the morning of 2026-12-16 and the operator moved you to F3.
+#   Oculars  You held role F2 in the morning of 2026-12-16 (before 11:00 UTC) and stopped at your usage limit
+#            (reset 11:40 UTC).
+#   Whey     You started on 2026-12-16 at about 11:05 UTC with role F5.
+# If no line fits, or two could fit, do not guess: ask the operator "which session name am I?".
+# A session started later gets its name from the operator and a line below from the orchestrator.
+#
+# Format of the lines below: Name|Role|since (UTC)|note
+Lingual|R|2026-12-16T11:05|First review session.
+Amber|R|2026-12-16T12:45|Second review session next to Lingual (two are allowed since v21). This replaces F2.
+Minks|F3|2026-12-16T11:00|SHRINCS spec, reference and C library.
+Oculars|F4|2026-12-16T11:40|Wallet libraries and the bdk-hashcover campaign. This replaces F2.
+Whey|F5|2026-12-16T11:05|Independent third-party implementations.

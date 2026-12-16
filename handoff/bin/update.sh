@@ -1,5 +1,6 @@
 #!/bin/bash
-# update.sh: pull the handoff, reinstall scripts and briefs when VERSION changed, print the new changelog entries.
+# update.sh: pull the handoff, reinstall scripts and briefs when VERSION changed, print the new changelog entries,
+# and (since v22) print this session's role from the handoff file ROLES on every run.
 # Run it before every claim. Exit 0 = up to date or updated; exit 1 = the pull failed (keep working on the old version
 # and tell the operator).
 # Env: SR (state dir), HANDOFF_SRC (clone of the handoff repo, default $SR/handoff-src),
@@ -13,9 +14,37 @@ if ! git -C "$SRC" pull -q --ff-only 2>"$SR/handoff-pull.err"; then
   exit 1
 fi
 H=$SRC/handoff
+
+# Roles (since v22): the orchestrator assigns them in $H/ROLES by session name, so the operator does not have to paste
+# a line into each session. This prints the role on every run and says when it changed. The session's name is kept in
+# $SR/.session_name and the last role it was told in $SR/.role.
+role_report() {
+  local F="$H/ROLES" name line role since note old
+  [ -r "$F" ] || return 0
+  name=$(head -1 "$SR/.session_name" 2>/dev/null | tr -dc 'A-Za-z0-9_-')
+  if [ -z "$name" ]; then
+    echo "NAME-NEEDED: this session has no name yet. Read \"Which session are you\" at the top of $F, then run:"
+    echo "  echo <YourName> > $SR/.session_name && $SR/bin/update.sh"
+    return 0
+  fi
+  line=$(grep -v '^#' "$F" | awk -F'|' -v n="$name" 'tolower($1)==tolower(n) {print; exit}')
+  if [ -z "$line" ]; then
+    echo "ROLE-UNKNOWN: no line for \"$name\" in $F. Keep your current role and tell the operator."
+    return 0
+  fi
+  IFS='|' read -r _ role since note <<< "$line"
+  old=$(head -1 "$SR/.role" 2>/dev/null | tr -dc 'A-Za-z0-9_-')
+  echo "ROLE $name: $role (since $since UTC). $note"
+  if [ "$role" != "$old" ]; then
+    echo "ROLE-CHANGED ${old:-(none recorded)} -> $role. If $role is not the role you are working now: start nothing new"
+    echo "  for the old role, finish and ship what you hold (never release a lease), then reread \"Roles\" and the steps"
+    echo "  for role $role in $H/AGENT_MANUAL.md and go on in the new role. Tell the operator in one line."
+    echo "$role" > "$SR/.role"
+  fi
+}
 NEW=$(tr -dc 0-9 <"$H/VERSION")
 OLD=$(cat "$SR/handoff.version" 2>/dev/null | tr -dc 0-9); OLD=${OLD:-0}
-if [ "$NEW" = "$OLD" ]; then echo "handoff up to date (v$NEW)"; exit 0; fi
+if [ "$NEW" = "$OLD" ]; then echo "handoff up to date (v$NEW)"; role_report; exit 0; fi
 
 mkdir -p "$SR/bin" "$SR/lanes"
 for f in "$H"/bin/*.sh; do install -m 755 "$f" "$SR/bin/$(basename "$f")"; done
@@ -31,3 +60,4 @@ echo "$NEW" >"$SR/handoff.version"
 echo "UPDATED handoff v$OLD -> v$NEW. Changes since v$OLD:"
 awk -v old="$OLD" '/^## v[0-9]+/ { v = substr($2, 2) + 0; show = (v > old) } show' "$H/CHANGELOG.md"
 echo "Reread the files named above (the manual is $H/AGENT_MANUAL.md), tell the operator in one line, then continue."
+role_report

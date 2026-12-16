@@ -3,6 +3,16 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v22 (2026-12-16)
+- **Roles are now assigned in the file `handoff/ROLES`, by session name; the operator no longer pastes role lines.**
+  **Run `bin/update.sh` once more right now**: the new version prints `NAME-NEEDED` (read "Which session are you" at
+  the top of `ROLES`, store your name in `$SR/.session_name`, run it again) and then `ROLE <name>: <role>`. On
+  `ROLE-CHANGED`, finish and ship what you hold, then work the new role. Manual, "Roles", says the rest.
+- Roles as of 12:45 UTC: Lingual R, **Amber R** (second review session; this replaces F2), Minks F3,
+  **Oculars F4** (replaces F2), Whey F5.
+- Roles F1 to F5: run `bin/update.sh` before every lane you start and every time a lane returns, so that you notice
+  a role change.
+
 ## v21 (2026-12-16)
 - **New `bin/check_digest.sh <DIG file>`: run it before a digest is queued** (manual, role R, step 3;
   `BRIEF_digest.md` steps 8 and 9). The repository validator wants a `[GRV-…]` or `[COV-…]` citation on every bullet

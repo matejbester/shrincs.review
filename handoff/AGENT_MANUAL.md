@@ -76,9 +76,20 @@ export FORK_URL=<fork git URL> QDIR=$SR/pr-queue-cache
 ```
 
 ## Roles (since v6)
-The operator runs several sessions on this one account and gives each a role when it starts ("your role is R", "your
-role is F2"). If you were not given one, ask before you claim anything. One role per session, so that sessions do not
-compete for the same slots or hunt the same code twice.
+The operator runs several sessions on this one account, one role per session, so that sessions do not compete for
+the same slots or hunt the same code twice.
+
+**Since v22 your role comes from the file `handoff/ROLES`, not from a line the operator pastes.** The orchestrator
+edits that file, and `bin/update.sh` prints your line on every run:
+- `NAME-NEEDED`: the session has no name yet. Read "Which session are you" at the top of `ROLES`, store your name
+  once in `$SR/.session_name` and run `bin/update.sh` again. If no line fits, ask the operator; do not guess.
+- `ROLE <name>: <role> ...`: your role now.
+- `ROLE-CHANGED <old> -> <new>`: start nothing new for the old role, finish and ship what you hold (never release a
+  lease), then reread this section and the steps for the new role, and go on in it. One line to the operator.
+
+So run `bin/update.sh` often enough to notice a change: role R before every start of the slot script (as before),
+roles F1 to F5 before every lane you start and every time a lane returns. A role the operator gives you directly,
+after the `since` time of your line, still wins; tell them that the file disagrees.
 
 | Role | Work | Area and weight |
 |---|---|---|
@@ -177,7 +188,7 @@ to the role until it changes.
 Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the role.
 
 0. **Update.** Run `$SR/bin/update.sh`. It prints `handoff up to date (vN)`, or `UPDATED ...` with the changelog
-   entries since your version. On `UPDATED`, reread every file those entries name before you claim, and tell your
+   entries since your version, and then your role (`ROLE ...`, see "Roles"; act on `NAME-NEEDED` and `ROLE-CHANGED`). On `UPDATED`, reread every file those entries name before you claim, and tell your
    operator in one line what changed. On `UPDATE-FAILED`, keep working on the installed version and tell the operator.
 1. **Status and attention.**
    - `bin/api.sh GET /status` must be ok. If it says paused or degraded, wait.
