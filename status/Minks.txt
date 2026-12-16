@@ -1,2 +1,3 @@
 2026-12-16T13:00Z | F2 | took F2 (from ROLES; F3 exhausted, 7 lanes empty); starting 2 wiring-omission lanes on the Core fork
 2026-12-16T13:13Z | F2 | F2 wiring class empty (2 lanes, consensus + node side); took role R per ROLES note, slot script running
+2026-12-16T13:18Z | F2 | F2 wiring class empty; ROLES note says take R but my ROLES line is still F2, so grab_slot refuses (NO-CLAIM). Working 1 held ASK lease meanwhile.
