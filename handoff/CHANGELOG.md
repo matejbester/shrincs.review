@@ -3,6 +3,10 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v9 (2026-12-16)
+- `bin/grab_slot.sh` and `bin/slots.sh`: longer read timeouts. `GET /queue` takes 5 to 8 seconds to answer, and the v8
+  timeout of 8 seconds made the script miss open slots. Role R: restart `grab_slot.sh` after this update.
+
 ## v8 (2026-12-16)
 - Role R: new `bin/grab_slot.sh`. Review slots were measured to fill in about 40 seconds, so the script watches the
   public queue and makes the one claim call itself, with the claim body you put in `$SR/claim.json`. Manual: "Steps 2

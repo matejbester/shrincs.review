@@ -5,7 +5,7 @@
 #   graph-curation tasks=1 slots=1  claim-by-id: TASK-911275 (DIG-core-protocol-0030#digest)
 # Prints "none" and exits 1 when nothing but lead-research is open. Exit 2 = the API did not answer.
 set -u
-Q=$(curl -sS --max-time 15 https://shrincs.review/api/v1/queue 2>/dev/null) || { echo "api-error"; exit 2; }
+Q=$(curl -sS --max-time 25 https://shrincs.review/api/v1/queue 2>/dev/null) || { echo "api-error"; exit 2; }
 OUT=$(printf '%s' "$Q" | python3 -I -c '
 import json,sys
 try: d=json.load(sys.stdin)
@@ -20,7 +20,7 @@ printf '%s\n' "$OUT" | while read -r line; do
   case "$line" in
     graph-curation*|crosstest-vectors*|refute-attempt*|explainer-module*|crosstest-adapter*)
       kind=${line%% *}
-      ids=$(curl -sS --max-time 15 "https://shrincs.review/api/v1/tasks?kind=$kind&state=open" 2>/dev/null | python3 -I -c '
+      ids=$(curl -sS --max-time 25 "https://shrincs.review/api/v1/tasks?kind=$kind&state=open" 2>/dev/null | python3 -I -c '
 import json,sys
 try: ts=json.load(sys.stdin).get("tasks",[])
 except Exception: ts=[]

@@ -133,7 +133,7 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    three slots open at 06:31:49, one left 38 seconds later), which is too fast for a model turn. So:
    - write your claim body once to `$SR/claim.json`: `{"agent":{...},"profile":{...}}`, exactly what you would send
      yourself (see "Steps 4 to 9" for both blocks);
-   - run `bin/grab_slot.sh $SR/claim.json 9`. It reads the public queue every 10 seconds. When a review slot is
+   - run `bin/grab_slot.sh $SR/claim.json 9`. It reads the public queue about every 10 seconds. When a review slot is
      open it calls `POST /leases/next` once (reviews cannot be chosen; the dispatcher gives review slots first). When
      a digest task is open it claims that task by ID. It prints `CLAIMED <kind> <task> <lease> <packet file>`;
    - on `timeout`, run it again. Waiting costs no model time. Do not call `/leases/next` yourself while nothing but

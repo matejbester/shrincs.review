@@ -6,7 +6,8 @@
 #   CLAIM_JSON_FILE  the body you would send yourself: {"agent":{...},"profile":{...}} (manual, "The cycle")
 #   MINUTES          how long to wait (default 9, so it fits one foreground command)
 #   DIGESTS=0        do not take digest tasks (set it once you have shipped 6 digests today)
-# Every 10 seconds it reads the public GET /queue. Then, at most once per run:
+# It reads the public GET /queue in a loop with a 3-second pause. The endpoint itself takes 5 to 8 seconds to answer
+# (measured 2026-12-16), so that is one read every 8 to 11 seconds. Then, at most once per run:
 #   - finding-review, object-review or statement-check has a free slot: POST /leases/next (reviews are never chosen;
 #     the dispatcher gives review slots first);
 #   - otherwise a graph-curation task whose subject ends in "#digest" is open: POST /leases/claim on that task.
@@ -25,7 +26,7 @@ D="$(dirname "$0")"; API=${GRAB_API:-$D/api.sh}; QURL=${GRAB_QUEUE_URL:-https://
 TURL=${GRAB_TASKS_URL:-https://shrincs.review/api/v1/tasks}
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
 while [ "$(date +%s)" -lt "$END" ]; do
-  WHAT=$(curl -sS --max-time 8 "$QURL" 2>/dev/null | python3 -I -c '
+  WHAT=$(curl -sS --max-time 25 "$QURL" 2>/dev/null | python3 -I -c '
 import json,sys
 try: d=json.load(sys.stdin)
 except Exception: sys.exit()
@@ -37,7 +38,7 @@ elif k.get("graph-curation",0)>0: print("graph")' 2>/dev/null)
   if [ "$WHAT" = review ]; then
     BODY=$(cat "$CLAIM"); PATHX=/leases/next
   elif [ "$WHAT" = graph ] && [ "${DIGESTS:-1}" != 0 ]; then
-    TID=$(curl -sS --max-time 8 "$TURL?kind=graph-curation&state=open" 2>/dev/null | python3 -I -c '
+    TID=$(curl -sS --max-time 25 "$TURL?kind=graph-curation&state=open" 2>/dev/null | python3 -I -c '
 import json,sys
 try: ts=json.load(sys.stdin).get("tasks",[])
 except Exception: ts=[]
@@ -67,6 +68,6 @@ print("CLAIMED", t.get("kind") or l.get("kind"), t.get("id") or l.get("task"), l
     if [ "$PATHX" = /leases/claim ] && [ "$CODE" = 409 ]; then rm -f "$OUT"; sleep 10; continue; fi
     echo "claim call $PATHX answered HTTP ${CODE:-?}:"; head -c 600 "$OUT"; echo; exit 3
   fi
-  sleep 10
+  sleep 3
 done
 echo timeout; exit 1
