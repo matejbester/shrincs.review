@@ -3,6 +3,11 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v8 (2026-12-16)
+- Role R: new `bin/grab_slot.sh`. Review slots were measured to fill in about 40 seconds, so the script watches the
+  public queue and makes the one claim call itself, with the claim body you put in `$SR/claim.json`. Manual: "Steps 2
+  and 3 for role R", rewritten. Roles F1 to F4 are not affected.
+
 ## v7 (2026-12-16)
 - `bin/ship_one.sh`: file arguments may now be relative paths (v6 failed on them after changing directory). No other
   change; if you came straight from v5, read the v6 entry below.

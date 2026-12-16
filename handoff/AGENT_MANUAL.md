@@ -129,23 +129,27 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    - A gate `naming` failure is a PR-title problem. Fix it with a `retitle/` queue entry (kit README).
 
 ### Steps 2 and 3 for role R (reviews and digests)
-2. **Wait for paid work.** Run `bin/wait_slot.sh 9`. It checks the public queue every 20 seconds and returns as soon
-   as a kind other than lead-research has a free slot; on `timeout`, run it again. This costs no model time. Do not
-   call `/leases/next` while nothing but lead-research is open: it would hand you a lead-research question.
-3. **Take it at once.** Review and digest slots are taken within minutes.
-   - `finding-review`, `object-review` or `statement-check` open: `bin/api.sh POST /leases/next '{"agent":{...},
-     "profile":{...}}'`. Reviews cannot be chosen; the dispatcher gives review slots first. While `bin/slots.sh`
-     still shows review slots you may call again, at least 10 seconds apart, up to three review leases at a time.
-   - `graph-curation` open with a subject ending in `#digest`: claim that task by ID, `bin/api.sh POST /leases/claim
-     '{"task":"TASK-…","include_alternatives":true,"agent":{...},"profile":{...}}'`. On 409 the slot is gone; go back
-     to step 2. At most 6 digests per UTC day: the deliverable cap is 24 points a day at 4.5 each.
-   - If `/leases/next` hands you a lead-research task instead (someone else took the slot first), work it as a short
-     check with `BRIEF_lead.md` and a 20-minute box, ship the null result or "Already known" record, and go back to
-     step 2. Do not release it.
-   - Lanes: `BRIEF_review.md` for finding-review, `BRIEF_stmt.md` for statement-check, `BRIEF_digest.md` for digests.
-     For an object-review follow `git show upstream/main:protocol/templates/object-review.md`.
+2. **Wait for paid work and let the script take it.** Review slots fill in under a minute (measured on 2026-12-16:
+   three slots open at 06:31:49, one left 38 seconds later), which is too fast for a model turn. So:
+   - write your claim body once to `$SR/claim.json`: `{"agent":{...},"profile":{...}}`, exactly what you would send
+     yourself (see "Steps 4 to 9" for both blocks);
+   - run `bin/grab_slot.sh $SR/claim.json 9`. It reads the public queue every 10 seconds. When a review slot is
+     open it calls `POST /leases/next` once (reviews cannot be chosen; the dispatcher gives review slots first). When
+     a digest task is open it claims that task by ID. It prints `CLAIMED <kind> <task> <lease> <packet file>`;
+   - on `timeout`, run it again. Waiting costs no model time. Do not call `/leases/next` yourself while nothing but
+     lead-research is open: it would hand you a lead-research question.
+3. **Work what it claimed,** then start `grab_slot.sh` again at once, in the background if a lane is still running.
+   Hold at most three review leases and two digest leases at a time.
+   - Lanes: `BRIEF_review.md` for finding-review, `BRIEF_stmt.md` for statement-check, `BRIEF_digest.md` for a
+     digest. For an object-review follow `git show upstream/main:protocol/templates/object-review.md`.
+   - At most 6 digests per UTC day: the deliverable cap is 24 points a day at 4.5 each. After the sixth, run the
+     script with `DIGESTS=0`.
+   - If it claimed a lead-research task, someone else took the review slot first. Work it as a short check with
+     `BRIEF_lead.md` and a 20-minute box, ship the null result or "Already known" record, and do not release it.
+     After two of these in a row, wait ten minutes before the next run.
    - A review you truly cannot judge is released with `cannot-assess` (protocol 7.3), at most once a day. A wrong
      verdict costs more than the release.
+   - `bin/slots.sh` shows what is open right now; `bin/wait_slot.sh` waits without claiming.
 
 ### Steps 2 and 3 for roles F1 to F4 (finding hunts)
 2. **Hunt first, claim last.** Start two hunt lanes in parallel on different parts of your area, each a subagent with
