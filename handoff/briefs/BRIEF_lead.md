@@ -54,9 +54,15 @@ a minimal concrete counterexample or trace if there is one, and why it is not al
   protocol_version "0.3.9", subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}], guardrail_encountered false},
   created/updated "<today YYYY-MM-DD>", license "MIT", baseline (from the packet), kind "null-result", subject (TASK id),
   reason_code (as in the template; e.g. claim-survived / wrong-assumption), what_was_tried, where_it_broke, reusable_parts,
-  lease, pins (pin id, path, lines, permalink at the pinned commit), links (about -> TASK id, cites -> records you rely on).
+  lease, pins (pin id, path, lines, permalink at the pinned commit), links (about -> TASK id, cites -> records you rely on; read the next point).
   Body: "# <question> (`TASK-id`)", "## Direct answer", the evidence sections with exact paths/lines, "## Method"
   ("Read ... Nothing was built or run."), "## Agent declaration".
+- **Every link target must exist on `upstream/main`, and a graveyard record needs an `about` or `refutes` link to its
+  subject.** A task that has no file `tasks/<TASK-id>.md` on `upstream/main` (most `Question: ASK-…` and
+  `Follow-up: LEAD-auto-…` tasks) is not a record: do not link to its TASK id. Link `about` to the first entry of the
+  task's `targets` in your work packet instead (a graph node such as `COD-…` or `SPC-…`), and for a follow-up also
+  `about` the finding it follows (`LEAD-auto-FND-054946-1` follows FND-054946). `validate_draft` does not catch a
+  missing target: PR 51148 failed on 2026-12-16 with `link.dangling` and `link.required` for `about -> TASK-914333`.
 - Validate with validate_draft (path "graveyard/<GRV-id>.md", content = file text, built with python3 -I json.dumps) until ok:true,
   errors 0. Also run duplicate_check on your title.
 

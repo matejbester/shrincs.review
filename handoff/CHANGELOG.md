@@ -3,6 +3,12 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v28 (2026-12-16)
+- `BRIEF_lead.md`: never link a graveyard record to a TASK id that has no file on `upstream/main` (directed questions
+  and follow-ups). Link `about` to the task's first target instead. PR 51148 failed on this.
+- **Whoever opened PR 51148 (GRV-043078, lease LSE-068585): fix it now** by changing `about -> TASK-914333` to
+  `about -> COD-libshrincs-vector-gen` (the task's target) and, if it fits, `about -> FND-054946`.
+
 ## v27 (2026-12-16)
 - `grab_slot.sh`: two runs in one `$SR` could call in the same second, and the refused reply of one overwrote the
   work packet of the other (reported by Details). Now the newest run is the only one that claims: an older run ends
