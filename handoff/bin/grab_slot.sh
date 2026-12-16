@@ -37,6 +37,10 @@
 # per finding author in 30 days (penalties still apply to the rest), the dispatcher hands out high and critical
 # reviews before all others, and a review cannot be picked by ID. On 2026-12-16 at 16:30 UTC five sessions took 13
 # such leases in five minutes. Never call next-task yourself while the gate is off.
+# Since v32 a finding-review call is made only when the public task list shows a finding review this account can
+# take: a free slot that is not the badge slot of a high or critical task (4 or more slots; HAVE_BADGE=1 if the
+# account has the reviewer badge), on a task the account holds no slot on. On 2026-12-16 the queue showed 172 open
+# review slots that were all badge slots; seven review calls in two minutes came back with seven questions.
 # Exit 5 = REPLACED: a newer run of this script was started in the same $SR, and the newest run is the only one that
 # claims (since v27). Do nothing on exit 5: do not start another run. Before v27 two runs in one folder could call in
 # the same second, and the refused reply of one overwrote the work packet of the other (Details, 13:53 UTC 2026-12-16).
@@ -101,18 +105,25 @@ orders() {
 open_task() {   # first open task of kind $1 with a free slot, not in list $2. For graph-curation: the first new
                 # digest, printed as "<task id> <DIG id> new"; if there is none and $3 is 1, the first refresh task,
                 # printed as "<task id> <DIG id> refresh" (the caller checks whose digest it is)
-  curl -sS --max-time 25 "$TURL?kind=$1&state=open" 2>/dev/null | python3 -I -c '
-import json,re,sys
+  curl -sS --max-time 25 "$TURL?kind=$1&state=open" 2>/dev/null | GS_ME="$ME" python3 -I -c '
+import json,os,re,sys
 kind,held=sys.argv[1],sys.argv[2].split()
 try: ts=json.load(sys.stdin).get("tasks",[])
-except Exception: ts=[]
+except Exception: sys.exit(2)
 refresh=None; want=len(sys.argv)>3 and sys.argv[3]=="1"
+me=os.environ.get("GS_ME",""); badge=os.environ.get("HAVE_BADGE","0")=="1"
 for t in ts:
     try:
         if t.get("kind") not in (None,kind): continue
         tid=str(t.get("id") or "")
         if not re.fullmatch(r"TASK-[0-9]+",tid) or tid in held: continue
-        if t["slots"]-t["active"]-t["fulfilled"]<=0: continue
+        free=t["slots"]-t["active"]-t["fulfilled"]
+        if kind=="finding-review":
+            # v32: slots this account cannot take. A task with 4 or more slots is a high or critical review and
+            # keeps one slot for badge holders; a task the account holds a slot on is not offered to it again.
+            if t["slots"]>=4 and not badge: free-=1
+            if me and any(str(h.get("id"))==me for h in (t.get("holders") or [])): continue
+        if free<=0: continue
         if kind=="graph-curation":
             sub=str(t.get("subject") or "")
             if not sub.endswith("#digest"): continue
@@ -160,8 +171,8 @@ if d.get("mode")!="normal": sys.exit()
 k={x["kind"]:x["open_slots"] for x in d.get("kinds",[])}
 t={x["kind"]:x["open_tasks"] for x in d.get("kinds",[])}
 R=("finding-review","object-review","statement-check")
-print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d"%(n,t.get(n,0),k.get(n,0)) for n in R), int(k.get("finding-review",0)>0))' 2>/dev/null)
-  read -r REV GRA SIG FRV <<< "${WHAT:-0 0 - 0}"
+print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d"%(n,t.get(n,0),k.get(n,0)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))' 2>/dev/null)
+  read -r REV GRA SIG FRV ORV <<< "${WHAT:-0 0 - 0 0}"
   BODY=""; PATHX=""
 
   # 1. a digest task, claimed by ID: a new digest, or a refresh of a digest this account is an author of (header)
@@ -214,6 +225,14 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
     # A second review in the same run: only when a finding-review task other than the ones just taken has a free slot.
     if [ "$GO" = 1 ] && [ "$NREV" -ge 1 ]; then
       { [ "$FRV" = 1 ] && [ -n "$(open_task finding-review "$HELD")" ]; } || GO=0
+    fi
+    # v32, the first review too: when only finding reviews are open, call only if the task list shows one this
+    # account can take. The queue counts include slots it cannot take (the badge slot of a high or critical task,
+    # tasks it already holds), and a call for those comes back with a question instead of a review. An empty list
+    # is remembered like a lost call; an unreadable list is tried again on the next round.
+    if [ "$GO" = 1 ] && [ "$NREV" -lt 1 ] && [ "${ORV:-0}" = 0 ]; then
+      TK=$(open_task finding-review "$HELD"); TRC=$?
+      if [ -z "$TK" ]; then GO=0; [ "$TRC" = 0 ] && echo "$SIG $(date +%s)" > "$SR/.lost_review_sig"; fi
     fi
     if [ "$GO" = 1 ]; then
       # Finding-review tasks are on the "general" track, and almost all bulk lead-research is on other tracks. So for
