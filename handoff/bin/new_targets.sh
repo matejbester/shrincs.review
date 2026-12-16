@@ -2,7 +2,7 @@
 # new_targets.sh
 # Prints "NEW <path>" for every campaign or pin file on upstream main that this session has not seen before.
 # New code is where findings are: the bdk-hashcover campaign opened on 2026-12-16 at 00:47 UTC, and three medium
-# findings on it were accepted five hours later. Run it at the start of every hunt round (roles F1 to F4).
+# findings on it were accepted five hours later. Run it at the start of every hunt round (roles F2 to F5).
 # It reads three public listings (no token, no claim). The first run only records what exists.
 # Exit 0 = listings read (NEW lines, or nothing new). Exit 3 = a listing could not be read; nothing was recorded.
 set -u

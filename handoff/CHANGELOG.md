@@ -3,6 +3,12 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v19 (2026-12-16)
+- **Five sessions, new role split** (manual, "Roles"): R; F2 = the whole Core fork (F1 is merged into it), wiring
+  omissions first; F3 = spec, reference and C library; F4 = wallet libraries and the bdk-hashcover campaign; F5 (new)
+  = independent third-party implementations. Each role lists the defect classes that were accepted this week.
+- Only one session holds role R at a time (`next_task_min_interval_seconds: 10` is per account).
+
 ## v18 (2026-12-16)
 - **Correction to v17:** each session has its own five-hour usage allowance (operator). Finding sessions run two
   lanes in parallel again.

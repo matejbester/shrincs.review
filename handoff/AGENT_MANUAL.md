@@ -83,18 +83,24 @@ compete for the same slots or hunt the same code twice.
 | Role | Work | Area and weight |
 |---|---|---|
 | R | reviews, directed questions, new digests | whatever the dispatcher assigns |
-| F1 | finding hunt | Core consensus, ×1.5 |
-| F2 | finding hunt | Core node and wallet, ×1.35 |
+| F1 | (since v19 part of F2) | |
+| F2 | finding hunt | the Core fork: consensus ×1.5, node and wallet ×1.35. Wiring omissions first |
 | F3 | finding hunt | SHRINCS spec, reference and C library, ×1.5 |
-| F4 | finding hunt | third-party implementations, ×0.75 (and ×1.1). **Where mediums were accepted this week** |
+| F4 | finding hunt | wallet libraries ×1.1 and the bdk-hashcover campaign ×0.75. **Most findings accepted on 2026-12-16** |
+| F5 | finding hunt | independent third-party implementations, ×0.75. **Where the mediums were accepted** |
+
+Only one session holds role R at a time: `POST /leases/next` may be called once per 10 seconds per account
+(`policy/rates.yaml`, `next_task_min_interval_seconds`), and two slot scripts would break that.
 
 The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; the strata are defined in
 `policy/strata.yaml`):
-- **F1, Core consensus.** The pinned Bitcoin Core fork (pin keys `csm`, `net-node`), only what the SHRINCS work added
+- **F1, Core consensus** (worked by the F2 session since v19). The pinned Bitcoin Core fork (pin keys `csm`, `net-node`), only what the SHRINCS work added
   or changed in validation: `src/script/interpreter*`, `src/script/p2mr*`, `src/crypto/shrincs*`, `src/crypto/p521*`,
   `src/consensus/`, chain parameters and deployment. Check signature and witness size limits, sighash and context
   binding, script flags and activation, and CHECKSIGMUX (leaf 0xc2), each against the BIP text.
-- **F2, Core node and wallet.** The same fork outside consensus: relay and block propagation of 548 to 5,778-byte
+- **F2, the Core fork.** Start with the wiring-omission class described below the pin counts: it is the only class
+  of low findings that was accepted on the fork this week, and it covers both consensus and node code. Then the same
+  fork outside consensus: relay and block propagation of 548 to 5,778-byte
   SHRINCS witnesses (`src/net_processing*`, `src/blockencodings*`, `src/policy/`, `src/txmempool*`,
   `src/script/sigcache*`), CPU and memory bounds on invalid witnesses, and signing state (`src/wallet/`,
   `src/script/sign*`, `src/script/descriptor*`, PSBT): the stateful counter across crash, backup restore, reorg and
@@ -108,26 +114,34 @@ The areas (pin files are at `git show upstream/main:baseline/R4/<PIN-id>.md`; th
   way), `libshrincs-tutorial` 12, `bip-vectors` 27, then `libshrincs-full` 46. Do not try to re-prove theorems; what
   was accepted here are disagreements between the C code, the vectors, the proof scripts and the text, a proof-audit
   script that misses cases, and a public header that does not compile on a supported compiler.
-- **F4, third-party implementations.** Every pin in the `auxiliary-apps` stratum of `policy/strata.yaml` (×0.75;
-  only `net-explorer` is inventory at ×0.35, skip it): `famB-c`, `famB-cpp`, `famB-rs`, `famB-ledger`, `famB-lock`,
-  `famB-simplicity`, `famB-spec`, `famC-hashsig`, `famC-quip`, `impl-gsr`, `impl-appliedpqc`, `impl-yuvadm`,
-  `impl-flockroot`, `impl-mpc`, `impl-chialisp`, `impl-rue`, `impl-bench`, `rel-golf`, `rel-camus`, `rel-ff`, and the
-  `bdk-hashcover` campaign (`campaigns/bdk-hashcover/campaign.yaml` on upstream main). Then `net-wallet` and
-  `net-miniscript` (×1.1).
-  - This is the only area where medium findings were accepted in the prize week so far (six at 12 points each, on
-    `bdk-hashcover`, `famC-quip` and `famC-hashsig`, all on 2026-12-16). Two defect classes paid:
-    1. **Signing state on disk** in a stateful signer: a state, counter or lock file that can be rolled back or
-       replaced, so a one-time leaf is used twice. Look at temporary files and renames, symlinks followed on write,
-       missing or misplaced fsync (file and directory), lock files removed by the wrong owner, crash between "sign"
-       and "persist", restore from backup, two processes on one store.
+- **F4, wallet libraries and the campaign.** `net-wallet` (bdk-dev) and `net-miniscript` (rust-miniscript-dev), both
+  ×1.1, and the `bdk-hashcover` campaign (`campaigns/bdk-hashcover/campaign.yaml` on upstream main; pins
+  `bdk-hashcover` and `bdk-hashcover-miniscript` under `baseline/external/`, ×0.75).
+  - Nine of the thirteen findings accepted for the leading accounts on 2026-12-16 were here. What they were:
+    1. **Signing state on disk:** a state, counter or lock file that can be rolled back or replaced, so a one-time
+       leaf is used twice (temporary files and renames, symlinks followed on write, missing fsync of file or
+       directory, a lock removed by the wrong owner, crash between "sign" and "persist", two processes on one store);
+    2. **Counter use:** a stateful counter consumed for every matched leaf, or handed out after the store was marked
+       exhausted;
+    3. **Two libraries disagree:** the PSBT code of one accepts what the verifier of the other rejects (annexes,
+       0xc2 leaves checked only by commitment, prevout and sighash checks on leaves that are not its own);
+    4. **Example and helper binaries** (`p2mr_signet`): files written through an existing symlink, a seed or
+       last-spend file not synced before the address is printed.
+  - It is also the most contested area (49 findings on the campaign in its first ten hours). Read every finding on
+    the target before a lane starts (`grep -rl "<IMP id>" findings/*/finding.md` on upstream/main), and prefer
+    `bdk-hashcover-miniscript` (15 findings) over `bdk-hashcover` (34).
+- **F5, independent third-party implementations.** The other pins of the `auxiliary-apps` stratum (×0.75; skip
+  `net-explorer`, inventory at ×0.35): `famB-c`, `famB-cpp`, `famB-rs`, `famB-ledger`, `famB-lock`, `famB-simplicity`,
+  `famB-spec`, `famC-hashsig`, `famC-quip`, `impl-gsr`, `impl-appliedpqc`, `impl-yuvadm`, `impl-flockroot`,
+  `impl-mpc`, `impl-chialisp`, `impl-rue`, `impl-bench`, `rel-golf`, `rel-camus`, `rel-ff`.
+  - Three medium findings were accepted here on 2026-12-16 (12 points each, on `famC-quip` and `famC-hashsig`), and
+    almost nobody else filed here that day. Two defect classes paid:
+    1. **Signing state on disk** in a stateful signer, as in F4 class 1.
     2. **Construction or parameters that differ from the specification** the code claims to implement: a digest or
        index truncated to fewer bits than the parameter set needs, a keyed or masked hash called without its key or
        mask, a wrong address or domain separator, a profile whose constants do not match its name.
-  - Those three targets have been searched by the same contributor, so expect duplicates there: read every finding
-    on a target before a lane starts on it (`grep -rl "<IMP id>" findings/*/finding.md` on upstream/main). Start
-    with the pins that have the fewest findings, and apply the two classes above to each.
-  - Give every lane different pins, and list the pins already covered in `$SR/lanes/LOCAL_NOTES.md`, so no code is
-    read twice.
+  - Start with the pins that have the fewest findings (list below) and apply both classes to each. `famC-quip` and
+    `famC-hashsig` were searched by the contributor who found the mediums: read every finding there first.
 
 **Findings per pin on main, 2026-12-16 10:43 UTC** (count; "today" = filed since about 00:00 UTC):
 - fewest, spec and reference (×1.5): `libshrincs-hgrind` 7, `libshrincs-tutorial` 12, `bip-vectors` 27, `sa-lean-2` 28,
@@ -211,7 +225,7 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      verdict costs more than the release.
    - `bin/slots.sh` shows what is open right now; `bin/wait_slot.sh` waits without claiming.
 
-### Steps 2 and 3 for roles F1 to F4 (finding hunts)
+### Steps 2 and 3 for roles F1 to F5 (finding hunts)
 2. **Hunt first, claim last.** First run `bin/new_targets.sh`. A `NEW` line is a campaign or pin nobody has mined
    yet, and it outranks everything else: tell the operator in one line and hunt it at once, whatever your role.
    Otherwise start two hunt lanes in parallel on different parts of your area, each a subagent with `BRIEF_find.md`
@@ -250,7 +264,7 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
 - Use a fresh `IDEM` for each call. On 429 `next-task-interval`, wait `retry_after` seconds and retry.
 - Save each lease reply as `$SR/lanes/<TASK-or-FND-id>/packet.json`.
 - **Claiming by ID** (protocol 5.3 b) was asked for by the operator on 2026-12-16, for these cases only: role R for
-  digest tasks, roles F1 to F4 for `unsolicited-finding` and for lead-research tasks inside their own area. Print the
+  digest tasks, roles F1 to F5 for `unsolicited-finding` and for lead-research tasks inside their own area. Print the
   lease receipt after every claim. Never open new leases while the API returns 5xx.
 4. **Heartbeat:** `bin/hb.sh LSE-a LSE-b` in the background. A lease expires after 60 min without a heartbeat. With no
    note for 150 min it is released as `no-progress`, which counts against the account, so post `progress` notes.
@@ -376,8 +390,8 @@ What the ledgers showed on 2026-12-16:
    4. a low finding on a target where this account has fewer than two, that passed the gate;
    5. nothing else. Null results are written only for a lead-research lease the dispatcher handed you.
 4. **First goal: the breadth bonus.** Three accepted findings (low or above) or digests you authored (not refreshes)
-   in each of the four areas (spec and reference = F3, Core consensus = F1, Core node and wallet = F2, libraries and
-   ecosystem = F4) pay
+   in each of the four areas (spec and reference = F3, Core consensus and Core node and wallet = F2, libraries and
+   ecosystem = F4 and F5) pay
    3 + 6 + 9 + 12 + 15 points as the milestones are reached. Each F role's first three accepted findings count.
 5. **Null results** are a by-product. On a question that is already answered: write one only if your check adds
    something earlier records do not; otherwise report the prior work (`POST /reports/prior-work`, protocol 5.7), post
