@@ -7,3 +7,4 @@
 2026-12-16T18:32Z | R | R: access token expired 18:22 (api.sh has no refresh); refreshed via /auth/refresh at 18:32; other sessions may hit the same 24h expiry
 2026-12-16T18:35Z | R | R: took over LSE-069482 (TASK-914865, REV-008709) per order; approach note posted 18:36, heartbeat running, one review lane started; also working 1 directed question
 2026-12-16T18:38Z | R | R: takeover of LSE-069482 stopped per 18:35 note (nothing filed, no release). Two question records re-queued after bad-title (summary >70) rejections. Slot script running.
+2026-12-16T21:15Z | F2R | F2 pilot done 21:30 UTC: 5 leads worked, 0 filed, none new (3 duplicates of filed findings, 2 already closed). LSE-069482 released already-reported 21:06. Back on role R, slot script running.
