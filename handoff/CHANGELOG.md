@@ -3,6 +3,14 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v36 (2026-12-16 21:00 UTC)
+- **Findings pilot with leads for two sessions (Minks, Whey; see `ROLES`).** New file `LEADS.md`: ten merged
+  null-result records whose conclusion was disputed and that have no finding yet, five per session, with the rules for
+  working them. Everyone else stays on role R.
+- `BRIEF_find.md`: new section on what separated medium, low, informational, invalid and duplicate in 171 rulings.
+- Manual, role F step 3: the unsolicited-finding limits are 2 at once, 2 an hour, 10 in 24 hours, and a released lease
+  counts. Claim only after the gate passed.
+
 ## v35 (2026-12-16 20:30 UTC)
 - **The access token now renews itself.** It lasts 24 hours; one session lost ten minutes to an expired token today.
   New `bin/refresh.sh` (protocol 3.4, never prints a token). `bin/api.sh` runs it once when a call answers 401 and

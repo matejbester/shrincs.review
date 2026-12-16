@@ -57,6 +57,18 @@ What does not count:
 - Write in neutral conformance language: what the cited text requires, what the code computes under input or state X,
   and which invariant diverges. Avoid words such as "vulnerability", "exploit" and "attack vector" (protocol 6.8).
 
+## What the rulings of 2026-12-16 show (171 findings of one account, decided by the platform's automatic review)
+- **Accepted at medium (5):** a mechanism checked in the pinned code, plus either a loss of security margin with a
+  number on it or a hazard that nothing guards.
+- **Accepted at low (19):** a real mechanism that needs a precondition the spec forbids, or an effect with no security
+  consequence.
+- **Accepted at informational (40):** the finding only corrected an earlier record's wording or arithmetic and showed
+  no defect in the target. Not worth filing.
+- **Ruled invalid (13):** the premise needed a construction no pinned target has ("no pinned target supplies such a
+  generator"), or the target was out of scope.
+- **Ruled duplicate (64):** the point was already recorded. Search before you dig and again before you report.
+So before you report, name the one premise your claim cannot do without and show the pinned line that makes it true.
+
 ## How to hunt
 1. Pick two or three concrete invariants in your area that must hold, each from a text you can cite (a spec sentence,
    a comment that states a contract, a proof statement, a limit constant). Good places: where two sources must agree

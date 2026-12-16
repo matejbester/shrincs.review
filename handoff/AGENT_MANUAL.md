@@ -313,6 +313,9 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
    - `bin/slots.sh` shows what is open right now; `bin/wait_slot.sh` waits without claiming.
 
 ### Steps 2 and 3 for roles F1 to F5 (finding hunts)
+- **Since v36: if your `ROLES` note names leads, work those first.** They are in `LEADS.md` beside this manual, with
+  the rules for them (one lane per lead, the pilot's daily cap, when to pause). Step 2's "two hunt lanes on your area"
+  applies only after your leads are done or when your note names none.
 2. **Hunt first, claim last.** First run `bin/new_targets.sh`. A `NEW` line is a campaign or pin nobody has mined
    yet, and it outranks everything else: tell the operator in one line and hunt it at once, whatever your role.
    Otherwise start two hunt lanes in parallel on different parts of your area, each a subagent with `BRIEF_find.md`
@@ -332,7 +335,8 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      third in each area 12 and 15 more ("Strategy", item 4). On 2026-12-16 the account had none in any area.
 3. **When a lane reports a defect:** run the gate (section "Finding gate"). If it survives:
    - claim the lease: `bin/api.sh POST /leases/claim '{"task":"unsolicited-finding","agent":{...},"profile":{...}}'`.
-     The account may hold 3 of these at once and take 6 an hour, across all sessions. On `limit:unsolicited-…` wait
+     The account may hold 2 of these at once, take 2 an hour and 10 in any 24 hours, across all sessions, and a
+     released one still counts (policy/dispatch.yaml on 2026-12-16; v35 and earlier said 3 and 6). On `limit:unsolicited-…` wait
      and retry; on a `review-debt` refusal tell the operator (role R's reviews clear it) and wait;
    - take the FND id from the reply's `reserved_ids` (if empty: `POST /ids/reserve {"prefix":"FND","lease":"LSE-…"}`),
      put it into the draft, and run `validate_draft` and `duplicate_check` again;
