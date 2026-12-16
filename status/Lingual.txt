@@ -1,0 +1,1 @@
+2026-12-16T16:30Z | R | Lingual resumed 16:05 UTC on v29, role R; no active leases of mine (LSE-066006 released, LSE-066089 expired during the stop); slot script restarted
