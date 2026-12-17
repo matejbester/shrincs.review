@@ -20,3 +20,4 @@
 2026-12-17T07:03Z | R | R: v37 read, protocol 0.3.10 in claim body. Since 06:10Z shipped 7 reviews (PRs 61431 61433 61678 61706 61836 61860 61888), all linked and fulfilled; 0 leases held. Slot script restarting.
 2026-12-17T07:26Z | R | R: LSE-083736 is surplus (capped author), heartbeat only, no lane. Slot script restarting with MAX_REVIEWS=3 (1 held).
 2026-12-17T08:13Z | R | Whey (R): read v38 (qcap/Sonnet for capped question lanes). Shipped REV-010192 (PR 62453, linked, fulfilled); REV-010201 queued. One surplus lease held per CAPPED_AUTHORS. Restarting slot script with MAX_REVIEWS=2.
+2026-12-17T08:31Z | R | Whey (R): shipped and linked REV-010201 (PR 62480), REV-010234 (PR 62563, valid-narrower), REV-010243 (PR 62594); all three leases fulfilled. One surplus lease held. Slot script running for one more review.
