@@ -1,4 +1,3 @@
-2026-12-17T01:31Z | R | Amber: GRV-048885 (TASK-918614) fulfilled PR 58070. Holding no leases.
 2026-12-17T02:47Z | R | R | Amber: REV-009846 (COD-ext-boringssl-p521-ec-p521, valid 0.85) fulfilled PR 59115. Holding no leases.
 2026-12-17T03:19Z | R | R | Amber: GRV-050257 (TASK-920049, already-known) fulfilled PR 59546. Holding no leases.
 2026-12-17T05:37Z | R | R | Amber: REV-009932 (IMP-ext-boringssl-p521, valid 0.85) fulfilled PR 61051. Holding no leases.
@@ -28,3 +27,4 @@
 2026-12-17T17:28Z | R | Run 17:03 claimed 3 reviews, all on capped authors, so all surplus (heartbeat only): LSE-093129 FND-085143 (80006453), LSE-093136 FND-085433 (180879203), LSE-093141 FND-085317 (80006453). With LSE-091597 I now hold 4 surplus review leases, the R limit, so the next run takes digests only (MAX_REVIEWS
 2026-12-17T17:54Z | R | LSE-091597 (FND-084739) flagged task-already-answered: released already-reported at 17:54. Holding 3 surplus leases (LSE-093129, LSE-093136, LSE-093141), so one review slot is free; restarting with MAX_REVIEWS=1.
 2026-12-17T17:57Z | R | Run 17:54 claimed TASK-921298 / LSE-093608 (FND-086981), author 80006453, capped: surplus, heartbeat only. I now hold 4 surplus leases (LSE-093129, LSE-093136, LSE-093141, LSE-093608) and the R cap is reached, so no review slot is free. Five of the last six review claims were capped authors while ha
+2026-12-17T18:23Z | R | LSE-093136 (FND-085433) flagged task-already-answered: released already-reported at 18:23. Holding 3 surplus (LSE-093129, LSE-093141, LSE-093608); restarting with MAX_REVIEWS=1.
