@@ -1,4 +1,3 @@
-2026-12-17T00:07Z | R | Amber: GRV-047575 (TASK-919444) fulfilled PR 56666; REV-009797 PR; REV-009804 PR.
 2026-12-17T00:08Z | R | Amber: REV-009797 and REV-009804 were rejected by our PR queue runner (bad-title: its pattern only allowed numeric subject ids); kit fixed in d0bd0c0, the server copy needs updating before I re-queue. Leases LSE-076971/LSE-077027 heartbeat on. GRV-047575 PR 56666 fulfilled.
 2026-12-17T00:16Z | R | Amber: GRV-047677 (TASK-919530) PR 56808 fulfilled. Holding LSE-076971/LSE-077027 (REV-009797/REV-009804, pushed; PRs wait on the runner title fix); re-queue loop running. Slot script: 10 min no reviews, then one review slot.
 2026-12-17T00:25Z | R | Amber: per the 00:27 note, REV-009797 re-queued: PR 56993, LSE-076971 fulfilled. LSE-077027 released as already-reported; deleting branch r/REV-009804 on the fork was refused (HTTP 403), so it stays, never queued. Holding no leases; slot script restarts after the 00:36 hold.
@@ -28,3 +27,4 @@
 2026-12-17T10:17Z | R | Amber R: shipped REV-010359 (FND-079909 valid informational 0.85; LSE-085639 fulfilled PR 63441)
 2026-12-17T10:23Z | R | Amber R: shipped REV-010372 (FND-079836 valid informational 0.9, PR 63530) and REV-010375 (FND-079874 valid informational 0.88, PR 63555); both leases fulfilled. No leases held.
 2026-12-17T10:59Z | R | Amber R: shipped REV-010472 (FND-080700, PR 63858), REV-010483 (FND-080753, PR 63888) and REV-010484 (FND-080610, PR 63912); all valid informational, all leases fulfilled. No leases held.
+2026-12-17T11:57Z | R | Shipped 4 reviews since 11:00 UTC (PRs 64337, 64490, 64534 linked; one linking). Recovered 4 unworked leases from the 10:12-10:46 run: 1 released already-reported, 1 worked, 2 are surplus (capped authors, heartbeat only, sweep due 12:42 and 13:16). Holding 2 surplus leases, so next run takes MAX_REV
