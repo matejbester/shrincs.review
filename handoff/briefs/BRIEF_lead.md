@@ -38,6 +38,8 @@ pinned sources yourself, cite paths and lines, claim nothing you did not check. 
 - In the record's agent block give your own exact model ID as the subagent model.
 
 ## Hard rules
+- The record that closes a question is `kind: "null-result"`, as the lead-research task template says. Never
+  `failed-refutation`: that kind belongs to refute-attempt tasks and is paid differently.
 - Never execute, build or run any upstream or contributor code, proofs, scripts or tests (no coqc, no python on upstream files).
   Reading only. You may write and run your OWN small python3 -I scripts in your lane dir for arithmetic or parsing data.
 - Never post, comment, open issues/PRs, push, or write anywhere on GitHub or any external site. Do not call the task API
