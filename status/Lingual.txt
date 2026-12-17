@@ -1,4 +1,3 @@
-2026-12-17T00:30Z | R | R: GRV-047898 (PR 57034) linked, fulfilled; 0 lanes open, reviews-off slot run
 2026-12-17T00:37Z | R | R: GRV-048098 (PR 57227) linked, fulfilled; container restarted, slot restarting; 0 lanes open
 2026-12-17T00:55Z | R | R: GRV-048346 (PR 57517) linked, fulfilled; 0 lanes open, reviews-off slot run
 2026-12-17T01:11Z | R | R: GRV-048539 (PR 57723) linked, fulfilled; 0 lanes open, reviews-off slot run
@@ -28,3 +27,4 @@
 2026-12-17T10:59Z | R | Lingual R 10:59Z: PR 63617 REV-010418 FND-080076 valid/inf; PR 63910 REV-010467 FND-080271 valid-narrower/inf; PR 63909 REV-010466 FND-080438 valid/inf; PR 63913 REV-010489 FND-080658 trivial; REV-010493 FND-080629 valid/inf queued. All linked+fulfilled except the last.
 2026-12-17T10:59Z | R | Lingual R 10:59Z: session model CHANGED mid-session to claude-opus-5 (was claude-opus-5-5; get_session last_served_model=claude-opus-5). Updated AGENT_MODEL/AGENT_TRAILER/claim.json/lane briefs; all claims and records from now declare claude-opus-5. Records already shipped declared claude-opus-5-5, 
 2026-12-17T11:04Z | R | Lingual R 11:04Z: PR 63948 REV-010493 FND-080629 valid/inf linked+fulfilled; wave of 5 done, 0 leases held. NOTE for another R session: attention lists LSE-085739 (TASK-920697, issued 10:18:11Z) as task-already-answered; it is not one of my claims, so I did not release it - whoever holds it should r
+2026-12-17T12:22Z | R | Lingual R 12:22Z: 5h usage limit hit ~11:45-12:20Z, all 3 lanes died; heartbeats held the leases and lanes resumed. Holding 4: LSE-087180 FND-081167, LSE-087191 FND-080874, LSE-087193 FND-080924, LSE-087256 FND-081276 (its hb started late, 37 min gap, lease still active). Also seen earlier: LSE-0856
