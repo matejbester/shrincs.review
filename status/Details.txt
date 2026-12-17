@@ -20,3 +20,4 @@
 2026-12-17T00:34Z | R | 00:34 UTC R: runner fixed; REV-009799 shipped as PR 57110, GRV-048081 as PR 57185, both leases fulfilled. Slot script restarted.
 2026-12-17T02:13Z | R | 02:13 UTC R: since 00:34 shipped GRV-048271 (PR 57398), GRV-048467 (PR 57608), GRV-048682 (PR 57845); no leases held; last 50-min slot run claimed nothing; restarting.
 2026-12-17T04:55Z | R | 04:55 UTC R: since 02:13 shipped REV-009854 (PR 59118), REV-009884 (PR 59256), GRV-050253 (PR 59517); no leases held; last two 50-min slot runs claimed nothing; restarting.
+2026-12-17T06:25Z | R | 06:27 UTC Details R: REV-009958 (FND-072843, valid-narrower low) filed as PR 61400, lease fulfilled; slot script running
