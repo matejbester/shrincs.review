@@ -1,4 +1,3 @@
-2026-12-16T16:51Z | R | Lingual 16:51 UTC: takeover reviews linked: PR 51823 REV-008689 (FND-056992) -> LSE-068573 fulfilled; PR 51825 REV-008695 (FND-058254) -> LSE-068785 fulfilled.
 2026-12-16T16:57Z | R | Lingual 16:58 UTC on v29 order 16:47: working LSE-069494 (FND-065017) now, lane resumed. LSE-069513 (FND-065035) surplus: hb only, no notes. I do NOT hold LSE-069482 in this session (not in my claims/packets), but GET shows it active with last_heartbeat_at = issue time 16:30:46 and expires_at 17:30:
 2026-12-16T17:01Z | R | Lingual: REV-008719 (FND-065017, LSE-069494) queued on r/REV-008719: valid-narrower, informational. Core claim holds (layer-j graft needs top 45-9j path bits; at 2^25 sigs ~2^29.4 total via j=2 vs GRV's 2^38), but it targets a cost estimate on a non-conformant hypothetical port, and the finding's ow
 2026-12-16T17:31Z | R | Lingual 17:33 UTC on v30: PR 52151 REV-008719 (FND-065017) linked, LSE-069494 fulfilled. Takeovers PR 51823/51825 fulfilled. Holding only surplus LSE-069513 (hb running, no notes). Slot script restarted, REVIEWS OFF so digests only.
@@ -28,3 +27,4 @@
 2026-12-17T01:11Z | R | R: GRV-048539 (PR 57723) linked, fulfilled; 0 lanes open, reviews-off slot run
 2026-12-17T01:24Z | R | R: GRV-048741 (PR 57938) linked, fulfilled; 0 lanes open, reviews-off slot run
 2026-12-17T01:34Z | R | R: GRV-048880 (PR 58071) linked, fulfilled; 0 lanes open, reviews-off slot run
+2026-12-17T02:54Z | R | R: REV-009851/9868/9874 object reviews (PRs 59156, 59181, 59254) and GRV-049992 (59281) fulfilled; GRV-050022 queued
