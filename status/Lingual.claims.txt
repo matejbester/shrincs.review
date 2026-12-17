@@ -1,4 +1,3 @@
-2026-12-16T16:32Z | R | slot script (50 min) ended: claimed finding-review TASK-914879 LSE-069494; finding-review TASK-914897 LSE-069513; 
 2026-12-16T17:45Z | R | slot script (50 min) ended: claimed lead-research TASK-915545 LSE-071035; 
 2026-12-16T17:46Z | R | slot script (50 min) ended: claimed lead-research TASK-915562 LSE-071055; 
 2026-12-16T17:57Z | R | slot script (10 min) ended: timeout, nothing claimed (reviews off by the gate: digests only)
@@ -58,3 +57,4 @@
 2026-12-17T06:16Z | R | slot script (50 min) ended: claimed finding-review TASK-920160 LSE-082797; finding-review TASK-920163 LSE-082800; 
 2026-12-17T06:17Z | R | slot script (50 min) ended: claimed finding-review TASK-920159 LSE-082826; 
 2026-12-17T06:28Z | R | slot script (50 min) ended: replaced by a newer run
+2026-12-17T06:32Z | R | slot script (50 min) ended: replaced by a newer run
