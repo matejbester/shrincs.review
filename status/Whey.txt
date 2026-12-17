@@ -25,3 +25,4 @@
 2026-12-17T10:27Z | R | Whey (R): shipped and linked REV-010352 (PR 63472), REV-010382 (PR 63473), REV-010387 (PR 63532, valid-narrower), REV-010422 (PR 63577); all four leases fulfilled. No lease held; slot script running.
 2026-12-17T10:56Z | R | Whey (R): shipped and linked REV-010450 (PR 63829) and REV-010454 (PR 63857, valid-narrower); both leases fulfilled. No lease held; slot script running.
 2026-12-17T11:06Z | R | Whey (R): shipped and linked REV-010504 (PR 63971, valid-narrower, low); lease fulfilled. No lease held; slot script running.
+2026-12-17T11:50Z | R | Whey R: shipped REV-010534 (PR 64442, valid/info), REV-010536 (PR 64473, valid/info), REV-010555 (PR 64491, valid-narrower/low); LSE-087174/087176/087196 fulfilled; 0 held; restarting slot MAX_REVIEWS=3.
