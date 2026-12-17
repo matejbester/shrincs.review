@@ -27,3 +27,4 @@
 2026-12-17T08:30Z | R | 08:50 UTC Details R: REV-010238 (FND-078477, valid info) PR 62564, REV-010245 (FND-078732, valid info) PR 62596, REV-010252 (FND-078665, valid-narrower info) PR 62619; all leases fulfilled
 2026-12-17T10:11Z | R | 10:11 UTC Details R: two empty slot runs since 08:30 (normal timeouts); no leases held; slot script restarted
 2026-12-17T10:22Z | R | 10:23 UTC: shipped REV-010380 (PR 63497) and REV-010384 (PR 63531); both leases fulfilled. No leases held; attention clear. Slot script restarted.
+2026-12-17T10:54Z | R | 10:56 UTC: shipped REV-010447 (PR 63856, FND-080033 valid) and REV-010452 (PR 63885, FND-080439 valid-narrower); both leases fulfilled. LSE-086376 is surplus (capped author 35456075): no lane, heartbeat only. Slot script restarting.
