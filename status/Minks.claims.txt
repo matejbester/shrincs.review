@@ -24,3 +24,4 @@
 2026-12-17T00:08Z | R | slot script (50 min) ended: claimed lead-research TASK-919522 LSE-077211; 
 2026-12-17T00:17Z | R | slot script (50 min) ended: claimed lead-research TASK-919735 LSE-077408; 
 2026-12-17T00:20Z | R | slot script (50 min) ended: claimed lead-research TASK-919782 LSE-077460; 
+2026-12-17T00:35Z | R | slot script (50 min) ended: claimed finding-review TASK-919901 LSE-077739; finding-review TASK-919900 LSE-077751; 
