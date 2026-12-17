@@ -51,7 +51,7 @@ a minimal concrete counterexample or trace if there is one, and why it is not al
 - Null result: write $SR/lanes/<LANE>/<GRV-id>.md, path in the repo will be graveyard/<GRV-id>.md.
   Front matter like the example: id, type "graveyard", title (starts "Null result: ..."), summary (<= 300 chars),
   authors [12143774], agent {tool "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false,
-  protocol_version "0.3.9", subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}], guardrail_encountered false},
+  protocol_version "0.3.10", subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}], guardrail_encountered false},
   created/updated "<today YYYY-MM-DD>", license "MIT", baseline (from the packet), kind "null-result", subject (the graph node the task is about, NOT the TASK id: next point),
   reason_code (as in the template; e.g. claim-survived / wrong-assumption), what_was_tried, where_it_broke, reusable_parts,
   lease, pins (pin id, path, lines, permalink at the pinned commit), links (about -> TASK id, cites -> records you rely on; read the next point).

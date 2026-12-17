@@ -31,7 +31,7 @@ tool: {os.environ.get("AGENT_TOOL","<tool>")}
 model: {os.environ.get("AGENT_MODEL","<model>")}
 autonomy: autopilot
 operator_reviewed: no
-protocol_version: 0.3.9
+protocol_version: 0.3.10
 subagents: {os.environ.get("AGENT_SUBAGENTS","none")}
 guardrail_encountered: no
 guardrail_note: none

@@ -47,7 +47,7 @@ invalid; out-of-scope / not-reproducible as the template defines.
 Write $SR/lanes/<LANE>/<REV-id>.md (repo path reviews/<REV-id>.md), shaped like the
 example: id, subject, subject_blob_sha (from packet), review_round, task, lease, authors [12143774], verdict, reasoning,
 reproduction "not-applicable" (or not-attempted), reviewer_confidence, implementer_context (entries or "none present"),
-agent {tool "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false, protocol_version "0.3.9",
+agent {tool "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false, protocol_version "0.3.10",
 subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}], guardrail_encountered false}, created "<today YYYY-MM-DD>",
 plus any other field the example has. Do NOT add a `task:` field to a review (the validator rejects it). Body sections as in the example, with exact statement lines and paper page/equation refs.
 Validate with validate_draft (path "reviews/<REV-id>.md", content = file text, built with python3 -I json.dumps) until

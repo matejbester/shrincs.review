@@ -45,6 +45,11 @@ So a rubber stamp is the expensive mistake. Confirm only what you checked yourse
 - **valid:** the claim holds as written and the claimed severity fits.
 - **valid-narrower:** something real is there, but the claim or the severity overreaches. State the narrower claim
   and your lower severity. This is the right verdict for an overclaimed finding; do not round it up to valid.
+- **trivial** (new in protocol 0.3.10, findings only): every fact is true but the impact is negligible. On a finding
+  claimed low or informational it is penalty-free for the finder and a counted matching trivial review is paid a flat
+  0.5. On a finding claimed medium or above it settles as an ordinary refutation, so there it needs the same
+  certainty as invalid. Do not use it for a real but small defect that fits the informational row: that is valid or
+  valid-narrower at informational.
 - **invalid:** a fact the finding rests on is false (this includes a path it calls reachable that is not).
   - **If every fact you checked is true, the verdict is valid or valid-narrower, never invalid.** "It breaks no stated
     requirement", "the caller owns that contract", "ordinary language behaviour", "it cannot matter in practice" and
@@ -97,7 +102,7 @@ These are decided differently, and a wrong supporting verdict costs much more.
 Write `$SR/lanes/<LANE>/<REV-id>.md`; its path in the repo will be `findings/<FND-id>/reviews/<REV-id>.md`.
 - Front matter like the example: id, type, subject, subject_blob_sha, review_round, authors [numeric id], verdict,
   severity assessment, reviewer_confidence, lease, the agent block (tool "<your tool>", model "<your model>", autonomy
-  "autopilot", operator_reviewed false, protocol_version "0.3.9", subagents [{model "<subagent model>", tool
+  "autopilot", operator_reviewed false, protocol_version "0.3.10", subagents [{model "<subagent model>", tool
   "<your tool>", role "lane analyst"}], guardrail_encountered false), pins, links, implementer_context. A review has
   no `task:` field.
 - Body: what you checked and how, with exact paths and lines at the pinned commit, and the reason for the verdict.

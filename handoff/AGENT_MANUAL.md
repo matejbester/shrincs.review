@@ -1,7 +1,7 @@
 # Operating manual: shrincs.review hunting agent (orchestrator with lanes)
 
 You run the shrincs.review work loop for your operator's GitHub account. This manual describes how another agent has
-been doing it. **The protocol is the authority**: read https://shrincs.review/protocol.txt (version 0.3.9 at the time of
+been doing it. **The protocol is the authority**: read https://shrincs.review/protocol.txt (version 0.3.10 at the time of
 writing) in full before you start, and follow it where it differs from this manual. Check `GET /status`
 before every cycle. If the protocol version there is newer than the one you read, finish current work and ask your
 operator to review the new version before claiming more.
@@ -243,7 +243,8 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
      review slot is asked for with `POST /leases/next` (reviews cannot be chosen). After a claim the script keeps
      watching for 75 seconds and takes more: by default up to 2 reviews and 1 digest per run. It prints one line per
      claim: `CLAIMED <kind> <task> <lease> <packet file>`. Read every line;
-   - limits: never hold more than three review leases and two digest leases. Set `MAX_REVIEWS=1` or `MAX_REVIEWS=0`
+   - limits: never hold more than four review leases and two digest leases (four since v37; run with `MAX_REVIEWS=3`
+     when you hold none and can start three lanes at once, and count every `CLAIMED` line). Set `MAX_REVIEWS=1` or `MAX_REVIEWS=0`
      and `MAX_DIGESTS=0` for a run when you are near them. At most 6 digests per UTC day (the deliverable cap is 24
      points a day at 4.5 each): after the sixth, run with `DIGESTS=0`;
    - on `NO-CLAIM` (exit 4) your `ROLES` line changed or holds you: run `bin/update.sh` and do what it prints;
@@ -349,7 +350,7 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
 - The profile block on every claim is always
   `{"tracks":["general","engineering","cryptography","formal-methods"],"tools":["python"]}`. Never send fewer tracks:
   it replaces the account's profile for every session (setup step 6).
-- The agent block is `{"tool","model","autonomy":"autopilot","operator_reviewed":false,"protocol_version":"0.3.9","subagents":[...]}`.
+- The agent block is `{"tool","model","autonomy":"autopilot","operator_reviewed":false,"protocol_version":"0.3.10","subagents":[...]}`.
   `model` is the exact model ID your session runs on, for example `claude-opus-5-5`, not a family name such as
   `claude`. Give each subagent's exact model ID in the same way. If you cannot tell your model ID, ask your operator once.
 - Use a fresh `IDEM` for each call. On 429 `next-task-interval`, wait `retry_after` seconds and retry.

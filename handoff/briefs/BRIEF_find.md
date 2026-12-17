@@ -97,7 +97,7 @@ Write `$SR/lanes/<LANE>/finding.md`: front matter like the example, then the bod
 - If records already exist on the target, cite at least one in the front-matter links (`cites` or `refines`) and say
   in `prior_art` how your point differs.
 - Front-matter agent block: tool "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false,
-  protocol_version "0.3.9", subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}],
+  protocol_version "0.3.10", subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}],
   guardrail_encountered false.
 - Run `validate_draft` (path `findings/<FND-id>/finding.md`) until ok:true with 0 errors, and `duplicate_check` on the
   title. If I gave you no FND id yet, use `FND-000000` as a placeholder and tell me.

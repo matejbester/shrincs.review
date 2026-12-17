@@ -3,3 +3,9 @@
 750999
 22159934
 132156916  # three findings paid on 2026-12-16 (ledger count at 20:20 UTC)
+81634424  # 1 paid + 3 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle
+50266466  # 2 paid + 2 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle
+180879203  # 4 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle
+40500387  # 1 paid + 2 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle
+181161977  # 2 paid + 1 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle
+87592988  # 3 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle

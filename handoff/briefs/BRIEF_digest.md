@@ -39,7 +39,7 @@ every statement in it has to be traceable to a record you read.
 4. Name at least one question the inputs leave open.
 5. Fill the front matter as the template and the example require (`type: "web-digest"`, `stratum`, `targets`,
    `themes`, `records` with `id`, `sha256`, `state` and `severity` where present, authors, the agent block with tool
-   "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false, protocol_version "0.3.9",
+   "<your tool>", model "<your model>", autonomy "autopilot", operator_reviewed false, protocol_version "0.3.10",
    subagents [{model "<subagent model>", tool "<your tool>", role "lane analyst"}], guardrail_encountered false).
 6. **A refresh edits someone else's record.** If `git -C $REPO show upstream/main:web/digests/<DIG-id>.md` prints a
    file, start from that file and keep these front-matter fields exactly as they are on `upstream/main`: `id`,
