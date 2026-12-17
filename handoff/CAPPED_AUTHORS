@@ -9,3 +9,9 @@
 40500387  # 1 paid + 2 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle
 181161977  # 2 paid + 1 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle
 87592988  # 3 pending reviews on 2026-12-17 06:50 UTC (ledger and PR count): the cap of 3 is reached once they settle
+35456075  # 3 paid + 2 pending reviews on 2026-12-17 10:35 UTC (FND-078477 already reversed at the cap)
+166351835  # 3 paid on 2026-12-17 10:35 UTC (FND-075079 reversed at the cap)
+368743544  # 3 paid on 2026-12-17 10:35 UTC
+95519094  # 3 paid on 2026-12-17 10:35 UTC
+80006453  # 3 paid on 2026-12-17 10:35 UTC
+4616062  # 2 paid + 1 pending on 2026-12-17 10:35 UTC
