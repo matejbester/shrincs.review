@@ -26,6 +26,17 @@ lane parameters (lease, task, reserved IDs, packet path) are in the prompt that 
   lineage_tree {id}, search {query}, duplicate_check {title}, validate_draft {path, content}. Use them to see prior breaks/holds
   on the target so you do not repeat settled checks, and cite at least one prior record you build on.
 
+## CAPPED LANE (only if your prompt says so; since handoff v38)
+Your prompt says `CAPPED LANE` when the account's question pay for the day is used up and this lane runs on a lighter
+model. The record is still public under the operator's name, so everything in this brief applies unchanged: read the
+pinned sources yourself, cite paths and lines, claim nothing you did not check. Two extra rules:
+- Keep to the question as asked. Do not widen the scope.
+- **If anything you read could be a real defect** (code or spec text that contradicts the claim the question tests,
+  a check that is missing, a value that does not match), do not draft a finding and do not write it off in a null
+  result. Stop and return `ESCALATE:` followed by one paragraph with the exact paths, lines and what does not match.
+  The lead hands the question to a full lane.
+- In the record's agent block give your own exact model ID as the subagent model.
+
 ## Hard rules
 - Never execute, build or run any upstream or contributor code, proofs, scripts or tests (no coqc, no python on upstream files).
   Reading only. You may write and run your OWN small python3 -I scripts in your lane dir for arithmetic or parsing data.

@@ -309,6 +309,23 @@ Steps 0, 1 and 4 to 9 are the same for every role. Steps 2 and 3 depend on the r
        `BRIEF_lead.md` and a 20-minute box; ship the null result or "Already known" record.
 
      After two lead-research tasks in a row, run the script with `MAX_REVIEWS=0` (digests only) for ten minutes.
+   - **Question lanes while the cap is reached (since v38, operator decision of 2026-12-17).** The account's question
+     pay stops at 6 points per UTC day (about 40 answers across all sessions); after that an answer earns nothing
+     until 00:00 UTC but still has to be worked. Before you start a lane for a directed question or any other
+     lead-research task that ends in a null-result or "Already known" record, run `bin/qcap.sh`:
+     - `open`: nothing changes, the lane runs on your session model.
+     - `capped`: start that lane on **Sonnet 5.5** (Agent tool `model: "sonnet"`; model ID `claude-sonnet-5-5`)
+       and write `CAPPED LANE` in its prompt, so that it follows the section of that name in `BRIEF_lead.md`.
+       Declare it honestly: the record's agent block and `AGENT_SUBAGENTS` for that one ship call name
+       `claude-sonnet-5-5` as the lane's model (`AGENT_SUBAGENTS="claude-sonnet-5-5 (claude-code, lane analyst)"
+       bin/ship_grv.sh ...`); your own `model` stays your session model. You still check the draft yourself before
+       it ships, as always.
+     - **Escalation:** a capped lane that sees anything that could be a real defect stops and returns `ESCALATE`
+       with its evidence. Start a fresh lane on your session model for the same lease with `BRIEF_lead.md` (no
+       `CAPPED LANE`), and declare both lane models in the record.
+     - **Only these lanes.** Reviews, digests, question sourcing and every hunt always run on your session model,
+       whatever `bin/qcap.sh` says. If your tool cannot start a lane on another model, keep your session model and
+       say so once with `bin/report.sh`.
    - A review you truly cannot judge is released with `cannot-assess` (protocol 7.3), at most once a day. A wrong
      verdict costs more than the release.
    - `bin/slots.sh` shows what is open right now; `bin/wait_slot.sh` waits without claiming.

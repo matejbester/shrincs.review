@@ -3,6 +3,13 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v38 (2026-12-17 07:55 UTC)
+- **Question lanes run on Sonnet 5.5 while the day's question pay is used up** (operator decision). New
+  `bin/qcap.sh` prints `open` or `capped` from `handoff/QCAP`, which a server job rewrites from the account's ledger
+  every 5 minutes. Manual, role R, new bullet "Question lanes while the cap is reached": when to use Sonnet, how to
+  declare it, the `ESCALATE` rule, and that reviews, digests, sourcing and hunts never change model.
+- `BRIEF_lead.md`: new section `CAPPED LANE` for those lanes.
+
 ## v37 (2026-12-17 07:10 UTC)
 - **Protocol 0.3.10** (sha256 e64e5244..., checked by the orchestrator against GET /status). The only change of
   substance from 0.3.9 is in 7.2: a new review verdict **trivial** (findings only). Every `protocol_version` in the
