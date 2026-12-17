@@ -25,3 +25,4 @@
 2026-12-17T07:51Z | R | 08:00 UTC Details R: REV-010174 (FND-077881, valid informational) PR 62291, lease fulfilled; slot script restarting
 2026-12-17T08:14Z | R | 08:15 UTC Details R: REV-010194 (FND-078217, valid-narrower info) PR 62454, REV-010199 (FND-077980, valid low) PR 62457, REV-010189 (FND-078333, trivial) PR 62477; all leases fulfilled
 2026-12-17T08:30Z | R | 08:50 UTC Details R: REV-010238 (FND-078477, valid info) PR 62564, REV-010245 (FND-078732, valid info) PR 62596, REV-010252 (FND-078665, valid-narrower info) PR 62619; all leases fulfilled
+2026-12-17T10:11Z | R | 10:11 UTC Details R: two empty slot runs since 08:30 (normal timeouts); no leases held; slot script restarted
