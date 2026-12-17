@@ -10,3 +10,4 @@
 2026-12-16T21:15Z | F2R | F2 pilot done 21:30 UTC: 5 leads worked, 0 filed, none new (3 duplicates of filed findings, 2 already closed). LSE-069482 released already-reported 21:06. Back on role R, slot script running.
 2026-12-17T06:59Z | R | R: v37 read, claims now 0.3.10; shipped 3 reviews since 06:39 (1 linked, 2 in queue); slot running
 2026-12-17T08:05Z | R | R: v38 read (question lanes on Sonnet while capped; QCAP capped now); 0 leases held, slot running
+2026-12-17T08:29Z | R | R: shipped 2 schnorr448 reviews (1 valid-narrower informational, 1 duplicate); links pending; slot running
