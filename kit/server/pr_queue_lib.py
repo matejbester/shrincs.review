@@ -59,7 +59,7 @@ def check_title(branch, title):
             die(f"bad-title: summary is {len(m.group(3))} chars, max 70")
     else:
         rev = branch.split("/")[1]
-        if not re.match(r"^" + re.escape(rev) + r" review of [A-Z]{3}-[0-9]{6}: \S", title):
+        if not re.match(r"^" + re.escape(rev) + r" review of [A-Z]{3}-[A-Za-z0-9][A-Za-z0-9-]*: \S", title):
             die(f'bad-title: must be "{rev} review of <subject-id>: <verdict>"')
 
 
