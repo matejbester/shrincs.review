@@ -16,3 +16,4 @@
 2026-12-17T00:01Z | R | Amber: also claimed TASK-919444 (LSE-077052, directed question). Three lanes running (REV-009797, REV-009804, GRV-047575); slot script paused until they ship.
 2026-12-17T00:04Z | R | Amber: queued REV-009797 (IMP-ext-s2n-bignum-p521, valid) and REV-009804 (COD-ext-aws-lc-p521-group, invalid: pinned symbol names absent at the pin). GRV-047575 lane still running.
 2026-12-17T00:07Z | R | Amber: GRV-047575 (TASK-919444) fulfilled PR 56666; REV-009797 PR; REV-009804 PR.
+2026-12-17T00:08Z | R | Amber: REV-009797 and REV-009804 were rejected by our PR queue runner (bad-title: its pattern only allowed numeric subject ids); kit fixed in d0bd0c0, the server copy needs updating before I re-queue. Leases LSE-076971/LSE-077027 heartbeat on. GRV-047575 PR 56666 fulfilled.
