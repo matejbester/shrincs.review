@@ -1,4 +1,3 @@
-2026-12-16T21:36Z | R | 21:36 UTC R: GRV-046475 (ASK-009936, util.c copyright line) as PR 55474, LSE-075155 fulfilled. Slot script restarting.
 2026-12-16T22:54Z | R | 22:54 UTC R: GRV-047056 (ASK-010486, WOTS+C spec height/index extremes) as PR 56066, LSE-076133 fulfilled. Slot script restarting.
 2026-12-17T00:24Z | R | 00:24 UTC blocked: runner rejects r/REV-009799 (object review, subject SPC-nist-sp800-186-p521) with bad-title at 00:06 and again 00:16, after kit fix d0bd0c0; runner likely not redeployed. Lease kept alive by heartbeat; will requeue when told.
 2026-12-17T00:34Z | R | 00:34 UTC R: runner fixed; REV-009799 shipped as PR 57110, GRV-048081 as PR 57185, both leases fulfilled. Slot script restarted.
@@ -28,3 +27,4 @@
 2026-12-17T19:04Z | R | Details 19:06 UTC: 19:02 run claimed 4: 3 capped (80006453 x2, 35456075), held as surplus; the 4th (FND-087664, lattice estimate for P-521 nonce-bias key recovery) released with reason guardrail after an outcome note, same subject as my 18:29 safety stop. Released LSE-093883 and LSE-094241 as alread
 2026-12-17T19:12Z | R | 19:15 UTC: shipped REV-011477 (FND-087888, valid-narrower, low) as PR 69569. 19:05 batch had 3 capped-author leases, held heartbeat-only. Released LSE-093895 and LSE-094271 as already-reported. Restarting slot script.
 2026-12-17T19:38Z | R | 19:52 UTC: shipped REV-011535 (FND-088219, duplicate-of FND-088202) PR 69776 and REV-011539 (FND-088215, valid, informational) PR 69848. NOTE: this session is now served by claude-opus-5, not 5.5; both records declare claude-opus-5. Two capped-author leases from the 19:26 batch held heartbeat-only.
+2026-12-17T19:56Z | R | 19:56 UTC: the 19:53 batch was 4/4 capped authors (61910634, 80006453 x2, 170255503), so all four are surplus and held heartbeat-only; that is the full 4-lease review cap until the sweep at about 22:23 UTC. NOTE for the orchestrator: .reviews_gate still reads 'on' with 'since 2026-12-16T19:18:01Z: n
