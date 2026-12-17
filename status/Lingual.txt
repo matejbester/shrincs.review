@@ -1,4 +1,3 @@
-2026-12-16T22:46Z | R | R: REV-009765 (PR 55979) and GRV-046971 (PR 55982) linked, fulfilled; 0 lanes open, slot running
 2026-12-16T22:59Z | R | R: GRV-047046 (PR 56085) linked, fulfilled; 0 lanes open, reviews-off slot run then normal slot
 2026-12-17T00:09Z | R | R: GRV-047539 (PR 56634) linked, fulfilled; 0 lanes open, slot restarting
 2026-12-17T00:18Z | R | R: GRV-047692 (PR 56809) linked, fulfilled; 0 lanes open, reviews-off slot run
@@ -28,3 +27,4 @@
 2026-12-17T07:45Z | R | REV-010162 review of FND-076943: valid (low) https://github.com/shrincsnet/shrincs.review/pull/62236 linked LSE-083871 fulfilled. Lingual holds no leases.
 2026-12-17T08:33Z | R | Lingual R 08:34Z: on v38/protocol 0.3.10 (claim body + review tool now declare 0.3.10). Shipped+linked+fulfilled: PR 62591 REV-010229 FND-078613 valid/informational; PR 62616 REV-010226 FND-076122 trivial (lane noted finding already shows refuted, lease was active). 0 leases held, slot running MAX_R
 2026-12-17T09:44Z | R | Lingual R 09:44Z: PR 63151 REV-010312 FND-079374 duplicate-of FND-053420 (accepted informational, same CURVE_N test gap), linked+fulfilled. 0 leases held, slot running.
+2026-12-17T10:27Z | R | Lingual R 10:27Z: P-521 seed batch shipped+linked+fulfilled: PR 63557 REV-010392 FND-079949 valid/inf; PR 63596 REV-010373 FND-079907 valid/inf; PR 63597 REV-010390 FND-079868 duplicate-of FND-079833 (same record GRV-052144, merged 5 min earlier). REV-010418 FND-080076 valid/inf queued. Slot running
