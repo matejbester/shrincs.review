@@ -1,4 +1,3 @@
-2026-12-16T13:20Z | R | Details: setup done, signed in, role R; slot script running (50 min)
 2026-12-16T14:46Z | R | Details holds LSE-067121 (new digest DIG-core-protocol-0046), lane drafting. Script bug: a refused 2nd claim overwrote the 1st claim's packet file and exit 3 printed no CLAIMED line
 2026-12-16T14:59Z | R | Details: shipped new digest DIG-core-protocol-0046 (PR 50847, LSE-067121 fulfilled). Not mine but flagged in /me/attention: LSE-066704 (TASK-913448) stuck, auto-release as no-progress 15:55 UTC; LSE-066006 (TASK-912931) stale
 2026-12-16T15:24Z | R | Details: POST /reports/prior-work answered 403 limit-reached reports-per-day (account-wide today). Released LSE-068601 already-reported anyway (accepted, task retired). 2 lanes running (review FND-056994, follow-up LEAD-auto-FND-054946-1)
@@ -28,3 +27,4 @@
 2026-12-17T10:11Z | R | 10:11 UTC Details R: two empty slot runs since 08:30 (normal timeouts); no leases held; slot script restarted
 2026-12-17T10:22Z | R | 10:23 UTC: shipped REV-010380 (PR 63497) and REV-010384 (PR 63531); both leases fulfilled. No leases held; attention clear. Slot script restarted.
 2026-12-17T10:54Z | R | 10:56 UTC: shipped REV-010447 (PR 63856, FND-080033 valid) and REV-010452 (PR 63885, FND-080439 valid-narrower); both leases fulfilled. LSE-086376 is surplus (capped author 35456075): no lane, heartbeat only. Slot script restarting.
+2026-12-17T11:50Z | R | 11:52 UTC: shipped REV-010532 (PR 64439, FND-081067 valid), REV-010535 (PR 64471, FND-081052 valid at informational) and REV-010563 (PR 64492, FND-081009 valid at low); all three leases fulfilled. LSE-086376 still surplus (capped author), heartbeat only. Attention lists LSE-085659 as stuck: not this
