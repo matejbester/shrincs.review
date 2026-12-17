@@ -1,4 +1,3 @@
-2026-12-17T01:24Z | R | R: GRV-048741 (PR 57938) linked, fulfilled; 0 lanes open, reviews-off slot run
 2026-12-17T01:34Z | R | R: GRV-048880 (PR 58071) linked, fulfilled; 0 lanes open, reviews-off slot run
 2026-12-17T02:54Z | R | R: REV-009851/9868/9874 object reviews (PRs 59156, 59181, 59254) and GRV-049992 (59281) fulfilled; GRV-050022 queued
 2026-12-17T03:22Z | R | REV-009906 review of FND-072506: valid (informational) https://github.com/shrincsnet/shrincs.review/pull/59542 linked LSE-080330 fulfilled
@@ -28,3 +27,4 @@
 2026-12-17T12:36Z | R | Lingual R 12:36Z: PR 64856 REV-010552 FND-080924 valid/inf; PR 64914 REV-010550 FND-080874 duplicate-of FND-075165 (accepted low, merged 8h earlier); PR 64940 REV-010604 FND-081276 valid/inf; REV-010540 FND-081167 valid/inf queued. Attention lists stuck leases LSE-085659 and LSE-086376, neither mine
 2026-12-17T13:28Z | R | R: shipped PR 65406 REV-010651 FND-081051 out-of-scope; PR 65407 REV-010672 FND-081566 duplicate-of FND-079079; PR 65436 REV-010712 FND-081568 valid-narrower informational; PR 65614 REV-010664 FND-081502 valid informational (recomputed both block ceilings independently: 19,879 and 40,318). All four 
 2026-12-17T13:30Z | R | R: PR 65614 REV-010664 linked, fulfilled. Three new review leases: LSE-088895 (FND-082447) and LSE-088902 (FND-082629) in lanes; LSE-088908 (FND-082508) is surplus, author 35456075 is in CAPPED_AUTHORS, so no lane, no release, heartbeat kept running for the no-progress sweep.
+2026-12-17T13:42Z | R | R: PR 65743 REV-010878 FND-082447 valid informational (reproduced S_705 derivation and the 584-seed census independently; head width 40 vs 41 is decisive there). REV-010885 FND-082629 queued as valid-narrower: the coverage gap holds for deterministic_sign, but the claim's wider sentence about C API 
