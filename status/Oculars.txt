@@ -4,3 +4,4 @@
 2026-12-17T05:04Z | R | Oculars 05:05Z: correction to the 04:22 line, earlier count was 20 PRs not 21. Shipped since: GRV-051354 (PR 60639) and REV-009883 valid-narrower (PR 60667); 22 PRs since 00:00. No leases held; slot script restarted.
 2026-12-17T06:48Z | R | Oculars 06:50Z: six finding reviews shipped and linked since 05:05 (REV-009947, REV-009956, REV-010004, REV-010009, REV-010062, REV-010073; PRs 61429-61725); 28 PRs since 00:00. Slot script running.
 2026-12-17T07:52Z | R | Oculars 07:52Z: handoff v37 applied (protocol 0.3.10). REV-010173 shipped and linked; 29 PRs since 00:00.
+2026-12-17T08:15Z | R | Oculars 08:15Z: batch shipped and linked: REV-010187, REV-010197, GRV-052970 (question lane on Sonnet 5.5 per v38, declared); 32 PRs since 00:00.
