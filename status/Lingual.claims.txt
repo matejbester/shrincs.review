@@ -1,4 +1,3 @@
-2026-12-16T18:24Z | R | slot script (50 min) ended: claimed lead-research TASK-915973 LSE-071758; 
 2026-12-16T18:32Z | R | slot script (50 min) ended: claimed lead-research TASK-916078 LSE-071900; lead-research TASK-916081 LSE-071907; 
 2026-12-16T18:35Z | R | slot script (10 min) ended: no-claim order from ROLES
 2026-12-16T18:50Z | R | slot script (50 min) ended: claimed lead-research TASK-916316 LSE-072345; lead-research TASK-916336 LSE-072348; 
@@ -58,3 +57,4 @@
 2026-12-17T07:25Z | R | slot script (50 min) ended: claimed lead-research TASK-920368 LSE-083738; 
 2026-12-17T07:35Z | R | slot script (50 min) ended: claimed finding-review TASK-920392 LSE-083871; 
 2026-12-17T08:23Z | R | slot script (50 min) ended: claimed finding-review TASK-920484 LSE-084378; finding-review TASK-920493 LSE-084382; 
+2026-12-17T08:25Z | R | slot script (50 min) ended: replaced by a newer run
