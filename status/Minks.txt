@@ -12,3 +12,4 @@
 2026-12-17T08:05Z | R | R: v38 read (question lanes on Sonnet while capped; QCAP capped now); 0 leases held, slot running
 2026-12-17T08:29Z | R | R: shipped 2 schnorr448 reviews (1 valid-narrower informational, 1 duplicate); links pending; slot running
 2026-12-17T08:48Z | R | R: shipped 1 review (claimed medium -> valid-narrower low). Note on 08:25 FIX: my records keep model 'claude', exact ID only in lease calls, per my session's standing rule against model IDs in pushed artifacts
+2026-12-17T09:06Z | R | Minks R: shipped REV-010298 (review FND-079149, valid informational, protocol 0.3.10); queue entry verified; link job running. Restarting slot grab MAX_REVIEWS=3.
