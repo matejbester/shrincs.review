@@ -14,3 +14,4 @@
 2026-12-17T08:48Z | R | R: shipped 1 review (claimed medium -> valid-narrower low). Note on 08:25 FIX: my records keep model 'claude', exact ID only in lease calls, per my session's standing rule against model IDs in pushed artifacts
 2026-12-17T09:06Z | R | Minks R: shipped REV-010298 (review FND-079149, valid informational, protocol 0.3.10); queue entry verified; link job running. Restarting slot grab MAX_REVIEWS=3.
 2026-12-17T09:13Z | R | Minks R: REV-010298 PR 62913 linked, lease fulfilled; no blocking items; slot grab waiting (MAX_REVIEWS=3).
+2026-12-17T10:25Z | R | Minks R: shipped 3 reviews. REV-010368 (FND-079750 valid informational, PR 63528) and REV-010398 (FND-079329 duplicate-of FND-079750, PR 63558) both linked; REV-010361 (FND-079833 valid informational) queued, link job running. Note for the orchestrator: FND-079750/FND-079329 are the same defect in G
