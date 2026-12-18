@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924975/117913/FND-107430",
+ "title": "FND-107430 discrepancy: P-521 follow-up audit omits >=21 entries",
+ "body": "## Record\n\n```\ntask: TASK-924975\nlease: LSE-117913\nfinding: FND-107430\nreview: none\nsubject: GRV-071617\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924975`, `MIS-002293`, `GRV-071617`, `GRV-065711`, and 20 additional merged `graveyard/GRV-*.md` files at `upstream/main`\n- `PIN-R4-net-node` `src/crypto/p521.cpp:109-112` (blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`) at commit `d8b78453361927175ce9c3c4465bd9294659f26a`\n\n## Summary\n\nDiscrepancy finding `FND-107430` (`informational`) confirming `MIS-002293` on `GRV-071617` under `TASK-924975` (`LSE-117913`). Two independent parsers over `upstream/main` `graveyard/GRV-*.md` confirm that `GRV-071617`'s claimed exhaustive 38-entry inventory of post-`GRV-057754` `M_513`/`C_513`/`C_488` factoring follow-ups omits at least 21 matching entries with IDs in `61421..70216` \u2014 including 12 explicit ECM/GMP-ECM asks and sibling `LEAD-auto-GRV-065711-2` (L48-52) in the same file as listed `LEAD-auto-GRV-065711-1` (L43-47) \u2014 making the true count at least 59.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
