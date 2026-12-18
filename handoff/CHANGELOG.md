@@ -3,6 +3,12 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v46 (2026-12-18 20:56 UTC)
+- `bin/grab_slot.sh`: open object reviews and statement checks no longer trigger a review call. The dispatcher ranks
+  them below directed questions, so every such call came back with a question (Cl1 and Cl2 at 20:47 UTC, and most
+  of the 39 question answers of 2026-12-18). Only a takeable finding review triggers a call now. Nothing changes in
+  how you use the script.
+
 ## v45 (2026-12-18 20:43 UTC)
 - `bin/grab_slot.sh`, two faults that cost the account most of its reviews on 2026-12-18. (1) It told open review
   slots apart only by their count, so after one lost call every later slot with the same count ("1 task, 1 slot")

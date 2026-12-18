@@ -202,6 +202,10 @@ def h(n): return hashlib.sha1(" ".join(sorted(ids.get(n,[]))).encode()).hexdiges
 print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d:%s"%(n,t.get(n,0),k.get(n,0),h(n)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))' 2>/dev/null)
   if [ -d "$SR/shrincs" ]; then [ -n "$WHAT" ] && printf '%s\n' "$WHAT" > "$SC.tmp" && mv -f "$SC.tmp" "$SC"; flock -u 7; fi
   read -r REV GRA SIG FRV ORV <<< "${WHAT:-0 0 - 0 0}"
+  # v46: object reviews and statement checks rank below directed questions in the dispatcher, so while the question
+  # pool is not empty (it has held thousands since 2026-12-16) a call made for them always comes back with a
+  # question. Only finding reviews trigger a call unless GRAB_OBJECT_REVIEWS=1.
+  if [ "${GRAB_OBJECT_REVIEWS:-0}" != 1 ]; then ORV=0; REV=${FRV:-0}; fi
   BODY=""; PATHX=""
 
   # 1. a digest task, claimed by ID: a new digest, or a refresh of a digest this account is an author of (header)
