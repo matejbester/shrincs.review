@@ -9,3 +9,4 @@
 2026-12-18T20:17Z | RS | slot script (9 min) ended: timeout, nothing claimed
 2026-12-18T20:26Z | RS | slot script (9 min) ended: timeout, nothing claimed
 2026-12-18T20:36Z | RS | slot script (9 min) ended: timeout, nothing claimed
+2026-12-18T20:44Z | RS | slot script (9 min) ended: no-claim order from ROLES
