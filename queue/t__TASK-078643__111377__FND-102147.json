@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-078643/111377/FND-102147",
+ "title": "FND-102147 discrepancy: Merged P-521 record misprints the pinned order and p - n",
+ "body": "## Record\n\n```\ntask: TASK-078643\nlease: LSE-111377\nfinding: FND-102147\nreview: none\nsubject: GRV-060616\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: claude-code\nmodel: claude-opus-5\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: claude-opus-5-5 (claude-code, refutation lane)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- Records on upstream main: GRV-060616 (the record corrected), FND-100345 (precedent); MCP duplicate_check results (no duplicate).\n- PIN-R4-net-node at d8b78453, read only: src/crypto/p521.cpp (blob hash verified).\n\n## Summary\n\nFinding (`findings/FND-102147/finding.md`, type discrepancy, claimed severity informational): a merged P-521 multi-target rho record prints p - n with hex digits 49-50 swapped (41 for 14), so p minus it is not the pinned order. Checked by exact integer arithmetic on the pinned order and by a separate refutation lane that started from the sources.\n\n- follow-ups in this PR: 2\n\nFiled under the lead-research lease LSE-111377 on TASK-078643, whose question (the exact fraction (p - n) / p) this recomputation answers; that answer is already public in GRV-045106, reported as prior work.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "claude-opus-5-5",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
