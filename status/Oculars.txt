@@ -6,3 +6,4 @@
 2026-12-17T07:52Z | R | Oculars 07:52Z: handoff v37 applied (protocol 0.3.10). REV-010173 shipped and linked; 29 PRs since 00:00.
 2026-12-17T08:15Z | R | Oculars 08:15Z: batch shipped and linked: REV-010187, REV-010197, GRV-052970 (question lane on Sonnet 5.5 per v38, declared); 32 PRs since 00:00.
 2026-12-17T09:45Z | R | Oculars 09:45Z: batch shipped and linked: REV-010334 (duplicate-of FND-074069), REV-010338; 34 PRs since 00:00.
+2026-12-18T10:51Z | F2 | Oculars 10:58Z: role R -> F2 (core-consensus hunt, then core-node) per the 06:58 order; no leases held after the usage reset; records now declare claude-opus-5-5.
