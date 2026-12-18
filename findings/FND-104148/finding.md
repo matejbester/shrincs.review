@@ -27,6 +27,7 @@ severity_argument: "Informational row of policy/severity.yaml: a concrete, check
 claim: "GRV-065662 (task TASK-080563) states the full small part of n - 1 of P-521 twice as 576190787180932: in what_was_tried ('giving full small parts d1full = 576190787180932 (2^50.03)'), in reusable_parts ('d1full = 576190787180932 = 2^50.03'), and in the 'Factor checks' table as the equation '2^3 * 7 * 11 * 1283 * 1458105463 = 576190787180932' with log2(d) = 50.0335, and uses it as the divisor d in the Cheon table row '576190787180932 (n-1 full small) | 50.0335 | 235.4832 | 25.0168 bits'. The product 2^3 * 7 * 11 * 1283 * 1458105463 is 1152381574361864, whose log2 is 50.033540; 576190787180932 is exactly half of that and its log2 is 49.033540. The printed integer therefore contains only 2^2, not the 2^3 the same line states and the record's own v2(n - 1) = 3 certifies. The log2 and cost columns of that row belong to 1152381574361864: sqrt(n/d) + sqrt(d) is 2^235.4832 (a 25.0168-bit drop from 2^260.5000) for d = 1152381574361864 and 2^235.9832 (a 24.5168-bit drop) for d = 576190787180932. The record's other three rows (790328, 450, 9987094350) reproduce exactly, so the single integer is the only error."
 targets:
   - "GRV-065662"
+  - "SPC-nist-sp800-186-p521"
 assumptions:
   - "n is CURVE_N of src/crypto/p521.cpp at PIN-R4-net-node d8b78453361927175ce9c3c4465bd9294659f26a, read read-only; the file's git blob SHA-1 recomputes to bb13073c6608fbb56b3ed24eea569e7374ad8bae, the same blob the record names. Text parsing only; no C++ was built or run."
   - "p = 2^521 - 1 as the record and the pinned file state."
@@ -54,6 +55,8 @@ evidence_receipts:
     result: "contradicts"
     limitations: "Exact integer arithmetic plus 60-digit decimal logarithms; the record's other three divisor rows were recomputed and reproduce exactly."
 links:
+  - type: "about"
+    target: "SPC-nist-sp800-186-p521"
   - type: "cites"
     target: "GRV-065662"
   - type: "cites"
@@ -204,5 +207,10 @@ assert S == 1152381574361864 == 790328 * 1458105463 == 2 * 576190787180932
 assert (n - 1) % S == 0
 ```
 
-A second, separate check that started from the sources and not from this draft (refutation lane) was run before
-filing.
+Subagent: claude-sonnet-5-5 (tool claude-code, role refutation lane) ran twice, each time in a separate session, before filing.
+
+Lane 1 ran in run 18; it was given the text of the record under correction and the pinned source, not this draft, and asked to refute the correction with its own standard-library Python. It reported that the discrepancy survives at severity informational.
+
+Lane 2 ran in the filing run; it was given the text of the record under correction and the pinned source, not this draft, and asked to refute the correction with its own standard-library Python. It reported that it reproduced every figure of this finding and of the answer, including the table rows that are correct, and confirmed that this corrects a project write-up; the discrepancy survives at severity informational, with no duplicate.
+
+I compared each report with my own computation above and with the pinned source, and agreed. No claim in this record rests on a subagent's report alone.
