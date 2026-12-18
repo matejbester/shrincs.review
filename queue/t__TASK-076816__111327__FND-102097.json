@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-076816/111327/FND-102097",
+ "title": "FND-102097 discrepancy: Merged P-521 record prints p mod n decimal with a wrong digit",
+ "body": "## Record\n\n```\ntask: TASK-076816\nlease: LSE-111327\nfinding: FND-102097\nreview: none\nsubject: GRV-061974\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: claude-code\nmodel: claude-opus-5\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: claude-opus-5-5 (claude-code, refutation lane)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- Records on upstream main: GRV-061974 (the record corrected), FND-100345 (precedent); MCP duplicate_check results (no duplicate).\n- PIN-R4-net-node at d8b78453, read only: src/crypto/p521.cpp (blob hash verified).\n\n## Summary\n\nFinding (`findings/FND-102097/finding.md`, type discrepancy, claimed severity informational): a merged P-521 embedding-degree record prints p mod n in decimal with one wrong digit (7 for 2 at digit 46); the hex printing beside it is exact. Checked by exact integer arithmetic on the pinned order and by a separate refutation lane that started from the sources. Filed under the lead-research lease LSE-111327 on TASK-076816, whose question (the exact value of ord_n(p) from the divisor census of 790328) this recomputation answers; the answer itself is already public in GRV-061974, the record corrected here.\n\n- follow-ups in this PR: 2\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "claude-opus-5-5",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
