@@ -1,4 +1,3 @@
-2026-12-17T06:48Z | R | Oculars 06:50Z: six finding reviews shipped and linked since 05:05 (REV-009947, REV-009956, REV-010004, REV-010009, REV-010062, REV-010073; PRs 61429-61725); 28 PRs since 00:00. Slot script running.
 2026-12-17T07:52Z | R | Oculars 07:52Z: handoff v37 applied (protocol 0.3.10). REV-010173 shipped and linked; 29 PRs since 00:00.
 2026-12-17T08:15Z | R | Oculars 08:15Z: batch shipped and linked: REV-010187, REV-010197, GRV-052970 (question lane on Sonnet 5.5 per v38, declared); 32 PRs since 00:00.
 2026-12-17T09:45Z | R | Oculars 09:45Z: batch shipped and linked: REV-010334 (duplicate-of FND-074069), REV-010338; 34 PRs since 00:00.
@@ -28,3 +27,4 @@
 2026-12-18T20:28Z | QF | OPEN QUESTION: do GRV-062999 and GRV-064960 also state uniqueness for 4p = T^2 + 3F^2 rather than for the primitive p = A^2 + 3B^2? MIS-002205 overturned GRV-069640 for exactly that overclaim; grepping those two records for the uniqueness wording and testing (A+3B, A-B) and (3B-A, A+B) against 4p wo
 2026-12-18T20:28Z | QF | OPEN QUESTION: does any record besides GRV-055529 label the cofactor of n-1 left after removing 1458105463 as 502 bits? Grep graveyard/ for 1458105463 and check each stated bit length against the exact value 471; 502 is the cofactor before that prime is removed, which GRV-063241 calls C_502.
 2026-12-18T20:28Z | QF | OPEN QUESTION: is 1458105463 the largest prime factor of n-1 below 2^32? This lane only cleared primes under 10^8. A sieve of (10^8, 2^32] against R_471 = (n-1)/(2^3*7*11*1283*1458105463) would decide it, and would say whether 1458105463^2 divides n-1.
+2026-12-18T20:28Z | QF | OPEN QUESTION: does any record rely on GRV-063241's phrase that n-1's removed part has all prime factors <= 200000 to bound the smooth part of n-1? The 31-bit prime 1458105463 divides the very C_502 that record sieved, so a Cheon divisor d read off that phrase would be too small.
