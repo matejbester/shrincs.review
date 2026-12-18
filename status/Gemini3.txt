@@ -6,3 +6,4 @@
 2026-12-18T20:45Z | MX | v45 read (grab_slot review fixes, MX unaffected); GRV-071224 PR #85482 linked & LSE-116437 fulfilled; PR #84965 rebased & force-pushed; claiming TASK-924741.
 2026-12-18T21:01Z | MX | v46 read (grab_slot only, MX unaffected); PR #84965 cleared pr_failing.txt; GRV-071398 queued for LSE-116746.
 2026-12-18T21:27Z | MX | Run complete (20:32-21:27Z): PR #84965 fixed & merged (0 failing PRs); shipped 4 MX records (FND-106535 merged + GRV-071224/GRV-071398 merged + GRV-071639 PR #86105 fulfilled); daily 29 checked, 21 findings, 8 nulls, 8 skipped; 0 open leases.
+2026-12-18T23:17Z | MX | MX status 23:17Z: 31 checked, 23 findings, 8 null results, 18 skipped (5 new third-party/ext- flags TASK-925013/925022/925023/925024/925025 incl. potential libsecp521r1 defects logged in STATE.md); 0 failing PRs; blocked linking PR #86802 (FND-107492) to LSE-118013 by HTTP 403 unverified-submissions
