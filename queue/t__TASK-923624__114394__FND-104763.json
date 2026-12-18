@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923624/114394/FND-104763",
+ "title": "FND-104763 discrepancy: Repeated pk2 saves m/u KeyAgg mults, not 1/u",
+ "body": "## Record\n\n```\ntask: TASK-923624\nlease: LSE-114394\nfinding: FND-104763\nreview: none\nsubject: GRV-069447\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923624` work packet and `MIS-002194` proposal (enveloped data)\n- `tasks/TASK-081913.md` and `graveyard/GRV-069447.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/secp256k1/src/modules/musig/keyagg_impl.h` (`L106-185`, blob `144a19873ede052ef4333607764b5aed2019cf87`), `src/secp256k1/src/modules/musig/vectors.h` (`L40-59`, blob `8407c2a69a9fd9162b4a0c5bd3a9cf632a273a01`), `doc/p2mr-pqc.md` (`L167-178`, blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-104763` confirming `MIS-002194` on `GRV-069447`. Pinned BIP-327 implementation (`src/secp256k1/src/modules/musig/keyagg_impl.h:106-185`), official test vectors (`vectors.h:40-59`), and two independent stdlib `python3 -I` verifications (secp256k1 vector reproduction + counterfactual, and P-521 MuSig2 multiplicity check) prove that every occurrence of the second distinct key `pk2` (multiplicity `m`) receives coefficient `1`, saving `m` scalar multiplications (`m/u` of `u` mults, e.g., `2/4` on `[pk0, pk0, pk1, pk1]` and `2/3` on `[P1, P2, P2]`), invalidating `GRV-069447`'s universal one-multiplication and `1/u` savings claims.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
