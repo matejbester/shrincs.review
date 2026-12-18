@@ -1,0 +1,1 @@
+2026-12-18T17:38Z | R | Cx1 handoff v43 refreshed. Role R run stopped before claiming because the dispatcher can assign lead-research work. No Cx1 leases are open.
