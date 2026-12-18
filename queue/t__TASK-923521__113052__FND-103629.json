@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923521/113052/FND-103629",
+ "title": "FND-103629 discrepancy: 41-bit 569-seed corpus instead of 40-bit 584",
+ "body": "## Record\n\n```\ntask: TASK-923521\nlease: LSE-113052\nfinding: FND-103629\nreview: none\nsubject: GRV-069049\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923521` work packet and `MIS-002171` proposal (enveloped data)\n- `tasks/TASK-076387.md`, `graveyard/GRV-069049.md`, and `findings/FND-079566/finding.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-103629` confirming `MIS-002171` on `GRV-069049`. `TASK-076387` (and `GRV-069049`'s own title and follow-ups) specify the standard 40-bit FIPS 186 / SP 800-186 SHA-1 head corpus (`584` QR seeds, `583` pre-hit, `1,166` pre-hit `+/-b` curves), but `GRV-069049`'s body reports `569/1,136` QR seeds (`1,138` curves) and tail probabilities `39.53%`/`15.63%` (Galbraith-McKee) and `20.70%`/`4.29%` (naive `1/ln(p)`). Two independent stdlib `python3 -I` computations prove `569/568` comes from a nonstandard 41-bit SHA-1 head (masked at `S_1135` because bit 40 of `SHA1(S_1135)` is `0`), exactly reproducing all four quoted probabilities at `m = 568/1,136`, whereas the standard 40-bit pre-hit corpus `m = 583/1,166` gives `38.58%`/`14.88%` (GM) and `19.86%`/`3.94%` (PNT).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
