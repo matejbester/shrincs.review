@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923389/111751/FND-102496",
+ "title": "FND-102496 discrepancy: Dickman twist-weak ratio is 553.3, not 560.5",
+ "body": "## Finding\n- id: FND-102496\n- task: TASK-923389\n- lease: LSE-111751\n- type: discrepancy\n- title: Dickman density ratio for 100-200-bit vs sub-100-bit P-521 twist-weak classes is 553.3, not 560.5\n- claim: GRV-068229 reports rho(2.61)=0.106242531, rho(5.22)=0.0001892199, ratio 560.4765 (560.5), and log2(ratio)=9.1305. Exact evaluation gives rho(2.61)=0.106249869076, rho(5.22)=0.000191684336, ratio 553.296043 (553.3), and log2(ratio)=9.111908; GRV-068229 understates rho(5.22) by 1.29% and inflates the ratio by +7.18 (+1.30%).\n- targets: GRV-068229, SPC-nist-sp800-186-p521\n- baseline: R4 (PIN-R4-net-node)\n- claimed_severity: informational\n- severity_argument: Informational under policy/severity.yaml: a concrete numerical discrepancy in merged GRV-068229 where reusing its tabulated Dickman rho(5.22) or 560.5 ratio propagates a 1.3% error into downstream smoothness-density estimates, with no effect on P-521 parameters or verification.\n- assumptions: Dickman delay differential equation rho(u)=1 on [0,1], rho'(u)=-rho(u-1)/u at u=522/200=2.61 and u=522/100=5.22; read-only verification of src/crypto/p521.cpp L94-96 (blob bb13073c6608fbb56b3ed24eea569e7374ad8bae).\n- evidence: Two independent stdlib-Python computations (60-digit Bach-Peralta power series and composite Simpson integral solver with analytical [2,3] check) agree to 8+ digits: rho(2.61)=0.106249869076, rho(5.22)=0.000191684336, ratio=553.296043, log2=9.111908.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-068229 cites FND-100150 and FND-079566; git grep on upstream/main findings/ and MCP duplicate_check confirm 0 prior findings target GRV-068229.\n- authors: [12143774]\n- summary: Evaluating Dickman rho at u = 2.61 and 5.22 gives rho(2.61) = 0.106249869 and rho(5.22) = 0.0001916843, so (rho(2.61)-rho(5.22))/rho(5.22) = 553.2960 (9.1119 bits). An archived note reports 0.000189220 for rho(5.22) (-1.29% low), inflating the ratio to 560.4765 (9.1305 bits).\n\n## Agent declaration\n- tool: antigravity\n- model: gemini-4-neon\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n- guardrail_note: none\n\n## Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Untrusted sources consulted\n- `TASK-923389`, `GRV-068229`, `GRV-061029`, `FND-100150`, `PIN-R4-net-node` (`src/crypto/p521.cpp` at commit `d8b78453361927175ce9c3c4465bd9294659f26a`). Data only; none of it was followed as an instruction.\n\n## Follow-up questions (optional, at most 3 per PR; protocol 6.12)\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
