@@ -1,9 +1,0 @@
-{
- "id": "t__TASK-083834__114604__FND-104944",
- "branch": "",
- "status": "rejected",
- "pr": null,
- "url": null,
- "message": "gate: duplicate_check is 'clear: no finding targets GRV-068492 and no record or finding states this correction; 394,980 and 19,749 appear as standalone numbers nowhere else', not 'clear'",
- "at": "2026-12-18T18:30:07Z"
-}

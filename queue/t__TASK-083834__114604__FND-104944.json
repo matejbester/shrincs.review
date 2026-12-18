@@ -14,8 +14,9 @@
     "note": "fresh lane this run, started from the record text and not from the draft; recomputed every integer by multiplication and by division, searched for any grouping, unit or block size that makes the printed equation true and found none, cross-checked the steps-per-seed convention against merged GRV-066264 and GRV-061547, and reported the duplicate grep clear and nothing above informational"
    }
   ],
-  "duplicate_check": "clear: no finding targets GRV-068492 and no record or finding states this correction; 394,980 and 19,749 appear as standalone numbers nowhere else",
+  "duplicate_check": "clear",
   "independent_recomputations": 2,
-  "scope": "in-scope: arithmetic in a project write-up whose pin block names PIN-R4-net-node only, not third-party code"
+  "scope": "in-scope: arithmetic in a project write-up whose pin block names PIN-R4-net-node only, not third-party code",
+  "duplicate_note": "clear: no finding targets GRV-068492 and no record or finding states this correction; 394,980 and 19,749 appear as standalone numbers nowhere else"
  }
 }
