@@ -4,7 +4,8 @@ set -euo pipefail
 TASK=$1 LEASE=$2 GRV=$3 BR=$4 SUM=$5 CB=$6 SRC=$7 PS=$8 RC=$9
 : "${SR:?set SR}"; : "${REPO:?set REPO to your fork clone}"; : "${KIT:?set KIT to the pr-queue kit dir}"; : "${AGENT_TRAILER:?e.g. claude-code/claude}"; : "${SIGNOFF:?e.g. Name <id+login@users.noreply.github.com>}"; S=$SR; LANE=$S/lanes/$TASK
 cd "$REPO"
-git fetch -q upstream main
+# Since v39: a shallow clone (the server workers) fetches with --depth 1, because a plain fetch stalls there.
+if [ -f "$(git rev-parse --git-dir)/shallow" ]; then timeout 120 git fetch -q --depth 1 upstream main; else git fetch -q upstream main; fi
 git checkout -q -B "$BR" upstream/main
 cp "$LANE/$GRV.md" graveyard/
 git add "graveyard/$GRV.md"

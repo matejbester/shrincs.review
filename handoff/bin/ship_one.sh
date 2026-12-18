@@ -25,7 +25,8 @@ case "$BR" in
            python3 -I -c 'import json,sys; json.load(open(sys.argv[1]))' "$GATE" || { echo "gate file is not JSON"; exit 1; };;
 esac
 cd "$REPO"
-git fetch -q upstream main
+# Since v39: a shallow clone (the server workers) fetches with --depth 1, because a plain fetch stalls there.
+if [ -f "$(git rev-parse --git-dir)/shallow" ]; then timeout 120 git fetch -q --depth 1 upstream main; else git fetch -q upstream main; fi
 git checkout -q -B "$BR" upstream/main
 mkdir -p "$(dirname "$RPATH")"
 cp "$LFILE" "$RPATH"

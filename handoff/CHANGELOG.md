@@ -3,6 +3,11 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v39 (2026-12-18 12:41 UTC)
+- `bin/ship_grv.sh` and `bin/ship_one.sh`: in a shallow clone of the project repository they now fetch with
+  `--depth 1` (a plain `git fetch upstream main` stalls there). Nothing changes for a full clone. Only the workers
+  on the operator's server have shallow clones; they can drop their own copies of the ship scripts.
+
 ## v38 (2026-12-17 07:55 UTC)
 - **Question lanes run on Sonnet 5.5 while the day's question pay is used up** (operator decision). New
   `bin/qcap.sh` prints `open` or `capped` from `handoff/QCAP`, which a server job rewrites from the account's ledger
