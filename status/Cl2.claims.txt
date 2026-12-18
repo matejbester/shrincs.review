@@ -1,3 +1,4 @@
 2026-12-18T17:57Z | R | slot script (20 min) ended: timeout, nothing claimed
 2026-12-18T18:17Z | R | slot script (20 min) ended: timeout, nothing claimed
 2026-12-18T18:21Z | R | slot script (20 min) ended: no-claim order from ROLES
+2026-12-18T18:22Z | RS | slot script (18 min) ended: no-claim order from ROLES
