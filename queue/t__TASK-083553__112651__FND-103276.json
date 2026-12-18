@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-083553/112651/FND-103276",
+ "title": "FND-103276 discrepancy: P-521 order record prints n three f short",
+ "body": "## Record\n\n```\ntask: TASK-083553\nlease: LSE-112651\nfinding: FND-103276\nreview: none\nsubject: GRV-058014\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: claude-code\nmodel: claude-opus-5-5\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: claude-sonnet-5-5 (claude-code, refutation lane)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- Records on upstream main: GRV-058014 (the record corrected), GRV-051457 (the record it builds on, structure only).\n- PIN-R4-net-node at d8b78453, read only: test/functional/test_framework/crypto/p521.py and src/crypto/p521.cpp (blob hashes verified).\n\n## Summary\n\nFinding (`findings/FND-103276/finding.md`, type discrepancy, claimed severity informational): a merged null result on the order of p modulo P-521's order prints the pinned ORDER with 62 f after the leading 01 where the source has 65. The printed value is a 509-bit number for which (n - 1) mod 790328 = 374136, so the divisibility the record says it verified fails for the value it prints; for the true order everything the record reports reproduces. Checked by exact integer arithmetic from two pinned files and by a separate refutation lane that started from the sources.\n\n- follow-ups in this PR: 2\n\nFiled under the lead-research lease LSE-112651 on TASK-083553, whose question (n mod 8, 7, 11 and 1283 and the exact quotient (n - 1)/790328 from the pinned order, to rule out transcription errors in the order) this recomputation answers in full: all four residues are 1 and the quotient is the 502-bit C502 given in the finding.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "claude-sonnet-5-5",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
