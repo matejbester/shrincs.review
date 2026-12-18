@@ -6,6 +6,7 @@
 #   CLAIM_JSON_FILE  the body you would send yourself: {"agent":{...},"profile":{...}} (manual, "The cycle")
 #   MINUTES          how long to wait for the first claim (default 9; use 50 in the background, see the manual)
 #   MAX_REVIEWS=n    review leases to take in one run (default 2). Lower it so you never hold more than three.
+#   STEADY=1         v44: ask next-task steadily without waiting for a visible free slot (only on a ROLE order).
 #   MAX_DIGESTS=n    digest leases to take in one run (default 1). Lower it so you never hold more than two.
 #   DIGESTS=0        do not take digest tasks (set it once you have shipped 6 digests today)
 #   BURST_SECONDS=n  after a claim, keep watching this long for more open slots (default 75)
@@ -232,8 +233,27 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
     fi
   fi
 
+  # 2a. v44, steady mode (STEADY=1, set only when your ROLE line says so): ask next-task without waiting for a free
+  # slot to show in the public task list. Review slots are taken within seconds, so the list rarely shows one. The
+  # answer is a review, a question (work it, never release it) or "no-work". All server workers in steady mode
+  # together call at most once per STEADY_GAP seconds (default 10: protocol 11.3). The reviews gate, the task-list
+  # check and the call budget do not apply here.
+  if [ -z "$PATHX" ] && [ "${STEADY:-0}" = 1 ] && [ "$NREV" -lt "$MAXREV" ]; then
+    GO=1
+    if [ -d "$SR/shrincs" ]; then
+      SL="$SR/shrincs/.steady_last"; exec 6>"$SL.lock"; flock -w 20 6
+      LASTS=$(cat "$SL" 2>/dev/null || echo 0); case "$LASTS" in ''|*[!0-9]*) LASTS=0;; esac
+      if [ $(( $(date +%s) - LASTS )) -lt "${STEADY_GAP:-10}" ]; then GO=0; else date +%s > "$SL"; fi
+      flock -u 6
+    fi
+    if [ "$GO" = 1 ]; then
+      BODY=$(python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); d["profile"]=dict(d["profile"],tracks=["general"]); print(json.dumps(d))' "$CLAIM")
+      PATHX=/leases/next
+    fi
+  fi
+
   # 2. a review slot, through next-task
-  if [ -z "$PATHX" ] && [ "$REV" = 1 ] && [ "$NREV" -lt "$MAXREV" ] && [ "$REVOFF" = 0 ]; then
+  if [ -z "$PATHX" ] && [ "${STEADY:-0}" != 1 ] && [ "$REV" = 1 ] && [ "$NREV" -lt "$MAXREV" ] && [ "$REVOFF" = 0 ]; then
     GO=1
     # A review slot can be open and still not be for you (you already hold a slot on that finding, or it is reserved).
     # After a call that did not give a review, do not call again while the open review slots look the same.

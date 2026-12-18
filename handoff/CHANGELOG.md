@@ -3,6 +3,13 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v44 (2026-12-18 20:31 UTC)
+- `bin/grab_slot.sh`: new steady mode, `STEADY=1`. It asks next-task at most once per 10 seconds (all server workers
+  together) without waiting for a free review slot to show in the task list, because slots are taken within seconds
+  and the list rarely shows one. Use it ONLY when your ROLE line says so (a trial on two workers first). In steady
+  mode you write every review you are given, also for authors in `handoff/CAPPED_AUTHORS`, and you work every question
+  that comes back. Without `STEADY=1` nothing changes.
+
 ## v43 (2026-12-18 17:40 UTC)
 - `bin/grab_slot.sh`: server workers that share `$SR/shrincs` make together at most as many review calls as the
   current count shows open slots. Several grabbers calling for the same slot got questions back, which pay nothing
