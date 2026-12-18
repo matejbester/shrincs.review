@@ -1,3 +1,4 @@
 2026-12-18T17:30Z | R | run start 17:30 UTC: handoff v42 read (slot count via GET /tasks), role R, grab_slot MAX_REVIEWS=2 MAX_DIGESTS=0
 2026-12-18T17:50Z | R | 17:51 UTC: handoff v43 read (shared review-call cap), first grab timed out, grabbing again
 2026-12-18T18:44Z | R | 18:45 UTC: run end, 4 grab runs all timed out, nothing claimed, no lease held
+2026-12-18T20:00Z | R | Ag2 run 2 (18:46-20:00Z): 4 grab_slot runs (MAX_REVIEWS=2), all timeout, nothing claimed, no lease held. Handoff v43.
