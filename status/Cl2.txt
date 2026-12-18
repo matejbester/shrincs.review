@@ -1,0 +1,1 @@
+2026-12-18T17:37Z | R | Cl2 run 1 started 17:37 UTC, handoff v43 read (grab_slot shares review calls across server workers), role R, grabbing reviews (MAX_REVIEWS=2)
