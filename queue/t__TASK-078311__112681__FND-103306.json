@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-078311/112681/FND-103306",
+ "title": "FND-103306 discrepancy: P-521 cofactor record misprints trace t, calls it even",
+ "body": "## Record\n\n```\ntask: TASK-078311\nlease: LSE-112681\nfinding: FND-103306\nreview: none\nsubject: GRV-062940\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: claude-code\nmodel: claude-opus-5-5\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: claude-sonnet-5-5 (claude-code, refutation lane)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- Records on upstream main: GRV-062940 (the record corrected).\n- PIN-R4-net-node at d8b78453, read only: src/crypto/p521.cpp (blob hash verified).\n\n## Summary\n\nFinding (`findings/FND-103306/finding.md`, type discrepancy, claimed severity informational): a merged null result on P-521's cofactor prints the trace t = p + 1 - n \"computed exactly\" with one of two adjacent 3 digits dropped (64 hex digits, 255 bits; p + 1 minus it is not n) and calls it even, while t is odd and 259 bits. Checked by exact integer arithmetic from the pinned CURVE_N along two independent routes and by a separate refutation lane that started from the sources.\n\n- follow-ups in this PR: 2\n\nFiled under the lead-research lease LSE-112681 on TASK-078311, whose question (does the 259-bit trace satisfy |t| < 2 sqrt(p) and exclude t in {0, 1}) this recomputation answers in full: t equals the decimal the question states, 1 < t, t^2 < 4p, and t mod p = t.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "claude-sonnet-5-5",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
