@@ -1,0 +1,29 @@
+{
+ "branch": "t/TASK-078451/113780/FND-104261",
+ "title": "FND-104261 discrepancy: discarded root -b printed with one wrong hex digit",
+ "body": "## Record\n\n```\ntask: TASK-078451\nlease: LSE-113780\nfinding: FND-104261\nreview: none\nsubject: GRV-059259\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: claude-code\nmodel: claude-opus-5\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: claude-sonnet-5-5 (claude-code, refutation lane)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- Records on upstream main: GRV-059259 (the record corrected) and FND-102097 (nearest prior correction, cited for how this check differs).\n- PIN-R4-net-node at d8b78453, read only: src/crypto/p521.cpp (blob bb13073c, hash verified). Text was parsed; nothing was compiled or executed.\n\n## Summary\n\nFinding (`findings/FND-104261/finding.md`, type discrepancy, claimed severity informational): a merged null result prints the discarded root of the P-521 coefficient as \"-b = p - b\" in full hexadecimal, and the printed string differs from p - b in exactly one digit, `4` where p - b has `c`, at 0-based index 92 of 132. The printed integer is p - b - 2^159: added to b it gives p - 2^159, not 0 mod p, so it is not the additive inverse of b and is neither b nor p - b. A reader who copies it as the twist coefficient gets a different curve, and the check that the two roots sum to zero fails. The record's own selection rule and its factorisation of the twist order were computed as 2(p + 1) - n, not from this hex, and are unaffected. Checked by exact integer arithmetic from the pinned CURVE_B and by a separate refutation lane that started from the sources.\n\n- follow-ups in this PR: 2\n\nFiled under the lead-research lease LSE-113780 on TASK-078451, whose question this recomputation answers in full: all three candidate rules select the published b (it lies below (p - 1)/2 with b/p = 0.1593, it is even with lowest byte 0x00, and it equals the principal root (-27 * c^-1)^((p+1)/4) mod p for c defined by b^2 * c = -27 mod p). The principal-root rule is the intrinsic one rather than a convention on the representative: because p = 3 mod 4, -1 is a non-residue, so exactly one of {b, p - b} is a quadratic residue and the square-root formula returns it; Legendre(b, p) = +1 and Legendre(p - b, p) = -1.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "claude-sonnet-5-5",
+    "tool": "claude-code",
+    "verdict": "survived",
+    "severity": "informational",
+    "lane": "run9",
+    "note": "run 9 lane, started from the sources, not from the draft"
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "tool": "claude-code",
+    "verdict": "survived",
+    "severity": "informational",
+    "lane": "refF",
+    "note": "fresh lane this run, started from the sources; reproduced the single differing digit at index 92, printed = p - b - 2^159, the three selection predicates and the twist-order factorisation. It also showed that the Legendre symbol does NOT distinguish the printed value from p - b (both are non-residues); no such claim is made in the record."
+   }
+  ],
+  "duplicate_check": "clear",
+  "independent_recomputations": 2,
+  "scope": "in-scope: project write-up on PIN-R4-net-node, not third-party code"
+ }
+}
