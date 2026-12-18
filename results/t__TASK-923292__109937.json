@@ -1,0 +1,9 @@
+{
+ "id": "t__TASK-923292__109937",
+ "branch": "",
+ "status": "rejected",
+ "pr": null,
+ "url": null,
+ "message": "bad-title: summary is 72 chars, max 70",
+ "at": "2026-12-18T13:16:04Z"
+}
