@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924863/117210/FND-106799",
+ "title": "FND-106799 discrepancy: check.sh gate 3 fails open on pinned.names dir",
+ "body": "## Record\n\n```\ntask: TASK-924863\nlease: LSE-117210\nfinding: FND-106799\nreview: none\nsubject: GRV-071345\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924863`, `MIS-002284`, `GRV-071345`, `TASK-924207`, `FND-043435`, `FND-033084`, `FND-005952`, `GRV-023883`\n- `PIN-R4-libshrincs` `proof/audit/check.sh` (blob `89697c56`), `proof/audit/statement.sh` (blob `8a778981`), `proof/dune` (blob `3b02e01e`), `dune-project` (blob `c910e0ee`), `proof/theorem.v` (blob `f74d3d14`) at commit `e33b4a62a686330f68b043e1c75ff70deeb8db71`\n\n## Summary\n\nDiscrepancy finding `FND-106799` (`informational`) confirming `MIS-002284` on `GRV-071345` under `TASK-924863` (`LSE-117210`). Two independent clean-room checks show that when `audit/pinned.names` is staged as a directory (via `proof/dune:98-101`) and `proof/theorem.v` has zero recognized claim lines, `check.sh` L117-125 and `statement.sh` L9-19 (even under `set -eu`) fail open rather than failing closed as `GRV-071345` claims.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
