@@ -253,6 +253,17 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
       TK=$(open_task finding-review "$HELD"); TRC=$?
       if [ -z "$TK" ]; then GO=0; [ "$TRC" = 0 ] && echo "$SIG $(date +%s)" > "$SR/.lost_review_sig"; fi
     fi
+    # v43: workers that share one $SR/shrincs folder make together at most as many review calls as there are open
+    # slots in the current count. Extra calls for the same slot come back with questions, which pay nothing once the
+    # question cap is reached.
+    if [ "$GO" = 1 ] && [ -d "$SR/shrincs" ]; then
+      RC="$SR/shrincs/.review_calls"; NOPEN=$(printf '%s' "$SIG" | tr ',' '\n' | awk -F: '{s+=$3} END{print s+0}')
+      exec 6>"$RC.lock"; flock -w 20 6
+      read -r CSIG CN < "$RC" 2>/dev/null || true
+      [ "${CSIG:-}" = "$SIG" ] || CN=0
+      if [ "${CN:-0}" -ge "$NOPEN" ]; then GO=0; else echo "$SIG $(( ${CN:-0} + 1 ))" > "$RC"; fi
+      flock -u 6
+    fi
     if [ "$GO" = 1 ]; then
       # Finding-review tasks are on the "general" track, and almost all bulk lead-research is on other tracks. So for
       # a finding review the call asks for general-track work only (protocol 5.1: a per-call profile applies to that
