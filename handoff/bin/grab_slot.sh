@@ -10,7 +10,7 @@
 #   DIGESTS=0        do not take digest tasks (set it once you have shipped 6 digests today)
 #   BURST_SECONDS=n  after a claim, keep watching this long for more open slots (default 75)
 #   GENERAL_ONLY=0   send your full profile on finding-review calls too (default: general track only, see below)
-# It reads the public GET /queue in a loop with a 3-second pause (the endpoint takes 1 to 8 seconds to answer). Then:
+# It reads the public GET /tasks (per kind, since v42; earlier GET /queue) in a loop with a 3-second pause (the endpoint takes 1 to 8 seconds to answer). Then:
 #   - a NEW digest is open (a graph-curation task whose subject ends in "#digest", whose title does not say
 #     "Refresh" and whose DIG file does not exist on main yet): POST /leases/claim on that task. A refused claim costs
 #     nothing;
@@ -163,15 +163,34 @@ while :; do
   fi
   [ "$NCL" -gt 0 ] && [ "$NOW" -ge "$BEND" ] && break
   [ "$NREV" -ge "$MAXREV" ] && [ "$NDIG" -ge "$MAXDIG" ] && break
-  WHAT=$(curl -sS --max-time 25 "$QURL" 2>/dev/null | python3 -I -c '
-import json,sys
-try: d=json.load(sys.stdin)
-except Exception: sys.exit()
-if d.get("mode")!="normal": sys.exit()
-k={x["kind"]:x["open_slots"] for x in d.get("kinds",[])}
-t={x["kind"]:x["open_tasks"] for x in d.get("kinds",[])}
-R=("finding-review","object-review","statement-check")
+  # v42: counts come from the public task list (GET /tasks, protocol Part 13); GET /queue is not a listed route.
+  # Workers that share one $SR/shrincs folder share one count (cache of 5 seconds), so they stay under the read limit.
+  SC="$SR/shrincs/.slot_counts"; WHAT=""
+  if [ -d "$SR/shrincs" ]; then
+    exec 7>"$SC.lock"; flock -w 20 7
+    if [ -s "$SC" ] && [ $(( $(date +%s) - $(stat -c %Y "$SC") )) -lt 5 ]; then WHAT=$(cat "$SC"); fi
+  fi
+  [ -n "$WHAT" ] || WHAT=$(GS_ME="$ME" TURL="$TURL" python3 -I -c '
+import json,os,subprocess
+me=os.environ.get("GS_ME",""); badge=os.environ.get("HAVE_BADGE","0")=="1"; u=os.environ["TURL"]
+R=("finding-review","object-review","statement-check"); k={}; t={}
+for n in R+("graph-curation",):
+    try: ts=json.loads(subprocess.run(["curl","-sS","--max-time","25",u+"?kind=%s&state=open"%n],capture_output=True,text=True,timeout=30).stdout).get("tasks",[])
+    except Exception: ts=[]
+    o=0; c=0
+    for x in ts:
+        try:
+            if x.get("kind") not in (None,n): continue
+            f=x["slots"]-x["active"]-x["fulfilled"]
+            if n=="finding-review":
+                if x["slots"]>=4 and not badge: f-=1
+                if me and any(str(h.get("id"))==me for h in (x.get("holders") or [])): continue
+            if n=="graph-curation" and not str(x.get("subject") or "").endswith("#digest"): continue
+            if f>0: o+=f; c+=1
+        except Exception: continue
+    k[n]=o; t[n]=c
 print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d"%(n,t.get(n,0),k.get(n,0)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))' 2>/dev/null)
+  if [ -d "$SR/shrincs" ]; then [ -n "$WHAT" ] && printf '%s\n' "$WHAT" > "$SC.tmp" && mv -f "$SC.tmp" "$SC"; flock -u 7; fi
   read -r REV GRA SIG FRV ORV <<< "${WHAT:-0 0 - 0 0}"
   BODY=""; PATHX=""
 

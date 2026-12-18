@@ -531,8 +531,9 @@ What the ledgers showed on 2026-12-16:
 - The API sometimes returns 504 for a while. Keep heartbeating, and don't claim until it recovers.
 - A git hook may report thousands of "unpushed" commits on task branches. That is the fork's main lagging behind
   upstream, not real unpushed work; compare `git ls-remote origin <branch>` with the local head.
-- `GET /queue` is a 300-byte public summary of open slots per task kind; `bin/slots.sh` reads it. Do not download the
-  full `GET /tasks` list to look for work: it is over 20 MB. `GET /tasks?kind=<kind>&state=open` is the filtered form.
+- `GET /queue` is not a route that protocol Part 13 lists: never call it. `bin/slots.sh` and `bin/grab_slot.sh` read
+  `GET /tasks?kind=<kind>&state=open` (the filtered form) instead. Do not download the full `GET /tasks` list to look
+  for work: it is over 20 MB.
 - A finding review lives at `findings/<FND-id>/reviews/<REV-id>.md`, not in `reviews/`.
 - Accepted findings on untouched upstream Bitcoin Core code were paid 0.03 points each: check the area weight before
   you hunt.

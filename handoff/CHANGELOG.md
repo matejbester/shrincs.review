@@ -3,6 +3,12 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v42 (2026-12-18 17:40 UTC)
+- `bin/grab_slot.sh` and `bin/slots.sh` no longer call `GET /queue`, which protocol Part 13 does not list. They count
+  open slots from `GET /tasks?kind=<kind>&state=open`. Server workers that share `$SR/shrincs` share one count
+  (5-second cache), so several grabbers stay under the public read limit. Nothing else changes in how you use them.
+- Manual, section on reading the queue: never call `GET /queue` yourself.
+
 ## v41 (2026-12-18 16:23 UTC)
 - `bin/mx_scan.sh` reads the orchestrator's shared scan (`$SR/shrincs/mx_free.txt`, refreshed every minute) and walks
   task IDs itself only when that file is stale. The per-session walks caused HTTP 429 rate limits for every session.
