@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-084913/115745/FND-105708",
+ "title": "FND-105708 discrepancy: Published P-521 trace is 2.99 bits below the Hasse radius",
+ "body": "### Finding\n\n- id: FND-105708\n- task: TASK-084913\n- lease: LSE-115745\n- type: discrepancy\n- title: Published P-521 trace is 2.99 bits below the Hasse radius\n- targets: GRV-070514, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- claim: Lines 22 and 57 of the graveyard entry give a 2.49-bit gap. The trace and Hasse radius give a gap between 2.9937 and 2.9938 bits.\n- evidence: Decimal evaluation using the pinned field size and curve order, with an independent pair of exact integer bounds.\n- test_network: none\n- prior_art: GRV-062740, GRV-070058, GRV-070116 and FND-104957, credited in the finding.\n- finder_confidence: 0.99\n- authors: [12143774]\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: gpt-6.2-sol (independent finding refutation)\n- guardrail_encountered: no\n- guardrail_note: none\n\n### Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nnot-applicable\n\n### Untrusted sources consulted\n\nTASK-084913, GRV-070514, GRV-062740, GRV-070058, GRV-070116, FND-104957 and the two pinned source ranges in the finding. The sources were used as data.\n\n### Summary\n\nCorrect the reported logarithmic gap from the pinned P-521 trace to the Hasse radius. The normalized trace in the original record already agrees with the pinned values.\n\n### Follow-up questions\n\nTwo, in the finding front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
