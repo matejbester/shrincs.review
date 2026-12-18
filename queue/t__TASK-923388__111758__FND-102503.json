@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923388/111758/FND-102503",
+ "title": "FND-102503 discrepancy: B=2^32 twist smooth-part bound contradicts its own B=2^16 max",
+ "body": "## Record\n\n```\ntask: TASK-923388\nlease: LSE-111758\nfinding: FND-102503\nreview: none\nsubject: GRV-068166\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923388` work packet and `MIS-002141` proposal (enveloped data)\n- `graveyard/GRV-068166.md` and `graveyard/GRV-065668.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-112` and `L420-431`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-102503` confirming `MIS-002141` on `GRV-068166`. Exact smoothness monotonicity (`psi_(2^16)(N) | psi_(2^32)(N)`), the published P-521 twist factorization (`n_twist = 2^522 - CURVE_N = 5 * 7 * 69697531 * 635884237 * P_461`, `60.428` bits at `B = 2^32` on a single curve), and two independent stdlib `python3 -I` computations (exact `GL_2(F_ell)` DP convolution vs Lugannani-Rice saddlepoint MGF and 25 exact MC trials over `M = 80,109` curves) prove `GRV-068166`'s `<=~60b` / `~50-65b` `B = 2^32` bound and `>455b` residual twist bound contradict its own `94.43b` `B = 2^16` max; the true `B = 2^32` max is `~184b` (median `~182-183b`), leaving `~337b` residual twist order (`<=426.6b` from `94.43b` alone).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
