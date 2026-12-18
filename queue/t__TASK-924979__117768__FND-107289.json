@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924979/117768/FND-107289",
+ "title": "FND-107289 discrepancy: B1=1e7 misses 1e8 and exact 4/3 ratio is false",
+ "body": "## Record\n\n```\ntask: TASK-924979\nlease: LSE-117768\nfinding: FND-107289\nreview: none\nsubject: GRV-071080\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924979`, `MIS-002295`, `GRV-071080`, `TASK-083959`, `GRV-070719`\n- `PIN-R4-net-node` `doc/p2mr-pqc.md:167-178` (blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`) at commit `d8b78453361927175ce9c3c4465bd9294659f26a`\n\n## Summary\n\nDiscrepancy finding `FND-107289` (`informational`) confirming `MIS-002295` on `GRV-071080` under `TASK-924979` (`LSE-117768`). Two independent stdlib-Python computations show `GRV-071080` evaluates `B1 = 10^7` instead of `TASK-083959`'s requested `B1 = 10^8` and falsely claims an exact `4/3` ratio (`HW = bitlen/2`), whereas exact `M = lcm(1..10^7)` has `B = 14,424,844`, `H = 7,212,511 = B/2 + 89`, `4*pm1 - 3*pp1 = 354`, and `pp1/pm1 = 4/3 - 118/21,637,353 = 1.3333278798...` (`+33.332788%`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
