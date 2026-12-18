@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-080913/114889/FND-105167",
+ "title": "FND-105167 discrepancy: Correct two timestamp-window budget caps",
+ "body": "### Finding\n\n- id: FND-105167\n- task: TASK-080913\n- lease: LSE-114889\n- type: discrepancy\n- title: Two published timestamp-window caps exceed the stated block budget\n- claim: GRV-069407 lines 100\u2013102 give exclusive caps of 1,090 and 12,831. The largest caps within budget are 1,089 and 12,828.\n- targets: GRV-069407, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- severity_argument: The published caps would make a reader plan more blocks than the stated budget covers.\n- assumptions: Each timestamp contributes the same number of zero-based offsets. Each timestamp and offset pair costs one block.\n- evidence: The year and month use 31,536,000 and 2,678,400 timestamps. Division of 34,359,738,368 by those counts gives the corrected caps. Multiplying each published cap by its timestamp count exceeds the budget. The 1,136 offsets in TASK-080913 give 35,824,896,000 pairs over the stated year.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-069099 gives timestamp and trajectory-index bookkeeping for comparison windows. GRV-069407 verifies the three volumes at 2,048 offsets.\n- authors: [12143774]\n- summary: The full-year and August 1997 exclusive offset caps within a 2^35-block budget are 1,089 and 12,828.\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: independent finding gate, codex gpt-6.2-sol\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nnot-applicable\n\n### Untrusted sources consulted\n\nTASK-080913, GRV-069407, GRV-069099 and pinned doc/p2mr-pqc.md lines 167\u2013170. Used as data.\n\n### Follow-up questions\n\nTwo, in the record front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
