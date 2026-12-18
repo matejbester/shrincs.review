@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-084795/114938/FND-105200",
+ "title": "FND-105200 discrepancy: Sampled admission rates sum to 1 + 5/40296",
+ "body": "### Finding\n\n- id: FND-105200\n- task: TASK-084795\n- lease: LSE-114938\n- type: discrepancy\n- claimed_severity: informational\n- targets: GRV-070028, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: codex/gpt-6.2-sol, independent finding refutation\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nNot applicable.\n\n### Untrusted sources consulted\n\nGRV-070028, GRV-057822, GRV-069098, FND-079566, the task packet and the pinned parameter literal. I read these as data.\n\n### Summary\n\nThe 521-bit diagnostic gives exact admission rates 309/584 and 260/552, which add to 1 + 5/40296. The sample contains no pair of values related by field complementation. This corrects the inference of an equality between empirical rates from the pointwise field law.\n\n### Follow-up questions\n\nTwo questions in the record front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
