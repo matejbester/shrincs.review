@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924179/115338/FND-105383",
+ "title": "FND-105383 discrepancy: C_516 - 1 shares divisors 3,4,6,12 with n_twist + 1",
+ "body": "## Record\n\n```\ntask: TASK-924179\nlease: LSE-115338\nfinding: FND-105383\nreview: none\nsubject: GRV-070435\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924179`, `MIS-002243`, `GRV-070435`, `GRV-053473`\n- `PIN-R4-net-node` `src/crypto/p521.cpp:109-112` (blob `bb13073c`) and `doc/p2mr-pqc.md:167-178` (blob `3b020bd7`) at commit `d8b78453361927175ce9c3c4465bd9294659f26a`\n\n## Summary\n\nDiscrepancy finding `FND-105383` (`informational`) confirming `MIS-002243` on `GRV-070435` under `TASK-924179` (`LSE-115338`). Two independent stdlib-Python computations from pinned `CURVE_N` and `p = 2^521 - 1` (direct integer sieve/gcd and modular congruence identities mod `35*36` and `35*34`) confirm `gcd(C_516 - 1, n_twist + 1) = 12`, so `d = 2, 3, 4, 6, 12` all divide both `C_516 - 1` and `n_twist + 1`, refuting `GRV-070435`'s \"except 2\" claim (L5, L55, L135-136).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
