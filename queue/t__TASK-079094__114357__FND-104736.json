@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-079094/114357/FND-104736",
+ "title": "FND-104736 discrepancy: The Poisson mode counts small prime factors",
+ "body": "### Finding\n\n- id: FND-104736\n- task: TASK-079094\n- lease: LSE-114357\n- type: discrepancy\n- title: The Poisson mode counts small prime factors of the P-521 twist\n- claim: GRV-068678 treats the mode of a count as a mode of a product.\n- targets: GRV-068678, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- severity_argument: The distinction affects the interpretation of a statistical comparison in the research record.\n- assumptions: The stated Poisson model counts distinct prime factors. The separately calculated reference expectation uses uniform odd 522-bit integers.\n- evidence: The unique Poisson mode is two. Products such as 15 and 35 both have two distinct prime factors. The observed product is about 5.129 bits, and the reference mean is about 15.781 bits.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-068620 uses the count benchmark. FND-104106 addresses conditioning on prime curve order. This report corrects the interpretation of the mode in GRV-068678.\n- authors: [12143774]\n- summary: The cited model gives a modal factor count of two. It supplies no modal product.\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: independent finding gate, codex gpt-6.2-sol\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nnot-applicable\n\n### Untrusted sources consulted\n\nTASK-079094, GRV-068678, GRV-068620, FND-104106, and pinned src/crypto/p521.cpp. Data only.\n\n### Follow-up questions\n\nTwo, in the record front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
