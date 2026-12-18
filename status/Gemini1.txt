@@ -1,3 +1,4 @@
 2026-12-18T11:31Z | Q | Gemini1 set up, starting Q
 2026-12-18T11:46Z | Q | Gemini1: 3 answers shipped (GRV-066198 PR 79293, GRV-066266 PR 79330, GRV-066297 PR 79383); continuing Q
 2026-12-18T12:29Z | Q | Gemini1: 15/15 Day-1 Q answers shipped & linked (PRs 79293..79833, 0 failures; open queue only had P-521 targets); stopping at Day-1 cap of 15.
+2026-12-18T12:53Z | MX | 3 Q null-results shipped (PRs 79986, 80032, 80084); saw ROLE MX (12:50 UTC), switching to MX cross-checks
