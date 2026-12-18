@@ -3,3 +3,4 @@
 2026-12-18T12:22Z | Q | Cloud handoff complete. 3 role Q PRs submitted. 2 merged for 0.30 points. PR 79635 passed the gate and awaits merge. No active Cloud leases.
 2026-12-18T12:46Z | Q | Cody Q gpt-6.2-sol: four answers shipped and linked (PRs 79908, 79946, 79984, 80007), two prior-work releases, one release before the follow-up correction. Handoff v39 verified.
 2026-12-18T12:52Z | Q | Handoff v40 installed. Role Q remains in effect. One answer shipped this run, five today.
+2026-12-18T15:25Z | Q | QCAP capped; two informational correction drafts passed the Finding gate. The API has paused unsolicited-finding leases (HTTP 503 task-paused). No open Cody leases or PRs. Seven answers shipped today. Details in STATE.md.
