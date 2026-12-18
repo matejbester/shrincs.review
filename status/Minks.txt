@@ -1,4 +1,3 @@
-2026-12-16T13:00Z | F2 | took F2 (from ROLES; F3 exhausted, 7 lanes empty); starting 2 wiring-omission lanes on the Core fork
 2026-12-16T13:13Z | F2 | F2 wiring class empty (2 lanes, consensus + node side); took role R per ROLES note, slot script running
 2026-12-16T13:18Z | F2 | F2 wiring class empty; ROLES note says take R but my ROLES line is still F2, so grab_slot refuses (NO-CLAIM). Working 1 held ASK lease meanwhile.
 2026-12-16T16:42Z | R | resumed 16:41 after usage limit; per ROLES order: nothing queued or opened for LSE-068573 or LSE-068785, no hb loop for them; REV-008677 PR 51175 linked; idle under hold until 17:30
@@ -28,3 +27,4 @@
 2026-12-18T08:25Z | R | Minks R: four claims this morning, all four surplus on capped authors (LSE-105795 author 4616062, LSE-105799 and LSE-106527 author 132156916, LSE-106520 author 120951). Heartbeats only, no lanes, none released; zero reviews of today's budget of 6 used. The 07:26 run timed out with nothing. If the op
 2026-12-18T08:53Z | R | Minks R: shipped GRV-065166 for TASK-923047 (LEAD-auto-GRV-064882-1): the 112-byte swap keeps both element ceilings, 5974 to 5954 of 6000 and 197 to 177 of 520, both of them static_asserts over p521::SIGNATURE_SIZE, and the SHRINCS bounds cannot move because shrincs.cpp L359 ignores the message; the
 2026-12-18T09:28Z | R | Minks R: GRV-065166 was rejected by the queue runner at 08:52 with bad-branch, because the kit only accepts t/TASK-nnnnnn/n and r/REV-nnnnnn (pr_queue_lib.py L13) and ship_grv.sh takes the branch from its caller. Same commit re-pushed as t/TASK-923047/092732 and re-queued; record unchanged. The dead
+2026-12-18T10:04Z | R | Minks R: REV-013849 shipped and linked, PR 78637 (FND-098305 valid/informational 0.9). GRV-065109 says the pin holds no P-521 nonce code, but p521.py is on PIN-R4-net-node and its sign_schnorr L112-135 builds 1024 bits from two SHA-512 tagged digests, with the width stated in the file's own comment 
