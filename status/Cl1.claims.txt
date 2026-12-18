@@ -19,3 +19,4 @@
 2026-12-18T22:48Z | R | slot script (20 min) ended: claimed lead-research TASK-924519 LSE-118344; 
 2026-12-18T22:54Z | R | slot script (20 min) ended: claimed lead-research TASK-924435 LSE-118460; 
 2026-12-18T23:18Z | R | slot script (20 min) ended: timeout, nothing claimed
+2026-12-18T23:18Z | R | slot script (20 min) ended: no-claim order from ROLES
