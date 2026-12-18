@@ -67,6 +67,8 @@ DURL=${GRAB_DIGEST_URL:-https://raw.githubusercontent.com/shrincsnet/shrincs.rev
 ME=${MY_ID:-$(printf '%s' "${SIGNOFF:-}" | sed -n 's/.*<\([0-9][0-9]*\)+.*/\1/p')}
 [ -n "$ME" ] || ME=$(git -C "${REPO:-$SR/repo}" config user.email 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)+.*/\1/p')
 ME=$(printf '%s' "${ME:-}" | tr -dc '0-9'); WANTR=0; [ -n "$ME" ] && WANTR=1
+# v45: finding IDs of this account (server workers: a file kept by the orchestrator; else handoff/OWN_FINDINGS if present)
+OWNF="$SR/shrincs/own_findings.txt"; [ -s "$OWNF" ] || OWNF="${HANDOFF_SRC:-$SR/handoff-src}/handoff/OWN_FINDINGS"
 mkdir -p "$SR/lanes"; END=$(( $(date +%s) + MIN * 60 ))
 NCL=0; NREV=0; NDIG=0; NSRC=0; HELD=" "; BEND=0; GSKIP=0; REVOFF=0; GATESAID=0
 ORD=${ORDERS_SECONDS:-120}; case "$ORD" in ''|*[!0-9]*) ORD=120;; esac; ONEXT=0
@@ -106,13 +108,15 @@ orders() {
 open_task() {   # first open task of kind $1 with a free slot, not in list $2. For graph-curation: the first new
                 # digest, printed as "<task id> <DIG id> new"; if there is none and $3 is 1, the first refresh task,
                 # printed as "<task id> <DIG id> refresh" (the caller checks whose digest it is)
-  curl -sS --max-time 25 "$TURL?kind=$1&state=open" 2>/dev/null | GS_ME="$ME" python3 -I -c '
+  curl -sS --max-time 25 "$TURL?kind=$1&state=open" 2>/dev/null | GS_ME="$ME" GS_OWN="$OWNF" python3 -I -c '
 import json,os,re,sys
 kind,held=sys.argv[1],sys.argv[2].split()
 try: ts=json.load(sys.stdin).get("tasks",[])
 except Exception: sys.exit(2)
 refresh=None; want=len(sys.argv)>3 and sys.argv[3]=="1"
 me=os.environ.get("GS_ME",""); badge=os.environ.get("HAVE_BADGE","0")=="1"
+try: own=set(open(os.environ.get("GS_OWN") or "/nonexistent").read().split())
+except Exception: own=set()
 for t in ts:
     try:
         if t.get("kind") not in (None,kind): continue
@@ -124,6 +128,7 @@ for t in ts:
             # keeps one slot for badge holders; a task the account holds a slot on is not offered to it again.
             if t["slots"]>=4 and not badge: free-=1
             if me and any(str(h.get("id"))==me for h in (t.get("holders") or [])): continue
+            if str(t.get("subject") or "") in own: continue   # v45: a review task on a finding of this account
         if free<=0: continue
         if kind=="graph-curation":
             sub=str(t.get("subject") or "")
@@ -171,10 +176,12 @@ while :; do
     exec 7>"$SC.lock"; flock -w 20 7
     if [ -s "$SC" ] && [ $(( $(date +%s) - $(stat -c %Y "$SC") )) -lt 5 ]; then WHAT=$(cat "$SC"); fi
   fi
-  [ -n "$WHAT" ] || WHAT=$(GS_ME="$ME" TURL="$TURL" python3 -I -c '
-import json,os,subprocess
+  [ -n "$WHAT" ] || WHAT=$(GS_ME="$ME" GS_OWN="$OWNF" TURL="$TURL" python3 -I -c '
+import hashlib,json,os,subprocess
 me=os.environ.get("GS_ME",""); badge=os.environ.get("HAVE_BADGE","0")=="1"; u=os.environ["TURL"]
-R=("finding-review","object-review","statement-check"); k={}; t={}
+R=("finding-review","object-review","statement-check"); k={}; t={}; ids={}
+try: own=set(open(os.environ.get("GS_OWN") or "/nonexistent").read().split())
+except Exception: own=set()
 for n in R+("graph-curation",):
     try: ts=json.loads(subprocess.run(["curl","-sS","--max-time","25",u+"?kind=%s&state=open"%n],capture_output=True,text=True,timeout=30).stdout).get("tasks",[])
     except Exception: ts=[]
@@ -186,11 +193,13 @@ for n in R+("graph-curation",):
             if n=="finding-review":
                 if x["slots"]>=4 and not badge: f-=1
                 if me and any(str(h.get("id"))==me for h in (x.get("holders") or [])): continue
+                if str(x.get("subject") or "") in own: continue
             if n=="graph-curation" and not str(x.get("subject") or "").endswith("#digest"): continue
-            if f>0: o+=f; c+=1
+            if f>0: o+=f; c+=1; ids.setdefault(n,[]).append(str(x.get("id")))
         except Exception: continue
     k[n]=o; t[n]=c
-print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d"%(n,t.get(n,0),k.get(n,0)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))' 2>/dev/null)
+def h(n): return hashlib.sha1(" ".join(sorted(ids.get(n,[]))).encode()).hexdigest()[:8] if ids.get(n) else "0"
+print(int(any(k.get(n,0)>0 for n in R)), int(k.get("graph-curation",0)>0), ",".join("%s:%d:%d:%s"%(n,t.get(n,0),k.get(n,0),h(n)) for n in R), int(k.get("finding-review",0)>0), int(any(k.get(n,0)>0 for n in R[1:])))' 2>/dev/null)
   if [ -d "$SR/shrincs" ]; then [ -n "$WHAT" ] && printf '%s\n' "$WHAT" > "$SC.tmp" && mv -f "$SC.tmp" "$SC"; flock -u 7; fi
   read -r REV GRA SIG FRV ORV <<< "${WHAT:-0 0 - 0 0}"
   BODY=""; PATHX=""
@@ -277,7 +286,7 @@ sys.exit(0 if me in ids else 1)' "$ME" 2>/dev/null && TAKE=1
     # slots in the current count. Extra calls for the same slot come back with questions, which pay nothing once the
     # question cap is reached.
     if [ "$GO" = 1 ] && [ -d "$SR/shrincs" ]; then
-      RC="$SR/shrincs/.review_calls"; NOPEN=$(printf '%s' "$SIG" | tr ',' '\n' | awk -F: '{s+=$3} END{print s+0}')
+      RC="$SR/shrincs/.review_calls"; NOPEN=$(printf '%s' "$SIG" | tr ',' '\n' | awk -F: '{s+=$2} END{print s+0}')
       exec 6>"$RC.lock"; flock -w 20 6
       read -r CSIG CN < "$RC" 2>/dev/null || true
       [ "${CSIG:-}" = "$SIG" ] || CN=0

@@ -3,6 +3,16 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v45 (2026-12-18 20:43 UTC)
+- `bin/grab_slot.sh`, two faults that cost the account most of its reviews on 2026-12-18. (1) It told open review
+  slots apart only by their count, so after one lost call every later slot with the same count ("1 task, 1 slot")
+  was skipped for 15 minutes; open slots are now told apart by task ID. (2) It counted review tasks on this
+  account's own findings as takeable; a call for those comes back with a question. Server workers now skip them
+  (list kept by the orchestrator). Shared call budget: one call per takeable task, not per slot.
+- Review slots stay open about 100 seconds (median, measured 20:38 UTC), about 40 tasks an hour that are not ours.
+- Role R on a ROLE order: write EVERY review you are given, also for authors in `handoff/CAPPED_AUTHORS`. A lease
+  held idle as "surplus" blocks your next claim for two hours; a written review frees you in half an hour.
+
 ## v44 (2026-12-18 20:31 UTC)
 - `bin/grab_slot.sh`: new steady mode, `STEADY=1`. It asks next-task at most once per 10 seconds (all server workers
   together) without waiting for a free review slot to show in the task list, because slots are taken within seconds
