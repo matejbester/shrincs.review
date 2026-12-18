@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923805/114982/FND-105213",
+ "title": "FND-105213 discrepancy: ECPP j=1728 over F_n has four twist orders",
+ "body": "## Record\n\n```\ntask: TASK-923805\nlease: LSE-114982\nfinding: FND-105213\nreview: none\nsubject: GRV-070124\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923805` work packet and `MIS-002219` proposal (enveloped data)\n- `tasks/TASK-078365.md` and `graveyard/GRV-070124.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-105213` confirming `MIS-002219` on `GRV-070124`. Two independent stdlib `python3 -I` verifications from pinned `src/crypto/p521.cpp:94-112` confirm `n = CURVE_N == 1 mod 8`, `gcd(4, n - 1) = 4`, exact Cornacchia decomposition `n = w^2 + v^2`, and direct scalar multiplication on `y^2 = x^3 + c*x` over `F_n` (`c = 1, 3, 9, 27`) uniquely realizing all four distinct ECPP candidate orders `n + 1 +- 2w, n + 1 +- 2v` (cross-checked by exhaustive point counts across all 44 primes `< 200`). `GRV-070124` evaluated `j = 1728` over P-521's base field `F_p` (`p == 3 mod 4`) instead of the ECPP modulus `F_n`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
