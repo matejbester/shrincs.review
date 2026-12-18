@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923508/112861/FND-103451",
+ "title": "FND-103451 discrepancy: Redefines low-k, false field-automorphism & twist",
+ "body": "## Record\n\n```\ntask: TASK-923508\nlease: LSE-112861\nfinding: FND-103451\nreview: none\nsubject: GRV-068568\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923508`, `GRV-068568`, `TASK-075988`, `FND-079577`\n- `PIN-R4-net-node` `doc/p2mr-pqc.md` lines 167-178 (blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`) and `src/crypto/p521.cpp` lines 94-112 (blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`) at commit `d8b78453361927175ce9c3c4465bd9294659f26a`\n\n## Summary\n\nDiscrepancy finding `FND-103451` (`informational`) confirming `MIS-002167` on `GRV-068568` under `TASK-923508` (`LSE-112861`). Two independent stdlib-Python computations show `GRV-068568` replaces `TASK-075988`'s embedding-degree `low-k` (`ord_n(p) <= 10^6`) with small parameter values/Hamming weight, falsely calls `b -> -b` a field automorphism, and ignores quadratic twist pairing (`n_twist = 2p + 2 - n`). Negation preserves neither small values/HW nor low-`k` curves, and pairing `E_{+b}` and `E_{-b}` per seed yields hit probability `2*rho - P(both)` (exact `2.0x` on exhaustive Mersenne censuses `p = 127` and `p = 8191`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
