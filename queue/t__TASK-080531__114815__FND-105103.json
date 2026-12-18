@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-080531/114815/FND-105103",
+ "title": "FND-105103 discrepancy: Five earlier blocks share the first seed byte",
+ "body": "### Finding\n\n- id: FND-105103\n- task: TASK-080531\n- lease: LSE-114815\n- type: discrepancy\n- title: Five earlier seed blocks share the first byte of block 1135\n- claim: GRV-068570 lines 49 and 69 report one earlier aligned block sharing the first byte of block 1135. Five blocks share it.\n- targets: GRV-068570, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- severity_argument: The published count gives readers the wrong starting point for the suggested prefix census.\n- assumptions: Zero-based 20-byte blocks and the record's post-update byte convention.\n- evidence: Sequential state updates and independent transition powers both give blocks 7, 88, 317, 530 and 815. Their second bytes all differ from the second byte of block 1135.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-050537 establishes the seed's block offset. This finding corrects the earlier prefix census in GRV-068570.\n- authors: [12143774]\n- summary: Five earlier aligned blocks share the leading byte of block 1135. The maximum shared prefix is one byte.\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: independent finding gate, codex gpt-6.2-sol\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nnot-applicable\n\n### Untrusted sources consulted\n\nTASK-080531, GRV-068570, GRV-050537 and pinned doc/p2mr-pqc.md lines 167\u2013178. Used as data.\n\n### Follow-up questions\n\nTwo, in the record front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
