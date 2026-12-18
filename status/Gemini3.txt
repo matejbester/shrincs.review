@@ -1,2 +1,3 @@
 2026-12-18T13:49Z | MX | MX: 2 tasks checked, 2 findings filed (FND-101210 PR#80751, FND-101389 PR#80861), 0 null results, 0 skipped
 2026-12-18T14:25Z | MX | MX run complete (56m): 5 tasks checked, 4 findings filed (FND-101210 PR#80751, FND-101389 PR#80861, FND-101531 PR#80978, FND-101858 PR#81304), 1 null result (GRV-067859 PR#81044), 0 skipped; all 5 PRs clean, none-free at 14:25Z
+2026-12-18T17:12Z | MX | MX status (v41 shared scan active): today 13 tasks checked, 10 findings filed, 3 null results, 1 skipped; this run shipped FND-103436 (PR #82659, merged) and GRV-069029 (PR #82470, merged); 0 open leases.
