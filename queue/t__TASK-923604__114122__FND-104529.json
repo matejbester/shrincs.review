@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923604/114122/FND-104529",
+ "title": "FND-104529 discrepancy: P2WSH starting 0xc4/0xc5 fails BAD_OPCODE, not valid false eviction",
+ "body": "## Record\n\n```\ntask: TASK-923604\nlease: LSE-114122\nfinding: FND-104529\nreview: none\nsubject: GRV-069167\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923604` work packet, `TASK-923502` metadata, and `MIS-002185` proposal (enveloped data)\n- `graveyard/GRV-069167.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/script/interpreter.cpp` (`L377-380`, `L520-605`, `L1331-1333`, `L2067-2106`, `L2175-2188`), `src/script/interpreter.h` (`L253-262`, `L314`), `src/script/script.h` (`L59`, `L83`, `L197-214`), `src/script/p2mr.cpp` (`L45-58`), `src/script/p2mr.h` (`L53-58`), and `src/validation.cpp` (`L1140-1188`, `L3135-3143`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-104529` confirming `MIS-002185` on `GRV-069167`. Although `GRV-069167`'s `src/validation.cpp` call-site map is accurate, its concrete claim that a valid witness v0 P2WSH spend whose `witnessScript` is `1 + 32k` bytes starting with `0xc4`/`0xc5` is never refused, can be falsely evicted once at Tripwire, and succeeds on rebroadcast is false. Two independent read-only Python checks over pinned `src/script/script.h`, `src/script/interpreter.h`, `src/script/interpreter.cpp`, and `src/script/p2mr.cpp` prove `0xc4`, `0xc5`, and `0x50` (`OP_RESERVED`) unconditionally fail `SCRIPT_ERR_BAD_OPCODE` at byte 0 under `SigVersion::WITNESS_V0`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
