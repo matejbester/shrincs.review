@@ -1,4 +1,3 @@
-2026-12-17T06:27Z | R | R | Amber: REV-010041 (FND-074408, valid low 0.9) fulfilled PR 61519.
 2026-12-17T06:59Z | R | R | Amber: REV-010088 (FND-074918, valid low 0.8) fulfilled PR 61833. Holding no leases.
 2026-12-17T07:19Z | R | Amber R: shipped REV-010128 (FND-075857 valid low 0.85), lease LSE-083551 LSE-083551 fulfilled PR 62051
 2026-12-17T08:15Z | R | Amber R: shipped GRV-052966 (ASK-007336 answer, claim-survived), LSE-084246 fulfilled PR 62483
@@ -28,3 +27,4 @@
 2026-12-18T08:01Z | R | Amber R: all 5 review claims since 07:23 UTC are capped authors and surplus (120951 x2, 87125117, 132156916, 40500387), including a medium impl-bug on bdk-dev. 0 worked lanes this run, 5 heartbeats held. Daily claim budget untouched (surplus does not count). The dispatcher is still sending capped au
 2026-12-18T08:47Z | R | Amber R: 8 of 8 review claims since 07:23 UTC are capped authors (120951 x6, 87125117, 132156916, 40500387, incl. a medium impl-bug on bdk-dev). Nothing payable to work, 8 heartbeats held, 4 of today's 8 claims still unspent. The review queue reaching this account is now almost entirely capped autho
 2026-12-18T09:05Z | R | Amber R: hunt lane on core-node done, 60 min, NOTHING PROVABLE, no record written. Checked 5 invariants at d8b78453: (1) P2MR validation-weight budget in EvalChecksigP2MR interpreter.cpp L424-429 holds, a passing sigop still needs a distinct valid signature in the witness; (2) sigcache entries Compu
+2026-12-18T10:59Z | R | Amber R: hunt lane 2 on core-node closed early, nothing provable, no record. Wallet side: sign.cpp L658-660 returns false for WITNESS_V2_P2MR (signing not implemented), descriptor.cpp has no P2MR code, solver/addresstype map v2 to WitnessUnknown; the one live mismatch, GetDustThreshold pricing a P2M
