@@ -1,2 +1,3 @@
 2026-12-18T17:30Z | R | Ag1 run 1 17:30Z: handoff v42 read (grab_slot counts slots via GET /tasks); role R, grab_slot running MAX_REVIEWS=2.
 2026-12-18T18:10Z | R | Ag1 18:11Z: handoff v43 read (grabbers sharing tokens cap review calls at open slots); 2 grabs timed out, nothing claimed yet.
+2026-12-18T18:44Z | R | Ag1 run 1 done 18:45Z: 4 grabs timed out, 0 claims, no leases held.
