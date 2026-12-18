@@ -55,6 +55,8 @@ evidence_receipts:
     result: "contradicts"
     limitations: "Exact integer arithmetic on the printed values, by base conversion and independently by iterating the record's stated recurrence. The record's lattice enumeration behind the 25 masks is not re-run."
 links:
+  - type: "about"
+    target: "SPC-nist-sp800-186-p521"
   - type: "cites"
     target: "GRV-058882"
   - type: "cites"
@@ -182,3 +184,11 @@ does not dispute either printed byte stream, both of which are correct. The reco
 they rest on the enumeration, and the explicit pair only illustrates them. The first follow-up asks the question
 this example raises, how many of the 25 masks are realised by an actual state pair. No pinned constant, verifier
 path or consensus rule depends on the line, and the record's pin block names the project's own node pin only.
+
+### Method
+
+Read the record under check as data. All arithmetic is own `python3 -I`, standard library only; no repository or contributor code was executed.
+
+Subagent: claude-sonnet-5-5 (tool claude-code, role refutation lane) ran in a separate session in the filing run, before filing. It was given the text of the record under correction, not this draft, and asked to refute the correction with its own standard-library Python. It reported that it converted both printed hex states, regenerated the three top-byte streams from the record's own recurrence, recomputed the centered differences for k = 0..5 and tried the stepped state, the scrambled state, an off-by-one step index and the other 24 sign-pair masks as readings; none gives the printed decimal, the record's conclusions are unaffected, and nothing is above informational.
+
+I compared each report with my own computation above, and agreed. No claim in this record rests on a subagent's report alone.
