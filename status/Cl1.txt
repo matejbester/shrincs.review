@@ -1,3 +1,4 @@
 2026-12-18T17:37Z | R | Cl1 run 1 started 17:36 UTC, handoff v43 read (grab_slot now shares review calls across server workers); role R, grabbing reviews
 2026-12-18T18:50Z | R | Cl1 run 1 end 18:52 UTC: 1 claim (TASK-923576, surplus: capped author, held with hb.sh), then 4 grab timeouts; shipped 0. hb.sh stopped on HTTP 503, restarted; see STATE.md
 2026-12-18T20:06Z | R | Cl1 run 2 (18:52-20:07 UTC): released surplus LSE-113842 as already-reported (platform flagged task-already-answered); 4 grab rounds, no review slot won; holding no lease.
+2026-12-18T21:20Z | R | Cl1 run 3 (20:07-21:21 UTC, v45): side-work code questions answered (no defect, details in local STATE.md). 1 question came back from a review call: GRV-071308 null result, PR 85659, linked, fulfilled; question cap was 'capped' but I have no subagents, so it ran on my session model claude-opus-5-5. 
