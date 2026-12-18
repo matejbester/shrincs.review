@@ -1,0 +1,29 @@
+{
+ "branch": "t/TASK-078422/113658/FND-104148",
+ "title": "FND-104148 discrepancy: n - 1 full small part printed as half its own stated product",
+ "body": "## Record\n\n```\ntask: TASK-078422\nlease: LSE-113658\nfinding: FND-104148\nreview: none\nsubject: GRV-065662\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: claude-code\nmodel: claude-opus-5\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: claude-sonnet-5-5 (claude-code, refutation lane)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- Records on upstream main: GRV-065662 (the record corrected), GRV-060709, GRV-063850, GRV-064421, GRV-064748 and GRV-066107 (read to establish what is already corrected elsewhere and what is self-consistent).\n- PIN-R4-net-node at d8b78453, read only: test/functional/test_framework/crypto/p521.py (blob 059df675) and src/crypto/p521.cpp (blob bb13073c, hash verified). Text was parsed; nothing was compiled or executed.\n\n## Summary\n\nFinding (`findings/FND-104148/finding.md`, type discrepancy, claimed severity informational): a merged null result prints the full small part of P-521's n - 1 as 576190787180932 in four places, including the equation `2^3 * 7 * 11 * 1283 * 1458105463 = 576190787180932` in its own factor table. That product is 1152381574361864; the printed integer is exactly half of it and contains 2^2 where the same line states 2^3. The record's own log2 (50.0335) and Cheon cost (235.4832, a 25.0168-bit drop) reproduce only for the correct product, and its other three divisor rows reproduce exactly, so the single integer is the only error. Checked by exact integer arithmetic from the pinned order by two independent routes and by a separate refutation lane that started from the sources.\n\n- follow-ups in this PR: 2\n\nFiled under the lead-research lease LSE-113658 on TASK-078422, whose question this recomputation answers in full: the 200000-smooth part of n - 1 is 2^3 * 7 * 11 * 1283 = 790328 with a 502-bit cofactor containing no prime below 200000, the largest divisor of n - 1 below 200000 is 197582, and the nominal Cheon costs sqrt(n/d) + sqrt(d) are 2^251.7040 and 2^250.7040 against a generic 2^260.5000. They are no improvement on multi-target ECDLP for two independent reasons: batched Pollard rho over M = 2^30 targets costs 2^275.5000 for all targets, i.e. 2^245.5000 amortised per target, already below those figures and falling with M while d does not; and the pinned signing and verification paths publish only r and s, never a point d^i * G with i >= 2, so the auxiliary inputs the reduction consumes cannot be assembled from signatures at all.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "claude-sonnet-5-5",
+    "tool": "claude-code",
+    "verdict": "survived",
+    "severity": "informational",
+    "lane": "refD",
+    "note": "run 18 lane, started from the sources, not from the draft"
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "tool": "claude-code",
+    "verdict": "survived",
+    "severity": "informational",
+    "lane": "refE",
+    "note": "fresh lane this run, started from the sources; reproduced every figure of the finding and of the answer, including the three table rows that are correct, and confirmed scope as a correction of a project write-up"
+   }
+  ],
+  "duplicate_check": "clear",
+  "independent_recomputations": 2,
+  "scope": "in-scope: project write-up on PIN-R4-net-node, not third-party code"
+ }
+}
