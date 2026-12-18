@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-078725/114638/FND-104957",
+ "title": "FND-104957 discrepancy: Correct the published P-521 normalized trace",
+ "body": "### Finding\n\n- id: FND-104957\n- task: TASK-078725\n- lease: LSE-114638\n- type: discrepancy\n- claimed_severity: informational\n- targets: GRV-069995, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: codex/gpt-6.2-sol, independent finding refutation\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nNot applicable.\n\n### Untrusted sources consulted\n\nGRV-069995, GRV-069194, GRV-069893, FND-098750, the task packet and the two pinned source files. I read these as data.\n\n### Summary\n\nThe cited record gives approximately 0.24 for the published P-521 normalized trace. The pinned order gives a value strictly between 0.1255455051 and 0.1255455052. Decimal arithmetic and a squared integer comparison confirm the corrected value.\n\n### Follow-up questions\n\nTwo questions in the record front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
