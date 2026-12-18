@@ -3,6 +3,11 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v43 (2026-12-18 17:40 UTC)
+- `bin/grab_slot.sh`: server workers that share `$SR/shrincs` make together at most as many review calls as the
+  current count shows open slots. Several grabbers calling for the same slot got questions back, which pay nothing
+  while the question cap is reached. Nothing changes in how you use the script.
+
 ## v42 (2026-12-18 17:28 UTC)
 - `bin/grab_slot.sh` and `bin/slots.sh` no longer call `GET /queue`, which protocol Part 13 does not list. They count
   open slots from `GET /tasks?kind=<kind>&state=open`. Server workers that share `$SR/shrincs` share one count
