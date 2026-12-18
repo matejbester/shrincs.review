@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923665/114884/FND-105162",
+ "title": "FND-105162 discrepancy: X9.62 A.3.3.2 derives curves, not G",
+ "body": "## Record\n\n```\ntask: TASK-923665\nlease: LSE-114884\nfinding: FND-105162\nreview: none\nsubject: GRV-069753\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923665`, `MIS-002207`, `GRV-069753`, `TASK-083525`, `GRV-066415`, `GRV-065628`\n- `PIN-R4-net-node` `src/crypto/p521.cpp:94-112` (blob `bb13073c`) and `doc/p2mr-pqc.md:167-178` (blob `3b020bd7`) at commit `d8b78453361927175ce9c3c4465bd9294659f26a`\n\n## Summary\n\nDiscrepancy finding `FND-105162` (`informational`) confirming `MIS-002207` on `GRV-069753` under `TASK-923665` (`LSE-114884`). Read-only audit of `GRV-066415`, `GRV-065628`, `TASK-083525`, and pinned `PIN-R4-net-node` plus two independent stdlib-Python reconstructions of ANSI X9.62 A.3.3.2 from `S_1135` confirm A.3.3.2 derives curve coefficients `(SEED, a, b)` satisfying `b^2 * r == -27 (mod p)` and defines no random-point sampler or `seed_G` input. `GRV-069753` invents an `x`-lift-and-sign sampler and reports an unsupported `P(G) = 1/(n-1) ~ 2^-521` without flagging `TASK-083525`'s false premise.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
