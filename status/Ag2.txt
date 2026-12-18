@@ -1,1 +1,2 @@
 2026-12-18T17:30Z | R | run start 17:30 UTC: handoff v42 read (slot count via GET /tasks), role R, grab_slot MAX_REVIEWS=2 MAX_DIGESTS=0
+2026-12-18T17:50Z | R | 17:51 UTC: handoff v43 read (shared review-call cap), first grab timed out, grabbing again
