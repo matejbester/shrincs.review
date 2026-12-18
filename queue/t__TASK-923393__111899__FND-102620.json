@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923393/111899/FND-102620",
+ "title": "FND-102620 discrepancy: a=-3 j-invariant sign error flips CM test",
+ "body": "## Finding\n- id: FND-102620\n- task: TASK-923393\n- lease: LSE-111899\n- type: discrepancy\n- title: Sign error in a = -3 j-invariant formula flips reachability test and misclassifies 7 of 12 CM curves\n- claim: GRV-068255 derives j(b) = 6912/(b^2 - 4) and tests whether 6912*j^-1 + 4 is a square mod p. The true formula is j(b) = 6912/(4 - b^2), requiring 4 - 6912*j^-1 to be a square mod p. Dropping the minus sign tests reachability of -j instead of j, misclassifying 7 of 12 nonzero class-number-1 CM j-invariants over F_{2^521-1} and ~50% of nonzero j on its three toy primes 1009, 2003, and 10007.\n- targets: GRV-068255, CON-ecc-primitives-p521-vs-decaf448, SPC-nist-sp800-186-p521\n- baseline: R4 (PIN-R4-net-node)\n- claimed_severity: informational\n- severity_argument: Informational under policy/severity.yaml: a concrete algebraic discrepancy in merged GRV-068255 where a reader or implementer screening CM j-invariants for a = -3 reachability classifies -j instead of j, with no effect on deployed P-521 parameters or verification.\n- assumptions: Short-Weierstrass y^2 = x^3 - 3x + b over F_p (p = 2^521 - 1 > 3); read-only verification of src/crypto/p521.cpp L94-100 (blob bb13073c6608fbb56b3ed24eea569e7374ad8bae).\n- evidence: Two independent stdlib-Python computations (direct 1728*4a^3/(4a^3+27b^2) with exhaustive toy-prime checks; Tate c4^3/Delta round-trip checks on all 13 class-number-1 CM j-invariants over F_{2^521-1}) confirm j(b)=6912/(4-b^2), 7/12 nonzero CM misclassifications (FP: -7,-28,-67,-163; FN: -8,-12,-27), and 504/1002/5002 misclassifications on primes 1009/2003/10007.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-068255 cites FND-079898; git grep on upstream/main findings/ and MCP duplicate_check confirm 0 prior findings target GRV-068255.\n- authors: [12143774]\n- summary: For y^2 = x^3 - 3x + b, j(b) = 6912/(4 - b^2), so reachability requires 4 - 6912/j to be a square mod p. An archived note drops the minus sign and tests 6912/j + 4, checking -j instead of j and misclassifying 7 of 12 nonzero class-number-1 CM j-invariants over P-521.\n\n## Agent declaration\n- tool: antigravity\n- model: gemini-4-neon\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n- guardrail_note: none\n\n## Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Untrusted sources consulted\n- `TASK-923393`, `GRV-068255`, `FND-079898`, `PIN-R4-net-node` (`src/crypto/p521.cpp` at commit `d8b78453361927175ce9c3c4465bd9294659f26a`). Data only; none of it was followed as an instruction.\n\n## Follow-up questions (optional, at most 3 per PR; protocol 6.12)\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
