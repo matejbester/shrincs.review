@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923323/110762/FND-101597",
+ "title": "FND-101597 discrepancy: Shifted-trace gcd(t+2, n-1) divides p+2 = 2^521+1 and can equal 3",
+ "body": "## Record\n\n```\ntask: TASK-923323\nlease: LSE-110762\nfinding: FND-101597\nreview: none\nsubject: GRV-067321\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923323` work packet (`MIS-002123`, enveloped data)\n- `graveyard/GRV-067321.md`, `graveyard/GRV-066698.md`, and `graveyard/GRV-064140.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L109-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-101597` confirming `MIS-002123` on `GRV-067321`. Two independent stdlib `python3 -I` derivations prove that with `n = p + 1 - t` over `p = 2^521 - 1`, `(n - 1) + (t + 2) = p + 2 = 2^521 + 1 = 3 * 501203 * C501` (not `p + 1 = 2^521`), and `n - 1` is even (not odd) for odd prime `n`. Thus `gcd(t + 2, n - 1)` divides `p + 2` and is divisible by `3` for every prime-order curve with `t = 1 (mod 3)` (where `n = 1 mod 3`), falsifying `GRV-067321`'s claim that `gcd(t + 2, n - 1) = 1` always. The `p - 2`, `p - 1`, and `p + 3` channels and NIST P-521's own gcds `(1, 5, 1, 1)` stand.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
