@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924976/117743/FND-107264",
+ "title": "FND-107264 discrepancy: P-521 Inverse is 524S+13M, not 520S+13M",
+ "body": "## Record\n\n```\ntask: TASK-924976\nlease: LSE-117743\nfinding: FND-107264\nreview: none\nsubject: GRV-070578\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924976` work packet (`MIS-002294`, enveloped data)\n- `tasks/TASK-079796.md`, `graveyard/GRV-070578.md`, `graveyard/GRV-047558.md`, `findings/FND-090052/finding.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp:212-253,279-316` (blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-107264` confirming `MIS-002294` on `GRV-070578`. Two independent stdlib `python3 -I` verifications (static call-site parser + symbolic-exponent and concrete mod-`(2^521 - 1)` instrumented tracer) against pinned `PIN-R4-net-node` `src/crypto/p521.cpp:279-316` confirm that pinned P-521 `Inverse` executes `524S + 13M` (`522S + 12M` in `Pow2_519m1` plus `2S + 1M` in `Inverse`), not the `520S + 13M` claimed in `GRV-070578`, due to 4 off-spine squarings in `x3` (`+1S`, L291) and `x7` (`+3S`, L293).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
