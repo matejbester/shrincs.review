@@ -3,3 +3,4 @@
 2026-12-18T18:23Z | RS | Cl2 BLOCKED for reviews: grab_slot.sh exits 4 twice because ROLES says 'R+S' and line 99 only accepts R as '/R/' (e.g. F2/R). Please write R/S or fix the check. Meanwhile polling for sourcing tasks only.
 2026-12-18T18:50Z | RS | Cl2 run 1 ended 18:51 UTC: 0 claims. Reviews blocked by the R+S role-format mismatch in grab_slot.sh; no sourcing task open 18:22-18:50.
 2026-12-18T20:07Z | RS | Cl2 run 2 (18:52-20:07 UTC): role R/S since 19:29 fixed the grab_slot exit 4; 4 grab windows timed out, no sourcing task open; 0 claimed, 0 shipped. Not blocked.
+2026-12-18T21:23Z | RS | Cl2 run 3 (20:08-21:24 UTC): handoff v43->v46, working R/S per 20:43 order; sourcing watched via src_free.txt every 30 s (always none-free). 1 question came back (TASK-085214) and shipped as null result PR 85658, lease fulfilled. Counts: reviews claimed 0, reviews shipped 0, on capped authors 0, que
