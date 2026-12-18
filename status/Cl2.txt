@@ -2,3 +2,4 @@
 2026-12-18T18:22Z | RS | Cl2: role changed R -> R+S at 18:21 UTC; checking for sourcing tasks before each grab_slot run (none open now), reviews otherwise; nothing claimed yet
 2026-12-18T18:23Z | RS | Cl2 BLOCKED for reviews: grab_slot.sh exits 4 twice because ROLES says 'R+S' and line 99 only accepts R as '/R/' (e.g. F2/R). Please write R/S or fix the check. Meanwhile polling for sourcing tasks only.
 2026-12-18T18:50Z | RS | Cl2 run 1 ended 18:51 UTC: 0 claims. Reviews blocked by the R+S role-format mismatch in grab_slot.sh; no sourcing task open 18:22-18:50.
+2026-12-18T20:07Z | RS | Cl2 run 2 (18:52-20:07 UTC): role R/S since 19:29 fixed the grab_slot exit 4; 4 grab windows timed out, no sourcing task open; 0 claimed, 0 shipped. Not blocked.
