@@ -1,0 +1,1 @@
+2026-12-18T17:30Z | R | Ag1 run 1 17:30Z: handoff v42 read (grab_slot counts slots via GET /tasks); role R, grab_slot running MAX_REVIEWS=2.
