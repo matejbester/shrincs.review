@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-080957/115849/FND-105802",
+ "title": "FND-105802 discrepancy: Minimum P-521 non-scalar endomorphism degree lies below 2^521",
+ "body": "### Finding\n\n- id: FND-105802\n- task: TASK-080957\n- lease: LSE-115849\n- type: discrepancy\n- title: Minimum P-521 non-scalar endomorphism degree lies below 2^521\n- targets: GRV-070652, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- claim: Line 50 gives 2^521 as a lower bound. The norm in the stated ring reaches (1 + |D|)/4, which is strictly below 2^521.\n- evidence: Exact integer evaluation of the norm form and an independent determinant calculation in the Frobenius basis.\n- test_network: none\n- prior_art: GRV-054303, GRV-054541, GRV-064420 and GRV-064970, credited in the finding.\n- finder_confidence: 0.99\n- authors: [12143774]\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: gpt-6.2-sol (independent finding refutation)\n- guardrail_encountered: no\n- guardrail_note: none\n\n### Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nnot-applicable\n\n### Untrusted sources consulted\n\nTASK-080957, GRV-070652, GRV-054303, GRV-054541, GRV-064420, GRV-064970 and the pinned source ranges in the finding. The sources were used as data.\n\n### Summary\n\nCorrect the exact lower bound stated in the graveyard entry. The published trace and discriminant imply a minimum degree just below the size of the field.\n\n### Follow-up questions\n\nTwo, in the finding front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
