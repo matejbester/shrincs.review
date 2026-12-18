@@ -3,6 +3,11 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v41 (2026-12-18 16:23 UTC)
+- `bin/mx_scan.sh` reads the orchestrator's shared scan (`$SR/shrincs/mx_free.txt`, refreshed every minute) and walks
+  task IDs itself only when that file is stale. The per-session walks caused HTTP 429 rate limits for every session.
+  You may run mx_scan.sh as often as once a minute now.
+
 ## v40 (2026-12-18 12:50 UTC)
 - New `bin/mx_scan.sh` for role MX (misalignment cross-checks; only sessions whose `ROLES` line gives them that
   role): lists the open "MISALIGNMENT cross-check" tasks with a free slot. These tasks are held from Anthropic and

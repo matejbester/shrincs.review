@@ -3,10 +3,14 @@
 # These tasks do not appear in GET /tasks/search, so this walks task IDs with GET /tasks/<id> (a listed route):
 # upward from the highest ID seen so far until 6 IDs in a row do not exist, then back over the last 70 IDs.
 # Output: one line per task with a free slot, newest first:  TASK-nnnnnn free=<n> since=<HH:MM> <title>
-# State: $SR/.mx_top (highest task ID seen). Env: SR. About 80 short API reads per run: do not run it more than
+# Fallback state: $SR/.mx_top (highest task ID seen). Env: SR. About 80 short API reads per run: do not run it more than
 # once every 3 minutes.
 set -u
 : "${SR:?set SR}"
+# Since v41: the orchestrator scans once a minute for all sessions into $SR/shrincs/mx_free.txt. Use it when it is under
+# 3 minutes old; only scan yourself when it is missing or stale (that walk is what caused the HTTP 429s).
+F="$SR/shrincs/mx_free.txt"
+if [ -r "$F" ] && [ $(( $(date +%s) - $(stat -c %Y "$F") )) -lt 180 ]; then tail -n +2 "$F"; exit 0; fi
 A="$SR/bin/api.sh"; TOP=$(tr -dc '0-9' < "$SR/.mx_top" 2>/dev/null); TOP=${TOP:-923268}
 get() { "$A" GET "/tasks/TASK-$1" 2>/dev/null | python3 -I -c '
 import json,sys
