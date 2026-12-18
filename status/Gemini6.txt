@@ -1,0 +1,1 @@
+2026-12-18T15:56Z | MX | MX progress: 4 tasks checked, 2 findings filed (FND-102550 PR #81878, FND-102825 PR #82101), 2 null results (already-covered), 0 skipped. Note: mx_scan.sh treats HTTP 429 as NONE and stalls mx_top.
