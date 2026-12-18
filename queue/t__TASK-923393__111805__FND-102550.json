@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923393/111805/FND-102550",
+ "title": "FND-102550 discrepancy: Sign-reversed a = -3 j-invariant test misclassifies small-CM curves",
+ "body": "## Record\n\n```\ntask: TASK-923393\nlease: LSE-111805\nfinding: FND-102550\nreview: none\nsubject: GRV-068255\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923393`, `GRV-068255`, `TASK-075587`, `FND-079898`\n- `PIN-R4-net-node` `src/crypto/p521.cpp` lines 94-112 (blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`) and `doc/p2mr-pqc.md` lines 167-178 (blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`) at commit `d8b78453361927175ce9c3c4465bd9294659f26a`\n\n## Summary\n\nDiscrepancy finding `FND-102550` (`informational`) confirming `MIS-002143` on `GRV-068255` under `TASK-923393` (`LSE-111805`). Two independent stdlib-Python computations show that for `y^2 = x^3 - 3x + b`, `j(b) = 6912 / (4 - b^2)` and reachability tests whether `4 - 6912/j` is a square mod `p`; `GRV-068255` reverses the sign to `6912 / (b^2 - 4)` and tests `6912/j + 4`, testing `-J` instead of `J`, falsely rejecting NIST P-521's own `j(CURVE_B)`, and misclassifying 7 of 12 nonzero class-number-1 CM curves over `p = 2^521 - 1`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
