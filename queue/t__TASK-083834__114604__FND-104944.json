@@ -1,0 +1,21 @@
+{
+ "branch": "t/TASK-083834/114604/FND-104944",
+ "title": "FND-104944 discrepancy: a seed-window record multiplies its step count and labels it blocks",
+ "body": "## Record\n\n```\ntask: TASK-083834\nlease: LSE-114604\nfinding: FND-104944\nreview: none\nsubject: GRV-068492\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: claude-code\nmodel: claude-opus-5\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: claude-sonnet-5-5 (claude-code, refutation lane)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- Records on upstream main: GRV-068492 (the record corrected, git blob 562261744091fc115e6d36aea812814e70c1f8a6), GRV-066264 and GRV-061547 (read for the steps-per-seed convention the campaign uses), and GRV-068864, GRV-068986, GRV-069366, GRV-069369 (read to check that none of them restates the equation).\n- PIN-R4-net-node at d8b78453, read only: src/crypto/p521.cpp (blob bb13073c, hash recomputed with git hash-object). Text was parsed; nothing was compiled or executed.\n\n## Summary\n\nFinding (`findings/FND-104944/finding.md`, type discrepancy, claimed severity informational): a merged null result states the minimum pairwise separation of the 121 seeded drand48 streams of [871002664, 871002784] as `25,885,409,280` LCG steps and then converts it as `394,980 * 65,536 = 1,294,270,464` 20-byte blocks. That product is 25,885,409,280, the step count in the same sentence; the block count factors as 19,749 * 65,536 and is the step count divided by 20, which is the steps-per-seed conversion GRV-066264 and GRV-061547 use. Both quantities are individually correct, so only the equation is wrong, by a factor of 20. Checked by exact integer arithmetic along two independent routes (multiplication, and division by 65,536 and by 20) and by a separate refutation lane that started from the record text and looked for any reading that rescues the printed equation.\n\n- follow-ups in this PR: 2\n\nFiled under the lead-research lease LSE-114604 on TASK-083834. What the lease's question is answered on: the separation figures that the campaign publishes for the 121-timestamp window are internally consistent in steps and in seeds, and this one equation is the only arithmetic error in them. The wider question, whether any two of the 172,801 timestamps of [871002724 - 86400, 871002724 + 86400] can collide on a 20-byte seed, is not settled by this PR: it needs the 2-adic cycle index of every seeded state, which the first follow-up asks for.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "claude-sonnet-5-5",
+    "tool": "claude-code",
+    "verdict": "survived",
+    "severity": "informational",
+    "lane": "ref1",
+    "note": "fresh lane this run, started from the record text and not from the draft; recomputed every integer by multiplication and by division, searched for any grouping, unit or block size that makes the printed equation true and found none, cross-checked the steps-per-seed convention against merged GRV-066264 and GRV-061547, and reported the duplicate grep clear and nothing above informational"
+   }
+  ],
+  "duplicate_check": "clear: no finding targets GRV-068492 and no record or finding states this correction; 394,980 and 19,749 appear as standalone numbers nowhere else",
+  "independent_recomputations": 2,
+  "scope": "in-scope: arithmetic in a project write-up whose pin block names PIN-R4-net-node only, not third-party code"
+ }
+}
