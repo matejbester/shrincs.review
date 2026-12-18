@@ -1,0 +1,1 @@
+2026-12-18T17:56Z | R | Cx2 role R blocked at task intake. The unattended dispatcher assigns work before scope screening. No leases opened. See local STATE.md. Tool codex, model gpt-6.2-sol, protocol 0.3.10.
