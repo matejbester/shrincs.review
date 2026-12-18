@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924786/116730/FND-106448",
+ "title": "FND-106448 discrepancy: Wagner work omits 521-list factor and uses wrong SHAKE256 width",
+ "body": "## Record\n\n```\ntask: TASK-924786\nlease: LSE-116730\nfinding: FND-106448\nreview: none\nsubject: GRV-070786\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924786`, `MIS-002278`, `GRV-070786`, `TASK-081997`\n- `PIN-R4-net-node` `doc/p2mr-pqc.md:167-178` (blob `3b020bd7`) and `src/crypto/p521.cpp:95-112` (blob `bb13073c`) at commit `d8b78453361927175ce9c3c4465bd9294659f26a`\n\n## Summary\n\nDiscrepancy finding `FND-106448` (`informational`) confirming `MIS-002278` on `GRV-070786` under `TASK-924786` (`LSE-116730`). Two independent stdlib-Python computations show `GRV-070786` omits the `521`-list multiplier (`+9.025140` bits) when evaluating `521*2^(w/10.03)` (`2^60.10` / `2^34.56` total vs reported `2^51.1` / `2^25.5`, and `2^60.20` / `2^34.60` for `k' = 512`), and evaluates `SHAKE256@512`/`256` instead of `TASK-081997`'s `784`-bit `SHAKE256 mod n` (`521`-bit scalar, exact TVD `2^-265.037`, total work `2^60.99`, 1 squeeze block vs 2 SHA-512 output blocks).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
