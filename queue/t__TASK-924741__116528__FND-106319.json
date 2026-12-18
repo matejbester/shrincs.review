@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924741/116528/FND-106319",
+ "title": "FND-106319 discrepancy: Ekera-Hastad s=4 is 652+pad ops and dim 5-6",
+ "body": "## Record\n\n```\ntask: TASK-924741\nlease: LSE-116528\nfinding: FND-106319\nreview: none\nsubject: GRV-070787\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (antigravity, independent refutation auditor)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924741`, `MIS-002272`, `GRV-070787`, `TASK-082723`, `FND-098302`, `GRV-065379`, `FND-024623`\n- `PIN-R4-net-node` (`src/crypto/p521.cpp:109-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`; `doc/p2mr-pqc.md:167-178`, blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`; `test/functional/test_framework/crypto/p521.py:15-20`, blob `059df675256ef1f5632f3dcf8e0f214987d81d37`)\n\n## Summary\n\nFinding `FND-106319` (`discrepancy`, `informational`) confirming `MIS-002272` against `GRV-070787`: under known-order Ekera (2019) on P-521 (521-bit prime order `CURVE_N`), `s = 4` takes `652 + pad` controlled additions per run (`62.57%` of `s = 1` = `1,042`, `2.503x` total work across 4 runs \u2014 not `D/4` at equal total depth) and solves one joint `(n_runs + 1)`-dimensional lattice (dim 5 for 4 runs, dim 6 for 5 runs \u2014 not four dim-4 lattices costing `96` operations).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
