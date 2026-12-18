@@ -1,1 +1,2 @@
 2026-12-18T08:55Z | F4 | Matej set up, starting F4
+2026-12-18T08:57Z | F4 | 2 hunt lanes running (net-wallet crates, net-miniscript change set). No open lead-research task targets either pin now, so a gated finding would have to wait for one. Not running grab_slot/slots.sh: GET /queue is not a protocol Part 13 route (operator rule). Usage percent not visible to this session
