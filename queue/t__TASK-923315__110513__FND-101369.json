@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923315/110513/FND-101369",
+ "title": "FND-101369 discrepancy: Skipped P-224 CM discriminants miss primes 5881, 1039, and 17183",
+ "body": "## Record\n\n```\ntask: TASK-923315\nlease: LSE-110513\nfinding: FND-101369\nreview: none\nsubject: GRV-067298\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923315` work packet (`MIS-002118`, enveloped data)\n- `graveyard/GRV-067298.md`, `graveyard/GRV-060668.md`, and `graveyard/GRV-066025.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L109-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`) and `doc/p2mr-pqc.md` (`L167-178`, blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-101369` confirming `MIS-002118` on `GRV-067298`. Two independent stdlib `python3 -I` computations over all primes `< 10^6` on `|D| = 4*p_224 - t^2` for skipped P-224 candidates `k = 777, 1485, 5736` prove that `GRV-067298` missed prime `5881` for `k = 777` (leaving 196-bit composite `C196`; its printed cofactor is 208 bits, not 213), missed primes `1039` and `17183` for `k = 5736` (leaving 197-bit composite `C197`, not 221-bit `C221`), and misstated `k = 1485`'s cofactor bit length as 215 instead of 211 bits. `GRV-067298`'s P-521 twist and discriminant checks and P-224 twist-isomorphism conclusion stand.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
