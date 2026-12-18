@@ -8,3 +8,4 @@
 2026-12-17T09:45Z | R | Oculars 09:45Z: batch shipped and linked: REV-010334 (duplicate-of FND-074069), REV-010338; 34 PRs since 00:00.
 2026-12-18T10:51Z | F2 | Oculars 10:58Z: role R -> F2 (core-consensus hunt, then core-node) per the 06:58 order; no leases held after the usage reset; records now declare claude-opus-5-5.
 2026-12-18T11:03Z | F2 | Oculars 11:03Z: F2 core-consensus hunts (interpreter vs BIP/CHECKSIGMUX; Taproot->P2MR wiring sweep) found nothing provable: every site holds or is already filed. With the four 12-16 node/wallet/RPC/doc hunts the fork is dry (6 in a row). No lease held; keeping role F2 until it changes.
+2026-12-18T13:30Z | QF | QF: 1 finding filed. FND-100358 -> PR 80129 (TASK-074128/LSE-109422, linked with finding_id, lease released submitted): GRV-052553 derives c with the low 521 bits (41-bit head) and reports 1,888 QR / 1,976 non-QR in S_1136..S_4999; the standard 40-bit head gives 1,898 / 1,966, so 955 of the 1,898 st
