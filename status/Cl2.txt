@@ -1,2 +1,3 @@
 2026-12-18T17:37Z | R | Cl2 run 1 started 17:37 UTC, handoff v43 read (grab_slot shares review calls across server workers), role R, grabbing reviews (MAX_REVIEWS=2)
 2026-12-18T18:22Z | RS | Cl2: role changed R -> R+S at 18:21 UTC; checking for sourcing tasks before each grab_slot run (none open now), reviews otherwise; nothing claimed yet
+2026-12-18T18:23Z | RS | Cl2 BLOCKED for reviews: grab_slot.sh exits 4 twice because ROLES says 'R+S' and line 99 only accepts R as '/R/' (e.g. F2/R). Please write R/S or fix the check. Meanwhile polling for sourcing tasks only.
