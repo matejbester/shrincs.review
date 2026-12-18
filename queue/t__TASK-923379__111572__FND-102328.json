@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923379/111572/FND-102328",
+ "title": "FND-102328 discrepancy: S_120..S_239 13-torsion census uses w=41 (57 seeds), not w=40 (64)",
+ "body": "## Record\n\n```\ntask: TASK-923379\nlease: LSE-111572\nfinding: FND-102328\nreview: none\nsubject: GRV-068101\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923379` work packet (`MIS-002135`, enveloped data)\n- `graveyard/GRV-068101.md`, `findings/FND-079566/finding.md`, and `graveyard/GRV-065449.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-102328` confirming `MIS-002135` on `GRV-068101`. Two independent stdlib `python3 -I` computations (degree-84 `psi_13(x)` gcd + direct `[13]P = O` point checks across all 64 normative `w = 40` seeds, cross-checked by binary jump-ahead LCG + Jacobi) prove `GRV-068101`'s 57-seed `S_120..S_239` 13-torsion census uses the non-normative 41-bit head `w = 41`. Under normative `w = 40` (64 valid seeds, 128 curves), `S_145`, `S_174`, and `S_143` are Euler-invalid, `S_190`, `S_196`, and `S_198` lose 13-torsion, and `S_173` (plus `S_153, S_177, S_210, S_231`) are omitted; the true principal-sqrt census is 5 `E(-b_k)` (`S_129, S_173, S_184, S_185, S_197`) and 7 `E(+b_k)` (`S_153, S_171, S_177, S_183, S_191, S_210, S_231`), or 6 and 6 under `min(b, p-b)`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
