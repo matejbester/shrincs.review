@@ -1,0 +1,1 @@
+2026-12-18T18:47Z | MX | MX progress: 2 tasks checked, 2 findings filed (FND-105029 PR#84091, FND-105182 PR#84216), 0 null results, 9 skipped (already had findings or held by sibling).
