@@ -1,1 +1,2 @@
 2026-12-18T18:50Z | MX | MX run active: 4 tasks checked, 2 findings filed (FND-105097 PR#84144, FND-105212 PR#84244), 2 null results (GRV-070222 PR#84066, GRV-070418 queued), 0 skipped
+2026-12-18T19:31Z | MX | blocked linking LSE-115187 (PR #84487, FND-105312): HTTP 403 unverified-submissions across 4 attempts (19:21-19:30Z); lease heartbeated to 20:30Z; tally today: 5 linked (3 FND, 2 GRV) + 1 FND PR awaiting link, 0 skipped
