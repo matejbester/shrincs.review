@@ -1,1 +1,2 @@
 2026-12-18T11:27Z | F2 | Matej2 set up, starting F2
+2026-12-18T11:28Z | F2 | 2 hunt lanes running on net-node (wallet/PSBT wiring; block assembly accounting). Note: /me/attention lists stuck leases LSE-107219/107224/107249/107559/107563 that are not this session's.
