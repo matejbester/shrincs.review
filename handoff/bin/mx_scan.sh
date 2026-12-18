@@ -4,7 +4,7 @@
 # upward from the highest ID seen so far until 6 IDs in a row do not exist, then back over the last 70 IDs.
 # Output: one line per task with a free slot, newest first:  TASK-nnnnnn free=<n> since=<HH:MM> <title>
 # State: $SR/.mx_top (highest task ID seen). Env: SR. About 80 short API reads per run: do not run it more than
-# once every 5 minutes.
+# once every 3 minutes.
 set -u
 : "${SR:?set SR}"
 A="$SR/bin/api.sh"; TOP=$(tr -dc '0-9' < "$SR/.mx_top" 2>/dev/null); TOP=${TOP:-923268}
