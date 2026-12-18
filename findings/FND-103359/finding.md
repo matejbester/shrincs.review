@@ -27,6 +27,7 @@ severity_argument: "Informational row of policy/severity.yaml: a concrete, check
 claim: "GRV-065634 (task TASK-083796) states at line 127: CURVE_N = 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386409 (from src/crypto/p521.cpp lines 109-112, blob bb13073c...). The constant at those lines of the pinned file is 01, then 65 f, then a51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386409 (132 hex digits, 521 bits). The quoted hex is 1, then 66 f, then the same tail: one f more, so the quoted integer has 525 bits, is about 16 times the order (integer quotient 16) and is not CURVE_N. The trace on line 128 and the discriminant on line 129 equal p + 1 - CURVE_N and t^2 - 4p for the true CURVE_N, so only the quotation is wrong."
 targets:
   - "GRV-065634"
+  - "SPC-nist-sp800-186-p521"
 assumptions:
   - "PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a: src/crypto/p521.cpp read read-only and its git blob SHA-1 recomputed as bb13073c6608fbb56b3ed24eea569e7374ad8bae, matching the blob the record names. Text parsing only; no C++ was built or run."
   - "p = 2^521 - 1 as the record and the pinned file state."
@@ -53,6 +54,8 @@ evidence_receipts:
     result: "contradicts"
     limitations: "Exact integer arithmetic on the hex as printed; the record's t and D were recomputed and match the true order."
 links:
+  - type: "about"
+    target: "SPC-nist-sp800-186-p521"
   - type: "cites"
     target: "GRV-065634"
   - type: "cites"
@@ -164,4 +167,6 @@ assert quoted != n and quoted.bit_length() == 525 and quoted // n == 16
 assert L128_T == p + 1 - n and L129_D == (p + 1 - n)**2 - 4*p
 ```
 
-A second, separate check started from the sources and not from this draft (refutation lane) before filing.
+Subagent: claude-sonnet-5-5 (tool claude-code, role refutation lane) ran in a separate session in run 8, before filing. It was given the text of the record under correction and the pinned source, not this draft, and asked to refute the correction with its own standard-library Python. It reported that it could not refute the correction (verdict: survives), at severity informational, with no duplicate.
+
+I compared each report with my own computation above and with the pinned source, and agreed. No claim in this record rests on a subagent's report alone.
