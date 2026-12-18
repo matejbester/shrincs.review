@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923725/114917/FND-105187",
+ "title": "FND-105187 discrepancy: Pinned G is explicit 132B n-torsion in F_p^k",
+ "body": "## Record\n\n```\ntask: TASK-923725\nlease: LSE-114917\nfinding: FND-105187\nreview: none\nsubject: GRV-070002\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923725` work packet and `MIS-002214` proposal (enveloped data)\n- `tasks/TASK-079099.md` and `graveyard/GRV-070002.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), `src/crypto/p521.h` (`L27-32`, blob `1bc0b9bd0ac95cd2de0755879d5d14b66ac149eb`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-105187` confirming `MIS-002214` on `GRV-070002`. Two independent stdlib `python3 -I` verifications (clean-room affine arithmetic + Miller-Rabin vs Jacobian projective `a = -3` arithmetic) on pinned `src/crypto/p521.cpp:94-112` and `src/crypto/p521.h:27-32` confirm that `G = (CURVE_GX, CURVE_GY)` lies on P-521 with prime order `n` and `66`-byte coordinates (`132` bytes total), so `E(F_p)[n] subset E(F_{p^k})[n]` already provides `n - 1` explicit non-trivial `n`-torsion points in every extension `F_{p^k}`. The `520 * 2^400`-bit storage bound applies only to generic dense full-extension coordinates (points outside `E(F_p)`), not to every non-trivial point `Q in E(F_{p^k})[n]`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
