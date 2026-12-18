@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924326/115428/FND-105470",
+ "title": "FND-105470 discrepancy: order-7 BSGS switches to free P and mislabels avg",
+ "body": "## Record\n\n```\ntask: TASK-924326\nlease: LSE-115428\nfinding: FND-105470\nreview: none\nsubject: GRV-069649\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924326` work packet and `MIS-002249` proposal (enveloped data)\n- `tasks/TASK-077574.md` and `graveyard/GRV-069649.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`) and `doc/p2mr-pqc.md` (`L167-178`, blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-105470` confirming `MIS-002249` on `GRV-069649`. Two independent stdlib `python3 -I` verifications (instrumented elliptic-curve addition counts on an explicit order-7 subgroup of `E_-b(F_p)` from pinned `src/crypto/p521.cpp:94-112` plus exact `Z/7Z` `Fraction` enumeration) confirm `GRV-069649` mixes `P`-counted exhaustive search (`6` worst, `3.0` all-7 average mislabeled as over `6` nonzero targets instead of `3.5`) with `P`-free BSGS (`4` worst, `19/7` average). Under consistent conventions, `P`-counted BSGS is `5` worst and `26/7` average (`23/6` nonzero), while `P`-free exhaustive search is `5` worst and `15/7` average (`5/2` nonzero).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
