@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924909/117441/FND-107008",
+ "title": "FND-107008 discrepancy: shrincs_sf_leaf_select balanced depth > 64",
+ "body": "## Record\n\n```\ntask: TASK-924909\nlease: LSE-117441\nfinding: FND-107008\nreview: none\nsubject: GRV-071246\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924909`, `MIS-002290`, `GRV-071246`, `TASK-924150`, `FND-051234`, `FND-065206`\n- `PIN-R4-libshrincs-full` `proof/spec.v` (blob `720ac3c1`), `proof/schemes.v` (blob `aace82b5`), `proof/internal/ssprove/fxmss/shape.v` at commit `8d3798fe60f03e12ad71669e55e1e993d7737029`\n- `PIN-R4-bip` `bip-XXXX/impl/shrincs.py` (blob `414ed01c`), `bip-XXXX.md` (blob `1269d9fa`) at commit `7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de`\n\n## Summary\n\nDiscrepancy finding `FND-107008` (`informational`) confirming `MIS-002290` on `GRV-071246` under `TASK-924909` (`LSE-117441`). Two independent clean-room Python checks show `proof/spec.v:772-775` `shrincs_sf_leaf_select` omits the BIP `tree_depth <= 64` check for balanced trees (accepting all 191 depths `65..255`), `proof/schemes.v:303-325` advances the counter on a failed sign transition, and `GRV-071246` falsely concluded \"No defect found\" while omitting prior findings `FND-051234` and `FND-065206`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
