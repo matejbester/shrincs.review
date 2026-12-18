@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923269/109624/FND-100553",
+ "title": "FND-100553 discrepancy: P-521 n+1 Cheon bound is 2^243.89, not 2^256.09",
+ "body": "## Record\n\n```\ntask: TASK-923269\nlease: LSE-109624\nfinding: FND-100553\nreview: none\nsubject: GRV-066622\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923269` work packet (`MIS-002103`, enveloped data)\n- `graveyard/GRV-066622.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L109-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), `doc/p2mr-pqc.md` (first-party, read-only)\n- Prior finding cited: `FND-080439`\n\n## Summary\n\nInformational discrepancy finding `FND-100553` confirming `MIS-002103` on `GRV-066622`. Two independent stdlib `python3 -I` computations (Brent Pollard-rho + deterministic trial division + float log2; raw `p521.cpp` parse + Pocklington primality certificate + Fermat base-2 compositeness witness + 150-digit `Decimal` arithmetic) agree (`|M1 - M2| = 0.00e+00`) that `CURVE_N + 1 = 450 * 22193543 * C_488`, so divisor `d = 9,987,094,350` lowers Cheon's `(n + 1)` auxiliary-input bound to `2^243.891` ops (`12.202` bits below `GRV-066622`'s `2^256.093` and well below `2^255`). Standard Bitcoin P-521 Schnorr exposes no auxiliary-input oracle and remains unaffected.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
