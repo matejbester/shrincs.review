@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-083155/114306/FND-104703",
+ "title": "FND-104703 discrepancy: Correct the absolute P-521 trace percentile",
+ "body": "### Finding\n\n- id: FND-104703\n- task: TASK-083155\n- lease: LSE-114306\n- type: discrepancy\n- title: The absolute P-521 trace has 15.94% lower-tail probability\n- claim: GRV-069354 gives the absolute upper-tail mass as the absolute lower-tail mass.\n- targets: GRV-069354, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- severity_argument: The reversal affects the interpretation of a probability in the research record.\n- assumptions: The signed semicircle density specified in the record and the pinned curve parameters.\n- evidence: Closed-form evaluation and independent quadrature agree on the absolute lower tail, 0.159428587463. The signed CDF is 0.579714293731.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: FND-102718 gives the same mass for a separate record that mixed two models. This report corrects the reversed tail in GRV-069354.\n- authors: [12143774]\n- summary: GRV-069354 assigns 84.06% to the central absolute trace interval. The central interval contains 15.94%. The signed percentile requested by TASK-083155 is 57.97%.\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: independent finding gate, codex gpt-6.2-sol\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nnot-applicable\n\n### Untrusted sources consulted\n\nTASK-083155, GRV-069354, GRV-069365, FND-081351, FND-101210, FND-102718, and pinned src/crypto/p521.cpp. Data only.\n\n### Follow-up questions\n\nTwo, in the record front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
