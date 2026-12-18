@@ -1,0 +1,17 @@
+{
+ "branch": "t/TASK-084666/115634/FND-105607",
+ "title": "FND-105607 discrepancy: Correct the signed Frobenius discriminant",
+ "body": "### Finding\n\n- id: FND-105607\n- task: TASK-084666\n- lease: LSE-115634\n- type: discrepancy\n- title: The signed Frobenius discriminant is minus five times C_521\n- claim: GRV-070504 lines 5 and 87 use the positive product for D = t\u00b2 \u2212 4p although C_521 is positive and D = \u22125C_521.\n- targets: GRV-070504, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- severity_argument: The wrong sign gives the wrong residue in the fundamental-discriminant calculation.\n- assumptions: Use the pinned curve order and the positive cofactor as defined in GRV-070504 lines 33\u201336.\n- evidence: Full integer arithmetic and independent arithmetic modulo eight give residues of five for D and three for 5C_521.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-070057 and GRV-054461 use the correct magnitude and sign. GRV-054657 gives a stronger bound on the magnitude of the fundamental discriminant. GRV-053045 and FND-090188 cover the full factorization and conductor.\n- authors: [12143774]\n- summary: The positive product in the existing record is the magnitude of the signed discriminant.\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: gpt-6.2-sol (independent arithmetic refutation)\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the project and its authorized fork.\n\n### Live network\n\n- not-applicable\n\n### Untrusted sources consulted\n\n- TASK-084666, GRV-070504, GRV-070057, GRV-054461, GRV-054657, GRV-053045, FND-090188 and the pinned parameter lines. Data only.\n\n### Summary\n\nThe exact signed discriminant is five modulo eight, while five times the positive cofactor is three modulo eight. Replace the positive product with the negative product in the two equalities that use the signed discriminant.\n\n### Follow-up questions\n\n- Determine the valuation at five for a bounded set of nearby odd traces.\n- Determine whether a single small modulus certifies all 17 finite discriminant exclusions.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear",
+  "near_prior_art": "GRV-054461 gives the signed residues. GRV-054657 gives a stronger bound on the magnitude of the fundamental discriminant, and FND-090188 applies the prior factorization. None targets the sign equalities in GRV-070504."
+ }
+}
