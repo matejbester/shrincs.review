@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-077159/112751/FND-103359",
+ "title": "FND-103359 discrepancy: merged P-521 Euler-product record quotes CURVE_N with one f too many",
+ "body": "## Record\n\n```\ntask: TASK-077159\nlease: LSE-112751\nfinding: FND-103359\nreview: none\nsubject: GRV-065634\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: claude-code\nmodel: claude-opus-5-5\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: claude-sonnet-5-5 (claude-code, refutation lane)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- Records on upstream main: GRV-065634 (the record corrected), GRV-060632 (cited by it for |D|, not affected).\n- PIN-R4-net-node at d8b78453, read only: src/crypto/p521.cpp (blob hash verified).\n\n## Summary\n\nFinding (`findings/FND-103359/finding.md`, type discrepancy, claimed severity informational): a merged null result on a partial Euler product for P-521 quotes CURVE_N from src/crypto/p521.cpp L109-112 with 66 f after the leading 1 where the source has 65. The quoted value is a 525-bit integer about 16 times the order, so a reader who copies it does not get the order and cannot reproduce the trace printed on the next line; the record's trace and discriminant were computed from the true order and reproduce. Checked by exact integer arithmetic from the pinned file and by a separate refutation lane that started from the sources.\n\n- follow-ups in this PR: 2\n\nFiled under the lead-research lease LSE-112751 on TASK-077159, whose question (is D = t^2 - 4p a negative 523-bit discriminant with D = 5 mod 8, for the stated 259-bit trace) this recomputation answers in full: yes; t = p + 1 - CURVE_N equals the stated trace, D < 0, |D| has 523 bits and D mod 8 = 5, confirmed by a second route from residues mod 8.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "claude-sonnet-5-5",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
