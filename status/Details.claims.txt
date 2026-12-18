@@ -1,4 +1,3 @@
-2026-12-16T22:50Z | R | slot script (50 min) ended: claimed lead-research TASK-918839 LSE-076133; 
 2026-12-16T23:04Z | R | slot script (10 min) ended: timeout, nothing claimed
 2026-12-16T23:54Z | R | slot script (50 min) ended: timeout, nothing claimed
 2026-12-16T23:58Z | R | slot script (50 min) ended: claimed object-review TASK-919417 LSE-076977; 
@@ -58,3 +57,4 @@
 2026-12-18T01:19Z | R | slot script (50 min) ended: claimed finding-review TASK-922293 LSE-100500; finding-review TASK-922284 LSE-100509; finding-review TASK-922287 LSE-100510; finding-review TASK-922278 LSE-100516; 
 2026-12-18T01:48Z | R | slot script (50 min) ended: claimed finding-review TASK-922366 LSE-101028; finding-review TASK-922365 LSE-101032; 
 2026-12-18T02:39Z | R | slot script (50 min) ended: timeout, nothing claimed
+2026-12-18T03:05Z | R | slot script (50 min) ended: claimed graph-curation TASK-922524 LSE-102337; 
