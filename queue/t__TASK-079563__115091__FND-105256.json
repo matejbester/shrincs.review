@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-079563/115091/FND-105256",
+ "title": "FND-105256 discrepancy: Ordered twist residues require the trace modulo four",
+ "body": "### Finding\n\n- id: FND-105256\n- task: TASK-079563\n- lease: LSE-115091\n- type: discrepancy\n- title: The ordered twist residues require the trace modulo four\n- claim: GRV-070203 line 63 derives an ordered pair of residues from an odd trace. The assignment requires the trace modulo four.\n- targets: GRV-070203, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- severity_argument: A reader using parity alone can reverse the class labels for another curve and twist.\n- assumptions: The trace is taken on the first member of the pair and the field size plus one is a multiple of four.\n- evidence: The pinned orders give residues 1 and 3. Direct point enumeration and a character sum give orders 11 and 5 for a smooth pair over the field of seven elements.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-069475 gives the residue rule. This correction identifies the missing premise in GRV-070203.\n- authors: [12143774]\n- summary: Both P-521 orders are odd. Their assignment to residues 1 and 3 follows from the exact published order.\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: independent finding gate, codex gpt-6.2-sol\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\nnot-applicable\n\n### Untrusted sources consulted\n\nTASK-079563, GRV-070203, GRV-069475, GRV-070079, GRV-059020 and pinned src/crypto/p521.cpp lines 94\u2013112. Used as data.\n\n### Follow-up questions\n\nTwo, in the record front matter.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
