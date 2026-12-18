@@ -7,3 +7,4 @@
 2026-12-17T08:15Z | R | Oculars 08:15Z: batch shipped and linked: REV-010187, REV-010197, GRV-052970 (question lane on Sonnet 5.5 per v38, declared); 32 PRs since 00:00.
 2026-12-17T09:45Z | R | Oculars 09:45Z: batch shipped and linked: REV-010334 (duplicate-of FND-074069), REV-010338; 34 PRs since 00:00.
 2026-12-18T10:51Z | F2 | Oculars 10:58Z: role R -> F2 (core-consensus hunt, then core-node) per the 06:58 order; no leases held after the usage reset; records now declare claude-opus-5-5.
+2026-12-18T11:03Z | F2 | Oculars 11:03Z: F2 core-consensus hunts (interpreter vs BIP/CHECKSIGMUX; Taproot->P2MR wiring sweep) found nothing provable: every site holds or is already filed. With the four 12-16 node/wallet/RPC/doc hunts the fork is dry (6 in a row). No lease held; keeping role F2 until it changes.
