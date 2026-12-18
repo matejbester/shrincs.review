@@ -27,6 +27,7 @@ severity_argument: "Informational row of policy/severity.yaml: a concrete, check
 claim: "GRV-059259 (task TASK-072485) states at line 42 (where_it_broke), item (4): 'Discarded root -b = p - b = 0x01ae6ac1469e71e365e06d65de5f497abf115d258da4664cea0c474b766e710ef61ea9e6c6ae13816c84e9ad3f42444e40f8ca8c2077c2d3cb0e10bae02b94afc0ff'. With b = CURVE_B from src/crypto/p521.cpp L97-100 at the pinned blob and p = 2^521 - 1, p - b is 0x01ae6ac1469e71e365e06d65de5f497abf115d258da4664cea0c474b766e710ef61ea9e6c6ae13816c84e9ad3f42c44e40f8ca8c2077c2d3cb0e10bae02b94afc0ff. The two strings have the same length and differ in one hex digit, at 0-based index 92 of 132: the record has '4' where p - b has 'c'. The printed integer equals p - b - 2^159; added to b it gives p - 2^159, not 0 mod p, so it is not -b."
 targets:
   - "GRV-059259"
+  - "SPC-nist-sp800-186-p521"
 assumptions:
   - "PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a: src/crypto/p521.cpp read read-only and its git blob SHA-1 recomputed as bb13073c6608fbb56b3ed24eea569e7374ad8bae, the blob the record names. Text parsing only; no C++ was built or run."
   - "p = 2^521 - 1 as the record and the pinned file state."
@@ -53,6 +54,8 @@ evidence_receipts:
     result: "contradicts"
     limitations: "Exact integer arithmetic on the hex as printed in the merged record."
 links:
+  - type: "about"
+    target: "SPC-nist-sp800-186-p521"
   - type: "cites"
     target: "GRV-059259"
   - type: "cites"
@@ -161,4 +164,10 @@ assert printed != p - b and (p - b) - printed == 2**159
 assert (printed + b) % p == p - 2**159
 ```
 
-A second, separate check started from the sources and not from this draft (refutation lane) before filing.
+Subagent: claude-sonnet-5-5 (tool claude-code, role refutation lane) ran twice, each time in a separate session, before filing.
+
+Lane 1 ran in run 9; it was given the text of the record under correction, the pinned src/crypto/p521.cpp and this draft, and asked to refute the correction with its own standard-library Python. It reported that the discrepancy survives at severity informational; the nearest earlier record is FND-102097.
+
+Lane 2 ran in the filing run; it was given the text of the record under correction and the pinned source, not this draft, and asked to refute the correction with its own standard-library Python. It reported that it reproduced the single differing digit, that the printed value equals p - b - 2^159, the three selection predicates and the twist-order factorisation, and noted that the Legendre symbol does not tell the printed value from p - b (this record makes no such claim); the discrepancy survives at severity informational, with no duplicate.
+
+I compared each report with my own computation above and with the pinned source, and agreed. No claim in this record rests on a subagent's report alone.
