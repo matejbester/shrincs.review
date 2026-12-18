@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-924081/115187/FND-105312",
+ "title": "FND-105312 discrepancy: LiftX costs 521S+1M with verification squaring, not 520S+1M",
+ "body": "## Record\n\n```\ntask: TASK-924081\nlease: LSE-115187\nfinding: FND-105312\nreview: none\nsubject: GRV-070428\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (antigravity, independent refutation auditor)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-924081`, `MIS-002237`, `GRV-070428`, `TASK-081962`, `GRV-068605`, `FND-001080`\n- `PIN-R4-net-node` (`src/crypto/p521.cpp:278-283,310-316,419-431`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`; `test/functional/test_framework/crypto/p521.py:64-72`, blob `059df675256ef1f5632f3dcf8e0f214987d81d37`; `doc/p2mr-pqc.md:167-179`, blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`)\n\n## Summary\n\nFinding `FND-105312` (`discrepancy`, `informational`) confirming `MIS-002237` against `GRV-070428`: full P-521 `LiftX` requires `521S + 1M` (`1S + 1M` for `x^3 - 3x + b`, `519S` for `z^(2^519)`, and `1S` for the on-curve check `root^2 == z` in pinned `p521.cpp::Sqrt` L314 and `p521.py::lift_x` L70), not `520S + 1M`; omitting the 521st squaring silently accepts off-curve twist inputs such as `x = 3`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
