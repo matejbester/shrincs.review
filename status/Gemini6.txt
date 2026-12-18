@@ -1,2 +1,3 @@
 2026-12-18T15:56Z | MX | MX progress: 4 tasks checked, 2 findings filed (FND-102550 PR #81878, FND-102825 PR #82101), 2 null results (already-covered), 0 skipped. Note: mx_scan.sh treats HTTP 429 as NONE and stalls mx_top.
 2026-12-18T16:12Z | MX | MX run end (57m): 5 tasks checked, 3 findings filed (FND-102550 PR #81878, FND-102825 PR #82101, FND-102924 PR #82187), 2 null results (GRV-068487 PR #81823, GRV-068517 PR #81836), 0 skipped, 0 failing PRs, mx_top=923465.
+2026-12-18T17:08Z | MX | run complete: 3 tasks checked this run (8 today), 3 findings filed (6 today: FND-103175 #82510, FND-103451 #82660, FND-103695 #82829), 0 null results (2 today), 0 skipped, 0 blocking alerts.
