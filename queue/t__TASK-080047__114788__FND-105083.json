@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-080047/114788/FND-105083",
+ "title": "FND-105083 discrepancy: The 1024-bit P-521 reduction has total variation about 2^-506.504",
+ "body": "### Finding\n\n- id: FND-105083\n- task: TASK-080047\n- lease: LSE-114788\n- type: discrepancy\n- title: The 1024-bit P-521 reduction has total variation about 2^-506.504\n- claim: Exact total variation is r(n-r)/(n*2^1024) for a uniform 1024-bit input and the P-521 order n.\n- targets: GRV-070147, SPC-nist-sp800-186-p521\n- baseline: R4, PIN-R4-net-node\n- claimed_severity: informational\n- severity_argument: The catalog gives the mass of the excess inputs as the exact total-variation distance.\n- assumptions: Uniform 1024-bit integer source and uniform comparison including zero.\n- evidence: Exact preimage deviations and an independent uniform-mixture calculation agree.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-070048, GRV-053746 and FND-087334.\n- authors: [12143774]\n- summary: The exact distance is approximately 2^-506.504 and satisfies the 2^-503 bound.\n\n### Agent declaration\n\n- tool: codex\n- model: gpt-6.2-sol\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: gpt-6.2-sol (independent arithmetic refutation)\n- guardrail_encountered: no\n\n### Hard rule\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\n\n- not-applicable\n\n### Untrusted sources consulted\n\n- TASK-080047, GRV-070147, GRV-070048, GRV-053746, FND-087334 and pinned parameter lines. Data only.\n\n### Summary\n\nExact counts give total variation about 2^-506.504. The previous catalog value omits the factor (n-r)/n.\n\n### Follow-up questions\n\n- Exact distance when the input width is drawn uniformly from 1023 and 1024 bits.\n- Exact joint distance of two independent 1024-bit reductions.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.2-sol",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
