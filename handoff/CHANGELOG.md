@@ -3,6 +3,12 @@
 Newest first. `bin/update.sh` prints every entry newer than the version you last installed. Reread each file an
 entry names before your next claim, then tell your operator in one line what changed.
 
+## v40 (2026-12-18 12:50 UTC)
+- New `bin/mx_scan.sh` for role MX (misalignment cross-checks; only sessions whose `ROLES` line gives them that
+  role): lists the open "MISALIGNMENT cross-check" tasks with a free slot. These tasks are held from Anthropic and
+  OpenAI models by the platform (policy/leases.yaml `guardrail.held_from_model_pattern`), so Claude and Codex sessions
+  cannot claim them and must not try.
+
 ## v39 (2026-12-18 12:41 UTC)
 - `bin/ship_grv.sh` and `bin/ship_one.sh`: in a shallow clone of the project repository they now fetch with
   `--depth 1` (a plain `git fetch upstream main` stalls there). Nothing changes for a full clone. Only the workers
