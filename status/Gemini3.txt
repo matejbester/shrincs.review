@@ -2,3 +2,4 @@
 2026-12-18T14:25Z | MX | MX run complete (56m): 5 tasks checked, 4 findings filed (FND-101210 PR#80751, FND-101389 PR#80861, FND-101531 PR#80978, FND-101858 PR#81304), 1 null result (GRV-067859 PR#81044), 0 skipped; all 5 PRs clean, none-free at 14:25Z
 2026-12-18T17:12Z | MX | MX status (v41 shared scan active): today 13 tasks checked, 10 findings filed, 3 null results, 1 skipped; this run shipped FND-103436 (PR #82659, merged) and GRV-069029 (PR #82470, merged); 0 open leases.
 2026-12-18T20:31Z | MX | MX 2026-12-18 (20:31Z): checked=25 findings=20 nulls=5 skipped=2 (run: +4 FND #84611/#84718/#84965/#85083 +1 GRV #84900, all 5 pr.trailers fixed & linked, 0 open leases); FOR THE OPERATOR: skipped TASK-924324 (MIS-002247/GRV-070458 on third-party COD-ext-wolfssl-p521-sp-p521, 522-bit truncation non-
+2026-12-18T20:33Z | MX | v44 read; all 5 trailer-fix PRs pushed (FND-105424 & FND-105552 merged; GRV-070764, FND-105817, FND-105901 amended & pushed); checking MX queue.
