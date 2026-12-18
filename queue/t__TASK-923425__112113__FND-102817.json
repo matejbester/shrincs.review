@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923425/112113/FND-102817",
+ "title": "FND-102817 discrepancy: S_600..S_799 has zero prime curves; 13.83b median models composites",
+ "body": "## Record\n\n```\ntask: TASK-923425\nlease: LSE-112113\nfinding: FND-102817\nreview: none\nsubject: GRV-068069\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923425` work packet and `MIS-002151` proposal (enveloped data)\n- `graveyard/GRV-068069.md`, `tasks/TASK-075343.md`, `graveyard/GRV-050819.md`, `graveyard/GRV-052707.md`, `graveyard/GRV-052794.md`, and `graveyard/GRV-061173.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`) and `doc/p2mr-pqc.md` (`L167-178`, blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-102817` confirming `MIS-002151` on `GRV-068069`. `TASK-075343` asks for the median `2^16`-smooth twist part over **prime-order** curves in `S_600..S_799`, which is an empty set (`GRV-050819`, `GRV-052707`, and `GRV-061173` establish zero prime-order curves in `S_0..S_1134`). Two independent stdlib `python3 -I` computations confirm `S_1135 -> CURVE_B`, all `105` `w = 40` Euler-valid seeds, `69/105` even-order composites (`2`-torsion on both `+/-b`), and `16/36` odd `E(+b)` 3-torsion composites (including direct `[3]P = O` and `[N_601]R = O` with `N_601 mod 3 = 0` on `k = 601`). `GRV-068069`'s `13.83`-bit median and `19.5th` percentile model composite candidates and erroneously include `ell = 2` at `66.7%`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
