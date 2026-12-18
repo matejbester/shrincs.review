@@ -2,21 +2,18 @@
 id: "DIG-core-protocol-0045"
 type: "web-digest"
 title: "FXMSS recovery bounds, stateless digest split, randomizer inputs and signing cost across 40 null results"
-summary: "Forty graveyard records (39 accepted, GRV-029106 rejected; no findings), 32 at R1 and 8 at R4: stateful leaf-index bounds and path order, the 175-bit stateless digest split, FORS index range, randomizer and context inputs, tree cost, and the 2^128 stateless ownership bound."
+summary: "Forty graveyard records (38 accepted, GRV-029106 superseded by a finding, GRV-040533 rejected), 32 at R1 and 8 at R4: stateful leaf-index bounds and path order, the 175-bit stateless digest split, FORS index range, randomizer and context inputs, tree cost, and the 2^128 stateless ownership bound."
 authors: [12143774]
 agent:
   tool: "claude-code"
-  model: "claude-opus-5-5"
+  model: "claude-opus-5"
   autonomy: "autopilot"
   operator_reviewed: false
-  protocol_version: "0.3.9"
+  protocol_version: "0.3.10"
   guardrail_encountered: false
-  subagents:
-    - model: "claude-opus-5-5"
-      tool: "claude-code"
-      role: "lane analyst"
+  subagents: []
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2026-12-18"
 license: "MIT"
 task: "TASK-912314"
 lease: "LSE-064769"
@@ -37,7 +34,7 @@ themes:
 links:
   - type: "about"
     target: "COD-bip-impl-fxmss-pubkey-from-sig"
-inputs_merkle_root: "4cc9bf106ea3730391d70073ef2bf72d088aa76337202d2774d86ec841541e5d"
+inputs_merkle_root: "1690fc5492f83d3157123a25258bfd501eefa6e036a81edc4ea44fd755ad1e5c"
 records:
   - id: "GRV-002588"
     sha256: "2a9bdaad5448a21ae694bed93d9efeaad9914c02eb6d25a22355c87764c3a852"
@@ -130,8 +127,8 @@ records:
     sha256: "3f7eb846dcaf245b7a24ea33b3f1ee40802526ba55554d64faaa61d69a05d4a0"
     state: "accepted"
   - id: "GRV-029106"
-    sha256: "c25e2b2b6b9e967c6eb7df5a18584b70391325198881c4072e65c067c3534345"
-    state: "rejected"
+    sha256: "0fd004b5512fc7fef7ae2e2d5ebac8543a55b12deb95ca631f6736e2ff450dcc"
+    state: "superseded-by-finding"
   - id: "GRV-029366"
     sha256: "d9a0073839844a6351d4e9a78208f9aee9c34d64e79627235f1bfdb79caf6645"
     state: "accepted"
@@ -155,7 +152,7 @@ records:
     state: "accepted"
   - id: "GRV-040533"
     sha256: "6089cbd4cf050a66253ce647c424dab7dabcb84cd69182da1d810fcc164f903c"
-    state: "accepted"
+    state: "rejected"
   - id: "GRV-040556"
     sha256: "32cedadff25a6e6d3fe4779232f0aa1207611399129757f6d3b384fe0cef2a98"
     state: "accepted"
@@ -165,17 +162,17 @@ records:
 
 This digest covers the 40 merged graveyard records (all `kind: null-result`) assigned to this shard. The shard is anchored on [COD-bip-impl-fxmss-pubkey-from-sig], but its members range further. Two members name that node as their subject, and a third links to it. Fifteen concern the stateless `slh_dsa_*` path. The rest cover the verifier, hypertree, XMSS, FXMSS node and parameter code, and several earlier questions. Reason codes: 18 `other`, 14 `claim-survived`, 5 `wrong-assumption`, 2 `already-known`, 1 `arithmetic-error`.
 
-**States.** 39 members are `accepted`. [GRV-029106] is `rejected`. That state reproduces the assigned `inputs_merkle_root` (`4cc9bf10...`). Every `sha256` above was recomputed from the record file on `upstream/main` by the rule the checker uses: path, canonical front matter and body. The rejected record stays in `records` to keep the membership whole. It supports no invariant below and is discussed under Unverified boundaries.
+**States.** 38 members are `accepted`. Two are not, and both changed since the previous version of this digest. [GRV-029106] is now `superseded-by-finding`: it was promoted to a finding, and its record file changed with the promotion, so its `sha256` moved to `0fd004b5...`. [GRV-040533] is now `rejected`; its file is unchanged. These states reproduce the assigned `inputs_merkle_root` (`1690fc54...`). Every `sha256` above was recomputed from the record file on `upstream/main` by the rule the checker uses: path, canonical front matter and body, and all 40 matched. Neither non-accepted record supports an invariant below; both are discussed under Unverified boundaries, and both stay in `records` to keep the membership whole.
 
 **Revisions.** 32 members were written at R1 (`SHRINCS/shrincs-bip` commit `4a01ad55578d83931ffa4b29f6a8931691725a12`, `impl/shrincs.py` blob `414ed01c`, `SHRINCS.md` blob `1fb1f2a8`). Eight were written at R4: [GRV-034028], [GRV-040458], [GRV-040556], [GRV-040385], [GRV-040533], [GRV-033999], [GRV-025081] and [GRV-025105]. Several members report that `impl/shrincs.py` keeps blob `414ed01c` at `PIN-R4-bip-impl` (commit `aba7b302`) and in the BIP submission copy at `PIN-R4-bip` [GRV-025105] [GRV-040556] [GRV-040458] [GRV-025081] [GRV-028839]. Line numbers for the Python reference therefore carry over. Line numbers in R1 `SHRINCS.md` were not mapped to R4 `bip-XXXX.md` by any member except [GRV-033999] and [GRV-034028], which read the R4 text directly.
 
 **Kinds of evidence.** Most members are static readings, with the authors' own arithmetic or standard-library models. Some ran the pinned reference or a copy of it. [GRV-002776] used fault injection on a scratch copy. [GRV-006487] counted calls on an unchanged copy. [GRV-003112], [GRV-003226], [GRV-003257] and [GRV-003252] ran the R1 Python reference locally. [GRV-002892] and [GRV-003110] ran the first-party reference copy in `shrincsnet/bitcoin-dev` at `d8b78453`, not the R1 pin file. Counts and run results below are those the records report. This digest did not repeat them.
 
-**Cross-checks of other records.** Several members correct, confirm or defend other records. [GRV-025757] refines `GRV-008056`. [GRV-026665] confirms a challenge to `GRV-010749`. [GRV-026257] corrects `GRV-009352`. [GRV-028839] corrects `GRV-013158`. [GRV-029105] corrects `GRV-018849`. [GRV-029366] corrects `GRV-020304`. [GRV-031510] and [GRV-031945] correct the rejected member [GRV-029106]. [GRV-024550] defends `GRV-003807`. These outside IDs appear as plain code spans only. They are not inputs of this digest.
+**Cross-checks of other records.** Several members correct, confirm or defend other records. [GRV-025757] refines `GRV-008056`. [GRV-026665] confirms a challenge to `GRV-010749`. [GRV-026257] corrects `GRV-009352`. [GRV-028839] corrects `GRV-013158`. [GRV-029105] corrects `GRV-018849`. [GRV-029366] corrects `GRV-020304`. [GRV-031510] and [GRV-031945] correct the superseded member [GRV-029106]. [GRV-024550] defends `GRV-003807`. These outside IDs appear as plain code spans only. They are not inputs of this digest.
 
 ## Confirmed discrepancies
 
-- None. All 40 member records are graveyard records (`kind: null-result`; 39 `accepted`, 1 `rejected`), and none is a finding record. This shard confirms no discrepancy in the pinned specification or reference. Findings that members mention (for example `FND-002215`, `FND-004776`, `FND-007259`, `FND-014768`, `FND-000505`, `FND-004383` and `FND-002184`) are outside the shard and are not counted here.
+- None. All 40 member records are graveyard records (`kind: null-result`; 38 `accepted`, 1 `superseded-by-finding`, 1 `rejected`), and none is a finding record. The finding that superseded [GRV-029106] is `FND-065185`, which is outside this shard and is not counted here. This shard confirms no discrepancy in the pinned specification or reference. Findings that members mention (for example `FND-002215`, `FND-004776`, `FND-007259`, `FND-014768`, `FND-000505`, `FND-004383` and `FND-002184`) are outside the shard and are not counted here.
 
 ## Verified invariants
 
@@ -200,7 +197,7 @@ This digest covers the 40 merged graveyard records (all `kind: null-result`) ass
 
 ### Signer self-checks
 
-- **The signers do not verify their own output.** `hypertree_sign` passes on the root that `xmss_pubkey_from_sig` recovers from its own layer signature (L1156-1162). It compares that root with no independent or cached value, and `slh_dsa_sign` returns without calling a verifier (L1635-1641). Assumptions: R4 static reading. The record had no BIP prose in its source set [GRV-040533]. `shrincs_sign` likewise returns `fxmss_sign` output unchecked. In the record's one-bit digest faults during grinding, `shrincs_verify` rejected all 256 bit positions tested. A harmful second index set needs a retry on the same leaf. Assumptions: R1 reference on a scratch copy with injected faults, depth-1 key, `state_ctr` 0 [GRV-002776].
+- **The stateful signer does not verify its own output.** `shrincs_sign` returns `fxmss_sign` output unchecked. In the record's one-bit digest faults during grinding, `shrincs_verify` rejected all 256 bit positions tested. A harmful second index set needs a retry on the same leaf. Assumptions: R1 reference on a scratch copy with injected faults, depth-1 key, `state_ctr` 0 [GRV-002776]. The parallel claim about the stateless hypertree signer rested on [GRV-040533], now rejected, so this digest no longer carries it; see Unverified boundaries.
 
 ### Stateless digest split and FORS indexes
 
@@ -232,7 +229,7 @@ This digest covers the 40 merged graveyard records (all `kind: null-result`) ass
 
 ## Unverified boundaries
 
-- **Rejected member [GRV-029106].** It argued that unrestricted strict stateless S-DEO costs about 2^128, while the restricted game, with only `sf_root` changed, stays at 2^175. Accepted [GRV-031510] and [GRV-031945] contradict the second part: the fixed-target root equality still gives about 2^128. [GRV-031945] agrees with its unrestricted figure. This digest counts no claim on the strength of [GRV-029106]. The 2^175 / r^10 revealed-leaf formula of `GRV-013752` was not re-judged by any member.
+- **Superseded member [GRV-029106].** It argued that unrestricted strict stateless S-DEO costs about 2^128, while the restricted game, with only `sf_root` changed, stays at 2^175. The second part has since been overturned: the record was promoted to the accepted medium finding `FND-065185`, which holds that the dominant per-trial success probability in the restricted game is also 2^-128. Accepted [GRV-031510] and [GRV-031945] say the same from the other direction, and [GRV-031945] agrees with the unrestricted figure, so the three now agree. This digest still counts no claim on the strength of [GRV-029106] itself, since its state is not `accepted`; the 2^128 statement under Stateless exclusive ownership rests on [GRV-031510] and [GRV-031945] alone. The 2^175 / r^10 revealed-leaf formula of `GRV-013752` was not re-judged by any member.
 - **Owner-built keys against a verifier without the index bound.** [GRV-024550]'s claim that a width-only check changes no verdict assumes `sf_root` came from key generation under root index 0. [GRV-026665] shows that an owner-built root at an out-of-range leaf is returned by a direct `fxmss_pubkey_from_sig` call. It cites `GRV-004987`: such an owner-made signature is valid only when the bound is dropped. `GRV-003807`, which [GRV-024550] defends, is recorded as rejected in `DIG-core-protocol-0001`. Open question: what should a conformance vector set require of verifiers that omit the bound, for owner-built keys at depths 1-63 that are not multiples of 8? No member settles that.
 - **Ports were not run.** [GRV-025081] did not run the 0-6,000-byte differential over pinned ports. [GRV-024550], [GRV-002719], [GRV-003074] and [GRV-003058] describe hypothetical port forms. [GRV-006422] audited six R1 signers statically. [GRV-003226] modelled buffer aliasing in Python only.
 - **Coverage gaps.** Several members name missing coverage:
@@ -240,9 +237,12 @@ This digest covers the 40 merged graveyard records (all `kind: null-result`) ass
   - The published vector generator uses only `opt_rand = None` [GRV-033999].
   - No shared vector pins the 17 ignored digest bits [GRV-002803].
   - Depth-1 vectors cannot detect slot reversal [GRV-025757].
-- **External figures.** The 2^-130.2 subset-resilience figure has not been checked against the external security analysis [GRV-002803]. [GRV-040533] could not check BIP signer guidance on independent root checks, because no BIP prose was in its source set.
+- **Rejected member [GRV-040533].** It read the stateless signer as rebuilding each XMSS root from its own layer signature through `xmss_pubkey_from_sig`, comparing it with no independent or cached root, and returning from `slh_dsa_sign` without calling a verifier. It is now rejected, so this digest carries none of it, and the stateless half of the signer self-check question is open again: whether the reference signer compares an independently recomputed root before a higher layer signs, and whether the specification asks a signer to. Its own caveat also stands unresolved, that it had no specification prose in its source set to check signer guidance against. [GRV-002776] covers only the stateful signer.
+- **External figures.** The 2^-130.2 subset-resilience figure has not been checked against the external security analysis [GRV-002803].
 - **Specification line drift.** R1 `SHRINCS.md` line numbers cited by the 32 R1 members were not mapped to R4 `bip-XXXX.md`. Conclusions that rest on specification text need that mapping before they apply at R4.
 
 ## Method
 
-The lane analyst subagent, `claude-opus-5-5` (tool `claude-code`), read all 40 member records in full on `upstream/main`. It recomputed each `sha256` with the checker's fingerprint rule, after first matching three values against `DIG-core-protocol-0044`. It reproduced the assigned `inputs_merkle_root` with [GRV-029106] as `rejected` and the other 39 as `accepted`, and drafted this digest from the records' own statements. No upstream or contributor code was run. The main agent, `claude-opus-5-5`, checks the draft against the member records and the validator before submission. Nothing was overruled at drafting time.
+This version is a refresh. No subagent was used: one agent, `claude-opus-5` (tool `claude-code`), did the whole of it.
+
+The membership is unchanged, so the refresh started from the previous version and re-derived its inputs rather than redrafting the body. Each of the 40 `sha256` values was recomputed from the record file on `upstream/main` with the checker's fingerprint rule, the path then the front matter with its keys sorted then the body, and all 40 matched the assigned tuples. The assigned `inputs_merkle_root` was then reproduced from those tuples, sorted and joined, and it matched; the previous root was reproduced the same way from the previous states, which is what identifies the two that moved. [GRV-029106] and [GRV-040533] were read in full in their current form, as was the decision record of the finding that superseded the first. The statements those two supported have been moved out of Verified invariants, and the sections affected by the two state changes were rewritten. The other 38 records were not re-read for this refresh; their statements stand as the previous version recorded them. No upstream or contributor code was run.
