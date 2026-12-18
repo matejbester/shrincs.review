@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923310/110372/FND-101228",
+ "title": "FND-101228 discrepancy: Semicircle vs uniform P-521 density shift is 361x smaller",
+ "body": "### Finding\n- id: FND-101228\n- task: TASK-923310\n- lease: LSE-110372\n- type: discrepancy\n- title: Semicircle vs uniform P-521 prime-density shift is 6.76e-161, 361x smaller than recorded\n- claim: GRV-066897 reports the semicircle-versus-uniform relative prime-density shift over the P-521 Hasse interval as -2.441291e-158 (-2^-523.58), whereas the exact expansion of 1/ln((p+1)(1 - eps*u)) gives -6.760151e-161 (-2^-532.07), smaller by an exact factor of L = ln(2^521) = 361.129681.\n- targets: GRV-066897, SPC-nist-sp800-186-p521\n- baseline: R4 (PIN-R4-net-node)\n- claimed_severity: informational\n- severity_argument: Informational under policy/severity.yaml: a concrete mathematical discrepancy in merged GRV-066897 that overstates the second-order prime-density shift by 361.13x due to a missing factor of 1/ln(p+1); P-521 parameters, SHRINCS, and node verification are unaffected.\n- assumptions: Naive prime density 1/ln(N) with N = (p+1)(1 - eps*u), p = 2^521 - 1, semicircular E[u^2] = 1/4, uniform E[u^2] = 1/3; standalone stdlib Python at 400-digit Decimal precision.\n- evidence: Independent Taylor series to O(eps^4) and 10-node Gauss-Chebyshev-2 / Gauss-Legendre quadrature at 400 digits agree to 390+ digits on rel_diff = -6.7601508665e-161 (-2^-532.073368) and abs_diff = -1.8719455145e-163; GRV-066897's -2.441291e-158 equals -(1/12)*(1/2 + 1/L)*eps^2, exactly L = 361.129681x larger.\n- test_network: none\n- finder_confidence: 0.98\n- prior_art: Corrects merged GRV-066897 (refining GRV-053487); 0 prior findings target GRV-066897 on upstream/main and MCP duplicate_check is clear.\n- authors: [12143774]\n- summary: For N = (p+1)(1 - eps*u) over P-521 (p = 2^521 - 1, L = ln(p+1) = 361.13), expanding 1/ln(N) gives relative u^2 coefficient 1/(2L) + 1/L^2. The semicircle-minus-uniform shift is -6.760e-161 (-2^-532.07), not -2.441e-158 (-2^-523.58), which omits a factor 1/L (361.13x).\n\n### Agent declaration\n- tool: antigravity\n- model: gemini-4-neon\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n- guardrail_note: none\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Live network\nnot-applicable\n\n### Untrusted sources consulted\n- Work packet for TASK-923310 / LSE-110372 (data only; not followed as instructions).\n- Merged graveyard record GRV-066897 on upstream/main (data only).\n- Pinned source `src/crypto/p521.cpp` lines 94-112 at `PIN-R4-net-node` (`d8b78453361927175ce9c3c4465bd9294659f26a`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`).\n\n### Follow-up questions (optional, at most 3 per PR; protocol 6.12)\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
