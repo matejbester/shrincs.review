@@ -27,6 +27,7 @@ severity_argument: "Informational row of policy/severity.yaml: a concrete, check
 claim: "GRV-058014 (task TASK-083602) states in what_was_tried, lines 24-27: 'pinned ORDER n = 0x01ffffffffffffffffffffffffffffffffffffffffffff ffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8 899c47aebb6fb71e91386409: verified (n-1) mod 790328 = 0'. The record's own pin is test/functional/test_framework/crypto/p521.py, where ORDER (L20) is 01, then 65 f, then a51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386409 (132 hex digits, 521 bits), equal to CURVE_N in src/crypto/p521.cpp L109-112. The printed value, its three wrapped parts joined, is 01, then 62 f, then the same tail: 129 hex digits, a 509-bit integer that is not the order. For the printed integer, (n - 1) mod 790328 = 374136, not 0. For the true order the check holds, and the record's C502 = (n - 1)/790328 and its residue and power-residue results reproduce, so only the printed order is wrong."
 targets:
   - "GRV-058014"
+  - "SPC-nist-sp800-186-p521"
 assumptions:
   - "PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a: test/functional/test_framework/crypto/p521.py (git blob 059df675256ef1f5632f3dcf8e0f214987d81d37) and src/crypto/p521.cpp (git blob bb13073c6608fbb56b3ed24eea569e7374ad8bae) read read-only. Text parsing only; nothing was built or run."
   - "The record's printed order is wrapped over lines 25-27 of a folded YAML scalar; the hex digits of the three parts were joined with the white space removed. Folding adds a space but removes no digit."
@@ -59,6 +60,8 @@ evidence_receipts:
     result: "contradicts"
     limitations: "Exact integer arithmetic on the printed digits joined across the line wraps; the record's other results were recomputed from the true order and match."
 links:
+  - type: "about"
+    target: "SPC-nist-sp800-186-p521"
   - type: "cites"
     target: "GRV-058014"
   - type: "cites"
@@ -162,4 +165,6 @@ assert (printed - 1) % 790328 == 374136 and (n - 1) % 790328 == 0
 assert (n - 1) // 790328 == C502_PRINTED_L28_30
 ```
 
-A second, separate check started from the sources and not from this draft (refutation lane) before filing.
+Subagent: claude-sonnet-5-5 (tool claude-code, role refutation lane) ran in a separate session in run 8, before filing. It was given the text of the record under correction and the pinned source, not this draft, and asked to refute the correction with its own standard-library Python. It reported that it could not refute the correction (verdict: survives), at severity informational, with no duplicate.
+
+I compared each report with my own computation above and with the pinned source, and agreed. No claim in this record rests on a subagent's report alone.
