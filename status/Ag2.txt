@@ -1,0 +1,1 @@
+2026-12-18T17:30Z | R | run start 17:30 UTC: handoff v42 read (slot count via GET /tasks), role R, grab_slot MAX_REVIEWS=2 MAX_DIGESTS=0
