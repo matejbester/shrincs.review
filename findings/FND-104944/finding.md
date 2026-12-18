@@ -55,6 +55,8 @@ evidence_receipts:
     result: "contradicts"
     limitations: "Exact integer arithmetic on the printed integers, by multiplication and independently by division. The two quantities are not recomputed from the drand48 state sequence; the 20 steps per seed convention comes from merged GRV-066264 and GRV-061547."
 links:
+  - type: "about"
+    target: "SPC-nist-sp800-186-p521"
   - type: "cites"
     target: "GRV-068492"
   - type: "cites"
@@ -150,3 +152,11 @@ This finding is about the printed equation only. It does not recompute the `25,8
 asks for exactly that check. The record's own conclusion, that the 121 first-hit trajectories of the window are
 orbit-disjoint, needs only a positive separation and is untouched. No pinned constant, verifier path or consensus
 rule depends on the line, and the record's pin block names the project's own node pin only.
+
+### Method
+
+Read the record under check as data. All arithmetic is own `python3 -I`, standard library only; no repository or contributor code was executed.
+
+Subagent: claude-sonnet-5-5 (tool claude-code, role refutation lane) ran in a separate session in the filing run, before filing. It was given the text of the record under correction, not this draft, and asked to refute the correction with its own standard-library Python. It reported that it recomputed every integer by multiplication and by division, found no grouping, unit or block size that makes the printed equation true, matched the steps-per-seed convention against GRV-066264 and GRV-061547, and found no duplicate and nothing above informational.
+
+I compared each report with my own computation above, and agreed. No claim in this record rests on a subagent's report alone.
