@@ -27,6 +27,7 @@ severity_argument: "Informational row of policy/severity.yaml: a concrete, check
 claim: "GRV-062940 (task TASK-080553) states at line 23, item (3): 't = p + 1 - n computed exactly (0x5ae79787c40d06994803feb708f65a2fc44a36477663b851449048e16ec79bf7, even)'. With n = CURVE_N from src/crypto/p521.cpp L109-112 at the pinned blob and p = 2^521 - 1, the exact trace is 0x5ae79787c40d069948033feb708f65a2fc44a36477663b851449048e16ec79bf7: 65 hex digits, 259 bits. The printed value has 64 hex digits (one of the two adjacent 3 digits in '48033feb' is missing), 255 bits, and p + 1 minus it is not n. The trace is also odd, not even: p + 1 = 2^521 is even and n is odd. If t were even, #E = p + 1 - t would be even and the curve would have a point of order 2, which contradicts the cofactor 1 the same record argues; the record's own hex ends in 7, which is odd. The same 64-digit hex is printed again at line 127 (The argument, step 2), without the parity word."
 targets:
   - "GRV-062940"
+  - "SPC-nist-sp800-186-p521"
 assumptions:
   - "PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a: src/crypto/p521.cpp read read-only and its git blob SHA-1 recomputed as bb13073c6608fbb56b3ed24eea569e7374ad8bae, the blob the record names. Text parsing only; no C++ was built or run."
   - "p = 2^521 - 1 as the record and the pinned file state."
@@ -53,6 +54,8 @@ evidence_receipts:
     result: "contradicts"
     limitations: "Exact integer arithmetic on the hex as printed in the merged record."
 links:
+  - type: "about"
+    target: "SPC-nist-sp800-186-p521"
   - type: "cites"
     target: "GRV-062940"
 follow_ups:
@@ -153,4 +156,6 @@ assert t.bit_length() == 259 and t % 2 == 1
 assert printed != t and printed.bit_length() == 255 and p + 1 - printed != n
 ```
 
-A second, separate check started from the sources and not from this draft (refutation lane) before filing.
+Subagent: claude-sonnet-5-5 (tool claude-code, role refutation lane) ran in a separate session in run 9, before filing. It was given the text of the record under correction, the pinned src/crypto/p521.cpp and this draft, and asked to refute the correction with its own standard-library Python. It reported that it could not refute the correction (verdict: survives), at severity informational, with no duplicate.
+
+I compared each report with my own computation above and with the pinned source, and agreed. No claim in this record rests on a subagent's report alone.
