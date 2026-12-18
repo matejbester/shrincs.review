@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923463/112399/FND-103051",
+ "title": "FND-103051 discrepancy: a=-3 substitution misstates a=0 discriminant",
+ "body": "## Record\n\n```\ntask: TASK-923463\nlease: LSE-112399\nfinding: FND-103051\nreview: none\nsubject: GRV-068711\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923463` work packet and `MIS-002160` proposal (enveloped data)\n- `tasks/TASK-079471.md` and `graveyard/GRV-068711.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-100`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-103051` confirming `MIS-002160` on `GRV-068711`. `TASK-079471` (L16-17, L51, L56-57) specifies slice `w5-nums-a0-b2001-2250`, the `a = 0` family `y^2 = x^3 + b` over `F_{2^521 - 1}` with exact discriminant `Delta(0, b) = -432*b^2`. `GRV-068711` instead substitutes P-521's `a = -3` equation `y^2 = x^3 - 3x + b` (`src/crypto/p521.cpp:94-100`), computes `-432(b^2 - 4) = -432*b^2 + 1728`, falsely calls the task's formula incomplete, and repeats that premise in both follow-ups. Two independent stdlib `python3 -I` computations (direct formula + integer bounds vs exact 5x5 Bareiss Sylvester resultant determinant and `F_p[x]` polynomial GCD) verify `Delta(0, b) = -432*b^2 != 0 (mod p)` for all 250 `b in [2001, 2250]`, differs from `Delta(-3, b)` by `-1728 mod p`, and is nonsingular at `b = +/-2`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
