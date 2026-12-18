@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-923418/112184/FND-102888",
+ "title": "FND-102888 discrepancy: S_960..S_1079 has 42 even twists (17 odd), refuting 38 torsion-free",
+ "body": "## Record\n\n```\ntask: TASK-923418\nlease: LSE-112184\nfinding: FND-102888\nreview: none\nsubject: GRV-066222\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-923418` work packet and `MIS-002144` proposal (enveloped data)\n- `graveyard/GRV-066222.md` and `tasks/TASK-084861.md` at `upstream/main`\n- `PIN-R4-net-node` (`shrincsnet/bitcoin-dev` commit `d8b78453361927175ce9c3c4465bd9294659f26a`): `src/crypto/p521.cpp` (`L94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`) and `doc/p2mr-pqc.md` (`L167-178`, blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`), read-only\n\n## Summary\n\nInformational discrepancy finding `FND-102888` confirming `MIS-002144` on `GRV-066222`. Two independent stdlib `python3 -I` computations (sequential 48-bit LCG + Euler exponentiation + polynomial GCD vs binary jump-ahead LCG + Jacobi + Cantor-Zassenhaus root verification, anchored at `S_1135 -> CURVE_B`) prove that of the `59` Euler-valid seeds in `S_960..S_1079`, `42` twists have rational 2-torsion (`x^3 - 3x - b_k = 0 mod p`), leaving only `17` odd-order twists (`8` also free of `3`-torsion). `GRV-066222`'s `38` `\"torsion-free\"` twists therefore contain at least `21` even-order curves (including its `507`-bit minimum `S_1059`), and odd-order twists force `|D| = 4p - t^2 = 3 (mod 4)`, excluding `2^2 | |D|`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
