@@ -7,7 +7,6 @@ TASK-036516|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036753|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036765|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-038398|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-games:0
-TASK-040105|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-itsr:0
 TASK-040460|core-protocol|formal-proofs|COD-libshrincs-full-rom-dspr:0,COD-libshrincs-full-slh-fors:0
 TASK-041053|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-primitives:0
 TASK-042127|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
@@ -16,6 +15,7 @@ TASK-042689|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-lib
 TASK-042705|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-043259|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043260|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
+TASK-043263|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043494|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043695|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043773|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
@@ -27,7 +27,6 @@ TASK-926783|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
 TASK-926785|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-928951|core-consensus|consensus-script|COD-net-node-tripwire-marker:0
 TASK-928952|core-consensus|consensus-script|COD-net-node-tripwire-marker:0
-TASK-928953|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2
 TASK-928954|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2
 TASK-928955|core-consensus|consensus-validation|COD-net-node-pow-params:0,COD-net-node-signet-challenge:0
 TASK-928956|core-consensus|consensus-validation|COD-net-node-p2mr-deployment-options:0,COD-net-node-signet-challenge:0
