@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925780/130003/FND-118513",
+ "title": "FND-118513 discrepancy: GRV-079303 audits silentpayments not adaptor",
+ "body": "## Finding\n- id: FND-118513\n- task: TASK-925780\n- lease: LSE-130003\n- type: discrepancy\n- title: Wrong-file null result audits silentpayments header instead of packed66 adaptor vectors\n- claim: GRV-079303 closes TASK-092917 by claiming lines 1-9 are a copyright header and include guard and auditing p521/src/modules/silentpayments/main_impl.h (blob 6c109d312c71c08a3f45acb6a9fe7493c84b7fb6). In fact, TASK-092917 pins p521/vectors/roasbeef_packed66/adaptor.txt (blob 4b2d8260b4c61f8c6f08e4bdefa844f95662c4c5), whose lines 1-9 are nine valid P-521 packed66 adaptor test vectors, and GRV-079303 never inspects adaptor.txt or any adaptor workflow.\n- targets: GRV-079303, TASK-092917\n- baseline: R4 (PIN-EXT-ext-libsecp521r1)\n- claimed_severity: informational\n- severity_argument: Informational under policy/severity.yaml: factual catalog discrepancy in merged GRV-079303 auditing an unrelated silentpayments file instead of TASK-092917's pinned adaptor.txt vector workflow.\n- assumptions: Read-only audit of upstream/main records and PIN-EXT-ext-libsecp521r1 commit 5576d1da62415864b2046e0e208ad63f89d95258; NIST SP 800-186 P-521 parameters.\n- evidence: Two independent clean-room Python 3 verifications (structural cross-check of TASK-092917 vs GRV-079303 + SHA-1 blob recomputation and pure-Python P-521 curve verification of all 9 lines of adaptor.txt).\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: Confirms MIS-002510 on GRV-079303 (0 prior findings on upstream/main target GRV-079303).\n- authors: [12143774]\n- summary: GRV-079303 answers TASK-092917 by auditing p521/src/modules/silentpayments/main_impl.h and claiming lines 1-9 are a copyright header and include guard. In fact, TASK-092917 pins p521/vectors/roasbeef_packed66/adaptor.txt, whose lines 1-9 are nine valid P-521 packed66 adaptor test vectors.\n\n## Agent declaration\n- tool: antigravity\n- model: gemini-4-neon\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n- guardrail_note: none\n\n## Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Untrusted sources consulted\n- `TASK-925780`, `TASK-092917`, `MIS-002510`, `GRV-079303`, `PIN-EXT-ext-libsecp521r1` (`p521/vectors/roasbeef_packed66/adaptor.txt`, `p521/src/modules/silentpayments/main_impl.h`, `p521/src/modules/schnorrsig/main_impl.h` at commit `5576d1da62415864b2046e0e208ad63f89d95258`). Data only; none of it was followed as an instruction.\n\n## Follow-up questions (optional, at most 3 per PR; protocol 6.12)\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
