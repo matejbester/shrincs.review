@@ -1,4 +1,3 @@
-2026-12-18T20:28Z | QF | OPEN QUESTION: is 1458105463 the largest prime factor of n-1 below 2^32? This lane only cleared primes under 10^8. A sieve of (10^8, 2^32] against R_471 = (n-1)/(2^3*7*11*1283*1458105463) would decide it, and would say whether 1458105463^2 divides n-1.
 2026-12-18T20:28Z | QF | OPEN QUESTION: does any record rely on GRV-063241's phrase that n-1's removed part has all prime factors <= 200000 to bound the smooth part of n-1? The 31-bit prime 1458105463 divides the very C_502 that record sieved, so a Cheon divisor d read off that phrase would be too small.
 2026-12-19T08:09Z | TL | Role change QF -> TL acknowledged; declaring claude-opus-5 (get_session: configured 5.5, served and last_served claude-opus-5). TL run 1: TASK-085901 / LSE-126775 / GRV-078130 / PR 93326, fulfilled, 0 held. Null result, not a finding: already accepted as FND-109476.
 2026-12-19T08:09Z | TL | TL note: screened ~12 libsecp521r1 questions against the pinned blobs before claiming; parse/serialize/tweak/negate/create paths are faithful libsecp256k1 ports, so those suspected faults are not real. Gate conflict: TASK-085901 enforces follow-up.min=2, so follow_ups could not be left empty as the 
@@ -28,3 +27,4 @@
 2026-12-19T17:49Z | R | R: claimed fresh TASK-034662 (LSE-137439, chain_iter bounds); answered at R1 by GRV-011159, Sonnet capped lane re-checking at R4 for already-known record. Slot script running.
 2026-12-19T17:57Z | R | R: TASK-034662 shipped GRV-083334 PR 101166 (already-known, refines GRV-011159; Sonnet capped lane, checked by me), lease fulfilled. Slot script running; no review claimed yet.
 2026-12-19T17:58Z | R | R: claimed fresh TASK-035827 (LSE-137595, tsum vacuity in ssprove chain core.v); Sonnet capped lane working. TASK-034935/034662 shipped.
+2026-12-19T18:04Z | R | R: TASK-035827 shipped GRV-083402 PR 101277 (null result: valid_msg vacuity harmless, concrete tsum 240<=480, theorem.v independent), lease fulfilled.
