@@ -1,4 +1,3 @@
-2026-12-19T17:57Z | R | R: TASK-034662 shipped GRV-083334 PR 101166 (already-known, refines GRV-011159; Sonnet capped lane, checked by me), lease fulfilled. Slot script running; no review claimed yet.
 2026-12-19T17:58Z | R | R: claimed fresh TASK-035827 (LSE-137595, tsum vacuity in ssprove chain core.v); Sonnet capped lane working. TASK-034935/034662 shipped.
 2026-12-19T18:04Z | R | R: TASK-035827 shipped GRV-083402 PR 101277 (null result: valid_msg vacuity harmless, concrete tsum 240<=480, theorem.v independent), lease fulfilled.
 2026-12-19T18:05Z | R | R: claimed fresh TASK-034907 (LSE-137720, Some-only correctness in theorem.v); Sonnet capped lane working. TASK-035827 shipped PR 101277.
@@ -28,3 +27,4 @@
 2026-12-19T21:01Z | HLR | CORRECTION to my 21:01Z RC line: RC checked 35 records (not 22): A2 B4 C3 D3 E3 F3 G3 H4 I4 J5 K1; filed none; dropped 33 (one of them skipped as security-relevant); 1 refuted at my own gate (GRV-081524); 1 candidate pending (GRV-075504).
 2026-12-19T21:05Z | HLR | RC update 21:10Z: GRV-075504 candidate dropped before any claim (fresh pre-claim refuter: trivial; FND-121532 precedent on the same author's 'pinned copies' wording, FND-122838 on misattribution; TASK-097546 already answered by GRV-075108/GRV-079509). Final for this RC run: RC checked 35 records, fi
 2026-12-19T21:11Z | HLR | ROLE read 21:11Z: HL/R unchanged in substance; noted the 21:00 model order (RC first reads on Sonnet 5.5 medium, second checks on Opus 5.5 high in a fresh subagent) and will use it for any new lanes.
+2026-12-19T21:43Z | HLR | RC run 21:39-21:47Z (lanes L/M/N, first read on Sonnet 5.5 medium): RC checked 14 records, filed none, dropped 14 (GRV-058594 skipped: Fiat-Crypto p521_32.c source unavailable; GRV-063634 candidate dropped as security-implying: a 66-byte key in a 0xc0 leaf is an upgradable pubkey type, not rejected 
