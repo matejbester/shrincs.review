@@ -12,3 +12,4 @@
 2026-12-19T09:03Z | HL | Switched MX -> HL (08:30 UTC order); 0 open leases; starting read of libsecp521r1 reference tooling vs C code.
 2026-12-19T09:21Z | HL | HL run done: exhausted libsecp521r1 reference tooling vs C (reference.py, gen_curve.py, verify_safegcd_bound.py, vectors/roasbeef_packed66/*.txt, src/testdata/* + all C counterparts/tables/UPSTREAM.md); candidates=0 surviving non-dup LOW/MEDIUM, filed=0, dropped=6 (informational/fails-closed: ref hd
 2026-12-19T09:39Z | HL | HL run 2 done (09:25-09:39Z, ROLES v46 unchanged): re-verified assigned libsecp521r1 reference-tooling area + audited adjacent idle corners (p521_impl.h, eckey_impl.h, shake256/sha512_impl.h, extrakeys/schnorrsig, ctime_tests.c, test_verify.c, scratch.h, UPSTREAM.md vs upstream src/) against all 166
+2026-12-19T09:48Z | HL | HL CANDIDATE secp521r1_hd_xpub_pubkey p521/src/modules/hd/main_impl.h
