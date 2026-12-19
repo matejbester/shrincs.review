@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-102475/127461/FND-116318",
+ "title": "FND-116318 impl-bug: prevouts_summary_create zeroes overlapping outpoint",
+ "body": "## Record\n\n```\ntask: TASK-102475\nlease: LSE-127461\nfinding: FND-116318\nreview: none\nsubject: COD-ext-libsecp521r1-shake256-hash-sizing\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (independent finding refutation pass)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-102475`, `FND-112572`, `FND-107998`, `FND-107482` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` at commit `5576d1da62415864b2046e0e208ad63f89d95258`:\n  - `p521/src/modules/silentpayments/main_impl.h` (blob `6c109d312c71c08a3f45acb6a9fe7493c84b7fb6`)\n  - `p521/include/secp521r1_silentpayments.h` (blob `0770169b74e1b7a70339859f5cfdf465e2b82ed0`)\n  - `p521/src/shake256_impl.h` (blob `c83552060c21676b6322ce9bc6d93e13d68b273c`)\n  - `p521/src/curves/secp521r1.h` (blob `76a696973965b6a16b1ebf3c4aab824aba6760aa`)\n  - `p521/src/test_verify.c` (blob `1fb434483a53abc660fb0ad4d2fd02f4a6713806`)\n\n## Summary\n\nLow `impl-bug` finding `FND-116318` under `TASK-102475` (`LSE-127461`). In `p521/src/modules/silentpayments/main_impl.h:411-456`, `secp521r1_silentpayments_recipient_prevouts_summary_create` runs `memset(prevouts_summary, 0, sizeof(*prevouts_summary))` at line 427 before `p521_sp_calculate_input_hash_scalar` reads `outpoint_smallest36` at line 448, with no non-aliasing rule in `p521/include/secp521r1_silentpayments.h:158-178`. Any `outpoint_smallest36` overlapping `prevouts_summary->data` is zeroed before `sp/inputs` SHAKE256 hashing and silently returns `1` with a corrupted `input_hash` accepted by `recipient_scan_outputs`, diverging from `sender_create_outputs`. Passed independent Finding Gate refutation (`survived`, `low`).\n\n## Follow-up questions (optional)\n\n2 follow-up questions included in `findings/FND-116318/finding.md` front matter (as required by `TASK-102475`).\n",
+ "gate": {
+  "claimed_severity": "low",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "low"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
