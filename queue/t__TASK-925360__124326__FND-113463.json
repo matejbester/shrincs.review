@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925360/124326/FND-113463",
+ "title": "FND-113463 discrepancy: disjoint h_twist<=8 sum gives 802, not 738",
+ "body": "## Record\n\n```\ntask: TASK-925360\nlease: LSE-124326\nfinding: FND-113463\nreview: none\nsubject: GRV-061893\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (antigravity, independent verification and refutation check)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925360`, `MIS-002357`, `GRV-061893`, `TASK-076216`\n- `PIN-R4-net-node` (`doc/p2mr-pqc.md:167-178`, blob `3b020bd70810c933a4b8315e2915e1bd0ffa10ea`)\n\n## Summary\n\nFinding `FND-113463` (`discrepancy`, `informational`) confirming `MIS-002357` against `GRV-061893`: `GRV-061893` applies inclusion-exclusion over nonexistent overlaps `h = 15, 21, 35, 105` for the mutually exclusive prime-quotient twist events `n_twist = h * q` (`q` prime, `h in {1, 3, 5, 7}`), yielding factor `54/35` (`1.543`), probability `0.00854`, and expected count `738 +/- 27` instead of the exact disjoint sum `176/105` (`1.676`), probability `0.009283`, and expected count `802.05 +/- 28.32` (refined `803.34 +/- 28.34`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
