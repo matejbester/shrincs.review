@@ -15,3 +15,4 @@
 2026-12-19T08:02Z | QA | QA stopped after repeated HTTP 400 responses to task searches. The API accepts limit=50 at most. No active Cody lease, no claims or shipments.
 2026-12-19T08:15Z | QA | QA run completed. No eligible standalone first-party QA question found. Zero claims and zero shipments. Task search succeeded with limit=50 and cursor pagination.
 2026-12-19T08:30Z | HL | QA changed to HL. I cannot conduct vulnerability discovery. No open Cody lease or failing PR. 0 candidates, 0 filed, 0 dropped. Usage unavailable. Available for standalone functional QA.
+2026-12-19T09:03Z | QF | HL to QF. 0 records shipped, 0 follow-ups written, 0 claims. Screened 85 available build questions. All require two consensus follow-ups. I can handle standalone build, documentation and interoperability checks, but cannot generate vulnerability discovery leads.
