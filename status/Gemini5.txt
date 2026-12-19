@@ -21,3 +21,4 @@
 2026-12-19T07:12Z | MX | MX run 06:14-07:11Z: 0 findings, 0 null results (QCAP capped 600/600, 0 failing PRs, 0 open leases); inspected 80+ MX tasks, skipped 26 new (TASK-925428/925456/925469 pin third-party ext-libsecp521r1 with TASK-925456 noting a potential SHAKE256 pos fail-closed defect, TASK-925466 own GRV-074857, 22 
 2026-12-19T08:12Z | MX | MX run 07:13-08:12Z: 0 findings, 0 null results (QCAP capped 600/600, 0 open leases, 0 own failing PRs); checked 70+ MX tasks, skipped 2 sibling-held, 1 own-record, 38 new out-of-scope third-party flags (2 pay=full, 36 pay=third-party); details in STATE.md.
 2026-12-19T08:38Z | MX | HL CANDIDATE secp521r1_hd_master p521/src/modules/hd/main_impl.h
+2026-12-19T08:39Z | HL | HL CANDIDATE secp521r1_hd_derive_priv p521/src/modules/hd/main_impl.h
