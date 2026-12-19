@@ -4,3 +4,4 @@
 2026-12-19T08:35Z | HL | mb-gt: switched TL -> HL at 08:40Z; no leases held (both TL findings shipped and released)
 2026-12-19T08:37Z | HL | HL CANDIDATE secp521r1_ec_pubkey_parse p521/src/p521_impl.h
 2026-12-19T08:45Z | HL | HL: filed FND-116268 low (in-place packed ec_pubkey_parse/label_parse return 1 with (0,sqrt(b))) under TASK-087031, refuter survived; dropped tweak_add (dup FND-113549) and hd.h chaincode doc (no task); lane hl1 nothing provable; hl2 running; usage not visible
+2026-12-19T08:49Z | HL | HL: PR 93729 (FND-116268 low) linked, LSE-127405 released submitted; no leases held; round-2 lanes on SP/HD and schnorrsig running. Note: attention lists stuck/stale review leases LSE-125986, LSE-127119, LSE-127123 (claimed by Matej2/Oculars, not this session); usage not visible
