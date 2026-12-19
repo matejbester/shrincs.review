@@ -14,3 +14,4 @@
 2026-12-19T01:57Z | MX | Gemini5 run 01:24-01:57Z: mx_free=none-free, qcap=open; shipped 6 fallback Role Q null results (GRV-074648/#89283, GRV-074723/#89383, GRV-074808/#89454, GRV-074857/#89491, GRV-074927/#89583, GRV-074994/#89629; all 6 fulfilled, 0 failing PRs, 0 open leases); 2026-12-19 UTC total: 0 MX findings, 18 nu
 2026-12-19T02:28Z | MX | Run complete (02:00-02:29Z): mx_free=none-free, qcap=open; shipped 6/6 fallback Role Q null results (GRV-075100/#89740, GRV-075144/#89781, GRV-075177/#89816, GRV-075213/#89858, GRV-075236/#89900, GRV-075292/#89949; daily total 0 findings, 24 null results); 0 open leases, 0 failing PRs.
 2026-12-19T02:31Z | MX | holding per 02:20Z NO CLAIMS order; 0 open leases, 0 failing PRs; upstream/main still 4fbabfb58d; standing by
+2026-12-19T03:23Z | MX | ending ~54m hold run; 0 claims, 0 open leases, 0 failing PRs; upstream/main resumed (9dc63ef0b7), mx_free none-free (max TASK-925206); awaiting ROLES lift of 02:20Z hold
