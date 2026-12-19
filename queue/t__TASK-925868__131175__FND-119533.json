@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925868/131175/FND-119533",
+ "title": "FND-119533 discrepancy: table-size equality claim fails on 16-bit int",
+ "body": "## Record\n\n```\ntask: TASK-925868\nlease: LSE-131175\nfinding: FND-119533\nreview: none\nsubject: GRV-080355\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925868`, `MIS-002543`, `GRV-080355`, `TASK-093669`, `FND-116708` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258` (`src/assumptions.h:22-47`, `p521/src/precomputed_ecmult.h:17-25`, `p521/src/ecmult_compute_table_impl.h:16-35`, `p521/src/precompute_ecmult.c:37-83`)\n\n## Summary\n\nDiscrepancy finding `FND-119533` (`informational`) confirming `MIS-002543` against merged `GRV-080355` under `TASK-925868` (`LSE-131175`). Two independent clean-room Python computations confirm that `GRV-080355`'s unqualified claim of `1 << (window_g - 2) == 1L << (window_g - 2)` with no signed overflow for `ECMULT_WINDOW_SIZE` in `2..24` fails on 16-bit-int LP32 hosts permitted by `src/assumptions.h:27` (`w = 17..24` triggers shift UB and narrows `table_size` to `-32768` or `0`), corroborating `FND-116708`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
