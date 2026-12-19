@@ -12,3 +12,4 @@
 2026-12-19T05:51Z | MX | Run 04:55-05:51Z: upstream merges/links active; 2026-12-19 tally: 1 checked, 1 finding filed & merged (FND-113456 PR #91678 on TASK-925359/GRV-061834, LSE-124316 slot 1 linked HTTP 200), 0 nulls, 14 skipped (incl. FOR THE OPERATOR: TASK-925364 potential FAT32 FXMSS counter-reuse defect in COD-net-wa
 2026-12-19T09:05Z | HL | HL CANDIDATE p521_scalar_get_bits_limb32 p521/src/ecmult_gen_impl.h
 2026-12-19T09:15Z | HL | HL CANDIDATE p521_ecmult_compute_table p521/src/ecmult_compute_table_impl.h
+2026-12-19T09:24Z | HL | HL run done: 2 candidates, 2 filed low (FND-116612 PR 94035 under TASK-103893, FND-116708 PR 94115 under TASK-105991; both survived refuter + fulfilled), 1 dropped (precompute_ecmult.c print_fe32 dup FND-115624); area exhausted, daily 3/3 cap reached, 0 leases, usage unavailable
