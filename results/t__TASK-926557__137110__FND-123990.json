@@ -1,0 +1,9 @@
+{
+ "id": "t__TASK-926557__137110__FND-123990",
+ "branch": "t/TASK-926557/137110/FND-123990",
+ "status": "rejected",
+ "pr": null,
+ "url": null,
+ "message": "branch must have exactly one commit on top of upstream main (has 0)",
+ "at": "2026-12-19T17:44:27Z"
+}
