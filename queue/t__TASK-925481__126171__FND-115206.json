@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925481/126171/FND-115206",
+ "title": "FND-115206 discrepancy: tight-core record misses non-center first hits",
+ "body": "## Record\n\n```\ntask: TASK-925481\nlease: LSE-126171\nfinding: FND-115206\nreview: none\nsubject: GRV-076479\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925481`, `MIS-002419`, `GRV-076479`, `TASK-084391`, `GRV-066264`, `GRV-054161`, `GRV-058548`, `FND-103179`\n- `PIN-R4-net-node` (`src/crypto/p521.cpp:94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`)\n\n## Summary\n\nFinding `FND-115206` (`discrepancy`, `informational`) confirming `MIS-002419` against `GRV-076479`: `GRV-076479` falsely claims that only center `t = 871002724` (`k = 1135`) has an enumerated first-hit prime-order index in the tight core `[871002424, 871003024]` (`1/1` 521-bit, all 600 neighbors unconstrained), whereas prior merged `GRV-066264` already enumerated principal-root core hits `t = 871002723` (`k = 512`) and `t = 871002725` (`k = 654`) (partial mean `767`, `3/3` 521-bit) and `GRV-054161`/`GRV-058548` add either-sign core witness `t = 871002664` (`k = 241`, sign `-`, `4/4` 521-bit).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
