@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925951/132151/FND-120335",
+ "title": "FND-120335 discrepancy: GRV-080724 overlooks pre-zeroed out66 buffer",
+ "body": "## Record\n\n```\ntask: TASK-925951\nlease: LSE-132151\nfinding: FND-120335\nreview: none\nsubject: GRV-080724\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925951` work packet (`MIS-002564`, enveloped data)\n- `graveyard/GRV-080724.md` and `findings/FND-113317/finding.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/src/test_verify.c:753-777`, `p521/src/p521_impl.h:40-45,262-326`, `p521/src/modules/extrakeys/main_impl.h:64-80`, `p521/include/secp521r1.h:110-128`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-120335` confirming `MIS-002564` on `GRV-080724` (`TASK-102389`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm that `GRV-080724` (`L6`, `L76`) overstates `secp521r1_keypair_sec` `NULL`-keypair output-zeroing coverage: `secp521r1_ec_pubkey_serialize` at `test_verify.c:766` executes `memset(output, 0, len)` (`p521_impl.h:318`) with `len = 66` before `secp521r1_pubkey_load` rejects `zero_pk`, and lines `768-771` do not modify `out66`. Thus `kp_sec_fn(ctx, out66, NULL)` at line `772` receives an already-zeroed buffer, and `memcmp(out66, z66, 66) == 0` at line `774` passes even if `memset(seckey66, 0, 66)` at `modules/extrakeys/main_impl.h:67` is deleted or reordered. No library implementation defect is claimed.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
