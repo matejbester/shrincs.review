@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925718/129056/FND-117717",
+ "title": "FND-117717 discrepancy: GRV-079127 false n-1/0 split-G coverage",
+ "body": "## Record\n\n```\ntask: TASK-925718\nlease: LSE-129056\nfinding: FND-117717\nreview: none\nsubject: GRV-079127\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925718` work packet (`MIS-002501`, enveloped data)\n- `graveyard/GRV-079127.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/src/tests_exhaustive.c:185-222,252-277`, `p521/src/ecmult_impl.h:207-233,460-466`, `p521/src/ecmult_gen_impl.h`, `p521/src/ecmult_const_impl.h`, `p521/src/tests.c:366-415`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-117717` confirming `MIS-002501` on `GRV-079127` (`TASK-097850`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm that `GRV-079127` (`L6`, `L82`, `L90`) falsely states that full-order tests reach the generator-only `p521_ecmult` split-G path for scalars `0` and `n - 1`: `p521/src/tests_exhaustive.c:195` calls `p521_ecmult(&r_var, NULL, NULL, &s)` only for positive `i = 1..64` (where `w1 = 0`), BEFORE `p521_scalar_negate(&s, &s)` at `L201`; lines `202-206` call only `p521_ecmult_gen`, `p521_ecmult_const`, and `p521_gej_neg` (neither `ecmult_gen_impl.h` nor `ecmult_const_impl.h` calls `p521_scalar_split_g`). Scalar `0` at `tests_exhaustive.c:216` is excluded by `if (ng != NULL && !p521_scalar_is_zero(ng))` at `ecmult_impl.h:216`, and the randomized cross-check at `tests_exhaustive.c:275` passes nonzero `k1` and finite `pAj`, taking the non-split `else` branch at `ecmult_impl.h:229-232`. No arithmetic defect is claimed, but `n - 1` is an untested coverage gap on generator-only split-G.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
