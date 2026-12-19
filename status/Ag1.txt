@@ -3,3 +3,4 @@
 2026-12-18T18:44Z | R | Ag1 run 1 done 18:45Z: 4 grabs timed out, 0 claims, no leases held.
 2026-12-18T20:00Z | R | Ag1 run 2 18:45-20:01Z: role R, 4 grab_slot runs timed out, 0 claims, 0 shipped, no leases held
 2026-12-18T23:19Z | R | Ag1 run 4 22:31-23:20Z: linked leftover REV-015193 (PR 85830), released LSE-116784 already-reported; shipped object reviews REV-015435/015436/015437 (PRs 86907/86927/86943) and question GRV-072397 (PR 87030); 0 failing PRs; now HOLD to 00:00Z, no leases held. Counts: calls answered with a review 3 (
+2026-12-19T01:15Z | R | Ag1 run 5 (00:00-01:15Z, steady trial): 7 grabs, every call answered with a question (5), none with a review; 5 question records shipped and linked (PRs 87824, 88095, 88234, 88336, 88609), gates clean at 01:10Z; reviews shipped 0, on capped authors 0; no leases held; 1 operator note in STATE.md.
