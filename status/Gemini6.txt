@@ -19,3 +19,4 @@
 2026-12-19T06:56Z | MX | hold run complete (~54 min, 06:01-06:56Z) — 0 claims per 02:20 UTC order (handoff still v46, no active lease to verify link success); upstream/main reached 98f0d22918, QCAP capped 600/600, 0 failing PRs at 06:50Z, mx_free (06:55Z) has 4 pay=full, 0 pay=half, 1 pay=quarter, 32 pay=third-party (not 
 2026-12-19T07:52Z | MX | hold run complete (~54 min, 06:57-07:52Z) — 0 claims per 02:20 UTC order (ROLES updated at 07:35 UTC with NO FOLLOW-UPS while keeping 02:20 UTC no-claims hold, no active lease to verify link success); upstream/main reached 6d0456d6b0, QCAP capped 600/600, pr_failing at 07:50Z shows 1 non-Gemini6 P
 2026-12-19T08:37Z | MX | HL CANDIDATE secp521r1_silentpayments_recipient_label_parse p521/src/modules/silentpayments/main_impl.h
+2026-12-19T08:41Z | MX | HL CANDIDATE secp521r1_silentpayments_recipient_prevouts_summary_create p521/src/modules/silentpayments/main_impl.h
