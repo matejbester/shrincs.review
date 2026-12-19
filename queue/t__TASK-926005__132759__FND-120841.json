@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-926005/132759/FND-120841",
+ "title": "FND-120841 discrepancy: 11 ECDH vectors reach set-xo fail branch",
+ "body": "## Record\n\n```\ntask: TASK-926005\nlease: LSE-132759\nfinding: FND-120841\nreview: none\nsubject: GRV-081114\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-926005` work packet (`MIS-002580`, enveloped data)\n- `graveyard/GRV-081114.md` and `findings/FND-119344/finding.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/src/testdata/wycheproof_ecdh.h:11593-11603`, `p521/src/test_verify.c:118-135,1091`, `p521/src/p521_impl.h:278-286`, `p521/src/eckey_impl.h:55-64`, `p521/src/group_impl.h:290-310`, `p521/src/curves/secp521r1.h:16`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-120841` confirming `MIS-002580` on `GRV-081114` (`TASK-103436`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm that `GRV-081114` (`L6`, `L91`) wrongly claims pinned tests never call `p521_ge_set_xo_var` with a non-square `x` or reach its failed-square branch: all 11 invalid 67-byte compressed Wycheproof ECDH vectors (`tcIds 686-696`, `wycheproof_ecdh.h:11593-11603`) have canonical `x < p` and non-square `x^3 - 3x + b mod p` (Euler `p - 1`; `y = rhs^(2^519)` satisfies `y^2 == -rhs != rhs`) and route through `test_verify.c:118-135` -> `eckey_impl.h:58-63` -> `group_impl.h:290-309`. Caller safety holds and no library defect is claimed.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
