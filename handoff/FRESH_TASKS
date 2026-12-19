@@ -3,11 +3,11 @@ TASK-034392|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
 TASK-035036|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-035056|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-035947|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
+TASK-036765|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-040105|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-itsr:0
 TASK-040460|core-protocol|formal-proofs|COD-libshrincs-full-rom-dspr:0,COD-libshrincs-full-slh-fors:0
 TASK-041045|core-protocol|formal-proofs|COD-libshrincs-full-rom-primitives:0,COD-libshrincs-full-theorems:0
 TASK-041053|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-primitives:0
-TASK-042121|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-042128|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-042689|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
 TASK-042705|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
