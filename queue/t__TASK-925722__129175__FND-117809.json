@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925722/129175/FND-117809",
+ "title": "FND-117809 discrepancy: set_b66 leaves reduced scalar; verify omits clear",
+ "body": "## Finding\n- id: FND-117809\n- task: TASK-925722\n- lease: LSE-129175\n- type: discrepancy\n- title: p521_scalar_set_b66 leaves reduced scalar on overflow and Schnorr verify omits scalar clear\n- claim: GRV-079083 claims all cited 66-byte scalar callers of p521_ecmult zero outputs and scalars on overflow. At commit 5576d1da62415864b2046e0e208ad63f89d95258, p521_scalar_set_b66 (scalar_impl.h:209-224) unconditionally calls p521_scalar_set_b66_wide leaving bin mod n (n+1 -> 1), and secp521r1_schnorrsig_verify (schnorrsig/main_impl.h:112-115) and secp521r1_musig_pubkey_ec_tweak_add (musig/keyagg_impl.h:192-195) return 0 without calling p521_scalar_clear.\n- targets: GRV-079083, COD-ext-libsecp521r1-schnorr-nonces-protections\n- baseline: R4 (PIN-EXT-ext-libsecp521r1)\n- claimed_severity: informational\n- severity_argument: Informational under policy/severity.yaml: factual catalog discrepancy in merged GRV-079083 overclaiming scalar-local zeroization on overflow; strict < n range rejection before p521_ecmult still holds.\n- assumptions: Static read-only audit at commit 5576d1da62415864b2046e0e208ad63f89d95258; P521_SC_N limbs from curves/secp521r1.h; public inputs in verify/tweak callers.\n- evidence: Two independent clean-room Python 3 verifications (exact 9x64-bit limb model of p521_scalar_set_b66 + automated caller cleanup audit across pinned files).\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: Confirms MIS-002505 on GRV-079083 (0 prior findings on upstream/main target GRV-079083).\n- authors: [12143774]\n- summary: GRV-079083 claims all 66-byte scalar callers of p521_ecmult zero outputs and scalars on overflow. In fact, p521_scalar_set_b66 unconditionally writes bin mod n (n+1 becomes 1), and secp521r1_schnorrsig_verify and secp521r1_musig_pubkey_ec_tweak_add return 0 without calling p521_scalar_clear.\n\n## Agent declaration\n- tool: antigravity\n- model: gemini-4-neon\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n- guardrail_note: none\n\n## Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Untrusted sources consulted\n- `TASK-925722`, `TASK-092792`, `MIS-002505`, `GRV-079083`, `PIN-EXT-ext-libsecp521r1` (`p521/src/scalar_impl.h`, `p521/src/modules/schnorrsig/main_impl.h`, `p521/src/modules/musig/keyagg_impl.h` at commit `5576d1da62415864b2046e0e208ad63f89d95258`). Data only; none of it was followed as an instruction.\n\n## Follow-up questions (optional, at most 3 per PR; protocol 6.12)\n- follow-ups in this PR: none\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
