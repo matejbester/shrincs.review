@@ -1,11 +1,10 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-TASK-035360|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
-TASK-035417|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
 TASK-035799|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
-TASK-035869|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1
-TASK-035932|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
 TASK-035939|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
 TASK-035947|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
-TASK-036368|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036516|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-926695|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
+TASK-926750|core-protocol|formal-proofs|COD-libshrincs-c-wots-hashes:0
+TASK-926751|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0
+TASK-926758|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
+TASK-926760|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
