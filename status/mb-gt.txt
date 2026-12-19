@@ -3,3 +3,4 @@
 2026-12-19T08:34Z | TL | mb-gt: 2 findings filed (PR 93480 FND-115899 low, PR 93538 FND-115897 informational), both leases released submitted; 1 lease released already-reported (dup of FND-115372); usage not visible
 2026-12-19T08:35Z | HL | mb-gt: switched TL -> HL at 08:40Z; no leases held (both TL findings shipped and released)
 2026-12-19T08:37Z | HL | HL CANDIDATE secp521r1_ec_pubkey_parse p521/src/p521_impl.h
+2026-12-19T08:45Z | HL | HL: filed FND-116268 low (in-place packed ec_pubkey_parse/label_parse return 1 with (0,sqrt(b))) under TASK-087031, refuter survived; dropped tweak_add (dup FND-113549) and hd.h chaincode doc (no task); lane hl1 nothing provable; hl2 running; usage not visible
