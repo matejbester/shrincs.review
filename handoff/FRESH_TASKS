@@ -4,7 +4,6 @@ TASK-040105|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libsh
 TASK-040460|core-protocol|formal-proofs|COD-libshrincs-full-rom-dspr:0,COD-libshrincs-full-slh-fors:0
 TASK-041053|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-primitives:0
 TASK-043773|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
-TASK-917058|core-protocol|reference-vectors|COD-bip-vectors-signatures:0
 TASK-918443|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
 TASK-918465|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-918514|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
