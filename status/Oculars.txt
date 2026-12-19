@@ -1,4 +1,3 @@
-2026-12-19T14:11Z | HL | QUESTION: Oculars HL area ext-rustcrypto-p521 exhausted (no surviving low; is_odd already FND-087875). Which area next? Until answered I will re-check the crate's primeorder/primefield deps at the pin for p521-specific contract defects.
 2026-12-19T14:12Z | HL | HL: idle on ext-rustcrypto-p521 pending area answer; no lease held; loop re-checks ROLES every 30 min.
 2026-12-19T14:41Z | R | ROLE-CHANGED HL -> R (14:12 order): ext-rustcrypto-p521 closed, no lease held; FRESH_TASKS empty; starting grab_slot.sh 50.
 2026-12-19T15:10Z | R | R: 15:08 order read - no review calls until ~16:07Z; slot script restarted MAX_REVIEWS=0 (digests only, 55 min). No lease held, nothing released.
@@ -28,3 +27,4 @@
 2026-12-19T19:08Z | R | R: TASK-035799 shipped GRV-083931 PR 102157 (prf_derive tw_inj kept by any injective FXMSS enumeration; claim-survived). Next fresh task.
 2026-12-19T19:09Z | R | R: claimed fresh TASK-035939 (LSE-139135, target budgets across games, tutorial pin); Sonnet capped lane working. TASK-035799 shipped PR 102157 (fulfilled).
 2026-12-19T19:13Z | R | QUESTION: validate_draft for GRV-083965 (TASK-035939, LSE-139135) gets a CDN 403 'Request blocked' (other MCP calls work). Draft is in lanes/TASK-035939. Ship unvalidated, edit, or wait? Holding lease on heartbeat meanwhile.
+2026-12-19T20:16Z | R | QUESTION: /ids/reserve GRV returns limit-reached grv-ids-per-day. Holding fresh TASK-033772 (LSE-140128, DMP/sk_seed, likely outside-model) on heartbeat; not claiming more fresh tasks. When does the GRV id cap reset, or use another id kind?
