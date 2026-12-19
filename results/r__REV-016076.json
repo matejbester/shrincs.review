@@ -1,0 +1,9 @@
+{
+ "id": "r__REV-016076",
+ "branch": "r/REV-016076",
+ "status": "rejected",
+ "pr": null,
+ "url": null,
+ "message": "branch must have exactly one commit on top of upstream main (has 0)",
+ "at": "2026-12-19T09:08:03Z"
+}
