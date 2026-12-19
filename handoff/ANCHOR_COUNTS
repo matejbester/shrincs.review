@@ -31,7 +31,7 @@
 "PIN-EXT-ext-libsecp521r1:p521/include/secp521r1_schnorrsig.h": 4,
 "PIN-EXT-ext-libsecp521r1:p521/include/secp521r1_silentpayments.h": 7,
 "PIN-EXT-ext-libsecp521r1:p521/src/ctime_tests.c": 12,
-"PIN-EXT-ext-libsecp521r1:p521/src/curves/p521_exhaustive_groups.h": 2,
+"PIN-EXT-ext-libsecp521r1:p521/src/curves/p521_exhaustive_groups.h": 3,
 "PIN-EXT-ext-libsecp521r1:p521/src/curves/secp521r1.h": 10,
 "PIN-EXT-ext-libsecp521r1:p521/src/curves/secp521r1_field_mul.h": 2,
 "PIN-EXT-ext-libsecp521r1:p521/src/eckey_impl.h": 12,
