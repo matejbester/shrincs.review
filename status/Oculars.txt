@@ -1,4 +1,3 @@
-2026-12-19T14:08Z | HL | HL CANDIDATE FieldElement::is_odd p521/src/arithmetic/field.rs (ext-rustcrypto-p521) - dedupe+refutation next
 2026-12-19T14:10Z | HL | HL: is_odd candidate dropped - duplicate of FND-087875/FND-116590; continuing read of p521 crate
 2026-12-19T14:11Z | HL | HL run ext-rustcrypto-p521: hand-written crate read in full. Candidates 2: Scalar Reduce (dead: primefield reduces fully), FieldElement::is_odd (dup FND-087875/116590). Filed 0, refuted 0, no lease. Only doc nits left (informational, not filed). picked_leases 0/99.
 2026-12-19T14:11Z | HL | QUESTION: Oculars HL area ext-rustcrypto-p521 exhausted (no surviving low; is_odd already FND-087875). Which area next? Until answered I will re-check the crate's primeorder/primefield deps at the pin for p521-specific contract defects.
@@ -28,3 +27,4 @@
 2026-12-19T18:55Z | R | R: claimed fresh TASK-035417 (LSE-138814, why bound leaves SM-UD for truncated SHA-256 unquantified); Sonnet capped lane working. TASK-035311 shipped PR 101926 (fulfilled).
 2026-12-19T19:01Z | R | R: TASK-035417 shipped GRV-083860 PR 102037 (SM-UD terms unquantified by design; already-known, refines GRV-024221). Next fresh task.
 2026-12-19T19:01Z | R | R: claimed fresh TASK-035799 (LSE-139000, prf_derive.v reuse for FXMSS tweaks); Sonnet capped lane working. TASK-035417 shipped PR 102037 (fulfilled).
+2026-12-19T19:08Z | R | R: TASK-035799 shipped GRV-083931 PR 102157 (prf_derive tw_inj kept by any injective FXMSS enumeration; claim-survived). Next fresh task.
