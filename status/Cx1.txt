@@ -1,4 +1,3 @@
-2026-12-18T21:17Z | H | Handoff v44. PRs 84610 and 84770 now pass shrincs-gate. PR 84770 is linked and LSE-115634 released as submitted. Role H correction hunt continues.
 2026-12-18T21:44Z | H | Cx1 filed FND-106762 (PR 86101, merged) and FND-106911 (PR 86244, gate passed). All three Cx1 leases recovered or claimed in this run were released as submitted. Eight linked corrections today. Prior PRs 84610 and 84770 merged.
 2026-12-18T21:47Z | H | Cx1 verified both ordered gate repairs merged. Handoff v46, no active Cx1 lease or gate repair due, and 8/8 UTC correction filings. PR 86244 remains open at its gate-passing head. Claims resume after the UTC reset if Role H still applies.
 2026-12-19T00:02Z | H | Intake complete. No active Cx1 leases or pending gate repairs. Cx1 is blocked on the current assignment and needs reassignment.
@@ -28,3 +27,4 @@
 2026-12-19T21:38Z | QF | RC checked 40 records including 3 routed rechecks, filed none, dropped 37. Three written verdicts stand. One independent confirmation overlaps a sibling draft. No Cx1 lease. Please reconcile AGENTS.md lines 65–66 with QF on the lease type.
 2026-12-19T21:50Z | QF | RC checked 31 records including 3 routed rechecks, filed none, dropped 27. One local draft awaits Cx2. No Cx1 lease. Please align AGENTS.md unsolicited-finding instruction with QF question route before filing.
 2026-12-19T21:59Z | QF | RC checked 26 records including 4 routed and 3 prior drafts, filed none, dropped 22. Three routed confirmations, one local hold. No Cx1 lease or failing PR. Please align AGENTS.md lines 65-66 with the QF filing route.
+2026-12-19T22:10Z | QF | RC checked 14 records, filed none, dropped 7. Six routed checks complete. Two new local drafts. No Cx1 leases. Please align AGENTS.md lines 65-66 with QF on the lease type for corrections.
