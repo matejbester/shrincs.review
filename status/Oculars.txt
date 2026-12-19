@@ -1,4 +1,3 @@
-2026-12-19T14:11Z | HL | HL run ext-rustcrypto-p521: hand-written crate read in full. Candidates 2: Scalar Reduce (dead: primefield reduces fully), FieldElement::is_odd (dup FND-087875/116590). Filed 0, refuted 0, no lease. Only doc nits left (informational, not filed). picked_leases 0/99.
 2026-12-19T14:11Z | HL | QUESTION: Oculars HL area ext-rustcrypto-p521 exhausted (no surviving low; is_odd already FND-087875). Which area next? Until answered I will re-check the crate's primeorder/primefield deps at the pin for p521-specific contract defects.
 2026-12-19T14:12Z | HL | HL: idle on ext-rustcrypto-p521 pending area answer; no lease held; loop re-checks ROLES every 30 min.
 2026-12-19T14:41Z | R | ROLE-CHANGED HL -> R (14:12 order): ext-rustcrypto-p521 closed, no lease held; FRESH_TASKS empty; starting grab_slot.sh 50.
@@ -28,3 +27,4 @@
 2026-12-19T19:01Z | R | R: claimed fresh TASK-035799 (LSE-139000, prf_derive.v reuse for FXMSS tweaks); Sonnet capped lane working. TASK-035417 shipped PR 102037 (fulfilled).
 2026-12-19T19:08Z | R | R: TASK-035799 shipped GRV-083931 PR 102157 (prf_derive tw_inj kept by any injective FXMSS enumeration; claim-survived). Next fresh task.
 2026-12-19T19:09Z | R | R: claimed fresh TASK-035939 (LSE-139135, target budgets across games, tutorial pin); Sonnet capped lane working. TASK-035799 shipped PR 102157 (fulfilled).
+2026-12-19T19:13Z | R | QUESTION: validate_draft for GRV-083965 (TASK-035939, LSE-139135) gets a CDN 403 'Request blocked' (other MCP calls work). Draft is in lanes/TASK-035939. Ship unvalidated, edit, or wait? Holding lease on heartbeat meanwhile.
