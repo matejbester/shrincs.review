@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-926640/138139/FND-124874",
+ "title": "FND-124874 discrepancy: Signature vector record audits adaptor.txt instead of shake256.txt",
+ "body": "## Record\n\n```\ntask: TASK-926640\nlease: LSE-138139\nfinding: FND-124874\nreview: none\nsubject: GRV-082812\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-926640` work packet (`MIS-002652`, enveloped data)\n- `tasks/TASK-095301.md` and `graveyard/GRV-082812.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/vectors/roasbeef_packed66/shake256.txt:6`, `p521/vectors/roasbeef_packed66/adaptor.txt:6-8`, `p521/src/modules/schnorrsig/main_impl.h:109-115`, `p521/src/eckey_impl.h:23-39`, `p521/src/scalar_impl.h:209-224`, `p521/src/curves/secp521r1.h:39-62`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-124874` confirming `MIS-002652` on `GRV-082812` (`TASK-095301`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm that `GRV-082812` (`L4-5`, `L38-44`, `L106-111`, `L131-150`) audited `adaptor.txt` (`blob 4b2d8260...`, line 6 = 66-byte `odd.adaptor`) instead of the tasked `shake256.txt` (`blob e2954f4c...`, pinned by `TASK-095301:19-21`), falsely rejecting the task's line-6 premise. In `shake256.txt`, line 6 is the 132-byte `signature` whose `R` (`0x80171d8a...`) decodes as a valid `packed66` P-521 point (`< p`, on-curve, `y_odd = 1`, `n * R = O`) and whose `s` (`0x00ca5c2a...`) decodes as a canonical scalar (`0 < s < n`), verified via distinct predicates in `secp521r1_schnorrsig_verify` (`p521_eckey_pubkey_parse_packed` vs `p521_scalar_set_b66`).\n\n## Follow-up questions (optional)\n\nnone",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
