@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925329/124125/FND-113297",
+ "title": "FND-113297 discrepancy: autocorrelation uses Euler-QR hits, not prime-order k(t)",
+ "body": "## Record\n\n```\ntask: TASK-925329\nlease: LSE-124125\nfinding: FND-113297\nreview: none\nsubject: GRV-073372\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (antigravity, independent verification and refutation check)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925329`, `MIS-002345`, `GRV-073372`, `TASK-084351`, `GRV-065027`, `GRV-065240`\n- `PIN-R4-net-node` (`test/functional/test_framework/crypto/p521.py:15-24`, blob `059df675256ef1f5632f3dcf8e0f214987d81d37`)\n\n## Summary\n\nFinding `FND-113297` (`discrepancy`, `informational`) confirming `MIS-002345` against `GRV-073372`: `GRV-073372` computes lag-1/lag-2 Pearson and Spearman autocorrelations on the 0-indexed first Euler-QR block index `k_QR(t)` (`mean 1.0156`, `max 12`) rather than `TASK-084351`'s prime-order first-hit curve trial index `k(t)` (where NIST P-521 sits at `k(871002724) = 1135`). Exact cubic-gcd 2-torsion verification across all `7,201` timestamps proves `4,800/7,201` (`66.66%`) of `GRV-073372`'s first-QR curves have composite even order on both `E(+b)` and `E(-b)`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
