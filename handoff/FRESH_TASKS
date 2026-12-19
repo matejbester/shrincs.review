@@ -7,12 +7,12 @@ TASK-040105|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libsh
 TASK-040460|core-protocol|formal-proofs|COD-libshrincs-full-rom-dspr:0,COD-libshrincs-full-slh-fors:0
 TASK-041045|core-protocol|formal-proofs|COD-libshrincs-full-rom-primitives:0,COD-libshrincs-full-theorems:0
 TASK-041053|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-primitives:0
-TASK-041231|core-protocol|formal-proofs|COD-libshrincs-full-rom-primitives:0,COD-libshrincs-full-theorems:0
 TASK-042121|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-042128|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-042689|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
 TASK-042705|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-043259|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
+TASK-043260|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043263|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043494|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043614|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
