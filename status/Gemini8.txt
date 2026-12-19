@@ -16,3 +16,4 @@
 2026-12-19T10:14Z | HL | HL run 3 done (09:40-10:14Z): candidates=1, filed=1 low (FND-117183 PR #94518 under TASK-086732/LSE-128463 fulfilled & gate-passing: secp521r1_hd_xpub_pubkey pre-zeroes overlapping xpub->data[80..145] to 0x00^66 and returns 1 with P0=(0,+sqrt(b)); 2 follow-ups; daily HL 1/3), dropped=3 (keypair_sec 
 2026-12-19T10:26Z | HL | HL CANDIDATE secp521r1_silentpayments_recipient_scan_outputs p521/src/modules/silentpayments/main_impl.h
 2026-12-19T10:29Z | HL | HL CANDIDATE secp521r1_ec_pubkey_cmp p521/src/p521_impl.h (scan_outputs unlabeled_output_pk stack residue)
+2026-12-19T10:44Z | MX | ROLE-CHANGED HL -> MX acknowledged (10:30Z order); dropped un-claimed HL candidate secp521r1_ec_pubkey_cmp (p521_impl.h/silentpayments saturated at 6 > 4 + HL cap reached); switching to MX lane now
