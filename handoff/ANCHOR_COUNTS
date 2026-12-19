@@ -20,8 +20,8 @@
 "IMP-net-wallet": 1,
 "PIN-EXT-ext-fiat-crypto:fiat-c/src/p448_solinas_32.c": 1,
 "PIN-EXT-ext-fiat-crypto:fiat-c/src/p448_solinas_64.c": 1,
-"PIN-EXT-ext-fiat-crypto:fiat-c/src/p521_32.c": 1,
-"PIN-EXT-ext-fiat-crypto:fiat-c/src/p521_64.c": 1,
+"PIN-EXT-ext-fiat-crypto:fiat-c/src/p521_32.c": 2,
+"PIN-EXT-ext-fiat-crypto:fiat-c/src/p521_64.c": 2,
 "PIN-EXT-ext-libsecp521r1:p521/README.md": 3,
 "PIN-EXT-ext-libsecp521r1:p521/UPSTREAM.md": 2,
 "PIN-EXT-ext-libsecp521r1:p521/fuzz/fuzz_p521.c": 3,
@@ -100,6 +100,7 @@
 "PIN-R4-libshrincs-full:proof/internal/ssprove/slh/params.v": 1,
 "PIN-R4-libshrincs-full:proof/schemes.v": 1,
 "PIN-R4-libshrincs-full:proof/spec.v": 3,
+"PIN-R4-libshrincs-tutorial:docs/SSPROVE_SECURITY_REVIEW.tex": 1,
 "PIN-R4-libshrincs:proof/audit/check.sh": 1,
 "PIN-R4-libshrincs:proof/internal/ssprove/shape.v": 2,
 "PIN-R4-libshrincs:proof/internal/ssprove/wots/instance.v": 1,
@@ -121,6 +122,7 @@
 "PIN-R4-net-node:src/script/p2mr.cpp": 2,
 "PIN-R4-net-node:src/validation.cpp": 1,
 "PIN-R4-net-node:test/functional/test_framework/crypto/p521.py": 31,
+"SPC-libshrincs-ssprove-tutorial": 1,
 "SPC-net-node-p521-schnorr": 12,
 "SPC-nist-sp800-186-p521": 182
 }
