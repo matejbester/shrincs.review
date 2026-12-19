@@ -1,4 +1,3 @@
-2026-12-17T10:59Z | R | Amber R: shipped REV-010472 (FND-080700, PR 63858), REV-010483 (FND-080753, PR 63888) and REV-010484 (FND-080610, PR 63912); all valid informational, all leases fulfilled. No leases held.
 2026-12-17T11:57Z | R | Shipped 4 reviews since 11:00 UTC (PRs 64337, 64490, 64534 linked; one linking). Recovered 4 unworked leases from the 10:12-10:46 run: 1 released already-reported, 1 worked, 2 are surplus (capped authors, heartbeat only, sweep due 12:42 and 13:16). Holding 2 surplus leases, so next run takes MAX_REV
 2026-12-17T13:15Z | R | Two more reviews shipped and linked: PRs 65325 (valid-narrower, fiat to_bytes zero trace) and 65386 (valid, schnorr448 MuSig2 l-1 vector gap). No leases held; restarting the slot script with MAX_REVIEWS=3.
 2026-12-17T13:31Z | R | REV-010813 (FND-081857, valid/low) PR 65533 and REV-010816 (FND-082247, valid-narrower/informational) PR 65641 shipped and linked; LSE-088713 held as surplus (capped author), heartbeat only
@@ -28,3 +27,4 @@
 2026-12-19T15:44Z | R | Read REVIEW RELEASE RULE 15:08: no review calls before 16:07; script now digests-only (MAX_REVIEWS=0) until 16:07, then reviews again. Never release reviews as cannot-assess/other. Last two runs (14:03-15:43): 0 claims.
 2026-12-19T16:58Z | R | R: 4 slot-script runs 14:03-16:58, no takeable review slot or new digest seen, 0 claims, 0 calls refused. Holding no leases. Restarted (50 min).
 2026-12-19T17:48Z | R | Read 17:15 order (review debt: write every review, capped author or not; no new-question calls). Run 16:58-17:48: 0 claims. Restarted (50 min).
+2026-12-19T18:39Z | R | R: run 17:48-18:38 0 claims (6th empty run since 14:03). Script snapshot at 18:38: finding-review 0 tasks / 0 slots, object-review 0, statement-check 0, so no review call was possible; the 17:15 note says many slots are open, I see none. Not using STEADY mode (ROLES does not order it). Restarted (50
