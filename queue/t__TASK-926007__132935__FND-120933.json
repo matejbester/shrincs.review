@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-926007/132935/FND-120933",
+ "title": "FND-120933 discrepancy: adaptor record misses aliasing bypass",
+ "body": "## Record\n\n```\ntask: TASK-926007\nlease: LSE-132935\nfinding: FND-120933\nreview: none\nsubject: GRV-081167\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-926007` work packet (`MIS-002582`, enveloped data)\n- `graveyard/GRV-081167.md`, `findings/FND-108449/finding.md`, and `findings/FND-112572/finding.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/src/modules/schnorrsig/main_impl.h:276-338`, `p521/include/secp521r1_schnorrsig.h:65-73`, `p521/src/scalar_impl.h:73-81,209-224`, `p521/src/curves/secp521r1.h:62`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-120933` confirming `MIS-002582` on `GRV-081167` (`TASK-094182`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm that `GRV-081167` (`L5`, `L32-44`) overstates `secp521r1_adaptor_extract` canonical-bounds enforcement: `memset(adaptor_secret66, 0, 66)` at `schnorrsig/main_impl.h:286` runs before `p521_scalar_set_b66` parses `sig132 + 66` and `presig132 + 66` at lines `305-306`, and `secp521r1_schnorrsig.h:65-73` specifies no `restrict` or non-aliasing rule. Aliasing `adaptor_secret66` to `sig132 + 66` (`s = n, z = 1`) or `presig132 + 66` (`s = 7, z = n`) erases the overflowing scalar, yielding `ov1 = ov2 = 0` and returning `1` with `n - 1` or `7` (even with matching `adaptor_point`). Prior findings `FND-108449` and `FND-112572` own the underlying `low` aliasing bug; this informational record corrects `GRV-081167`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
