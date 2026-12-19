@@ -1,5 +1,4 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-TASK-035311|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0
 TASK-035360|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
 TASK-035417|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
 TASK-035799|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
@@ -9,6 +8,4 @@ TASK-035939|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-li
 TASK-035947|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
 TASK-036368|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036516|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
-TASK-926620|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
-TASK-926680|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:0
 TASK-926695|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
