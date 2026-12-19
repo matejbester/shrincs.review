@@ -1,0 +1,9 @@
+{
+ "id": "t__TASK-104972__127058__FND-115972",
+ "branch": "",
+ "status": "rejected",
+ "pr": null,
+ "url": null,
+ "message": "gate: duplicate_check is 'clear (nearest GRV-073048, cited in links and prior_art)', not 'clear'",
+ "at": "2026-12-19T08:40:05Z"
+}
