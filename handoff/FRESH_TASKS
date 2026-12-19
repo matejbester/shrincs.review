@@ -3,6 +3,7 @@ TASK-038398|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libsh
 TASK-040105|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-itsr:0
 TASK-040460|core-protocol|formal-proofs|COD-libshrincs-full-rom-dspr:0,COD-libshrincs-full-slh-fors:0
 TASK-041053|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-primitives:0
+TASK-041231|core-protocol|formal-proofs|COD-libshrincs-full-rom-primitives:0,COD-libshrincs-full-theorems:0
 TASK-043773|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-918443|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
 TASK-918465|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
@@ -10,6 +11,11 @@ TASK-918514|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-928956|core-consensus|consensus-validation|COD-net-node-p2mr-deployment-options:0,COD-net-node-signet-challenge:0
 TASK-928959|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0
 TASK-928960|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0
-TASK-928963|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
 TASK-928964|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
 TASK-931404|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-verify:0
+TASK-934375|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
+TASK-934377|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
+TASK-934378|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
+TASK-934379|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
+TASK-934380|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
+TASK-934381|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
