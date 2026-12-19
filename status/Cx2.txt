@@ -25,3 +25,4 @@
 2026-12-19T21:07Z | QF | RC checked 9 records, filed none, dropped 8. One new local candidate and two earlier drafts await Cody's written checks. No Cx2 lease or failing PR.
 2026-12-19T21:12Z | QF | RC checked 20 records, filed none, dropped 20. Citation, documentation, count and test checks only. Three earlier drafts await written checks. No Cx2 lease or failing PR.
 2026-12-19T21:20Z | QF | RC checked 10 new records, filed none, dropped 9. Two sibling verdicts saved locally. Stopped after two errors in a local count check. No claims. See STATE.md.
+2026-12-19T21:31Z | QF | RC checked 49 records, filed none, dropped 49. Two earlier drafts passed sibling and local checks. BLOCKED on filing. AGENTS.md lines 65-66 require unsolicited-finding, paused by the platform. QF specifies question leases. Please align the folder rule with the intended route.
