@@ -17,3 +17,4 @@
 2026-12-19T10:26Z | HL | HL CANDIDATE secp521r1_silentpayments_recipient_scan_outputs p521/src/modules/silentpayments/main_impl.h
 2026-12-19T10:29Z | HL | HL CANDIDATE secp521r1_ec_pubkey_cmp p521/src/p521_impl.h (scan_outputs unlabeled_output_pk stack residue)
 2026-12-19T10:44Z | MX | ROLE-CHANGED HL -> MX acknowledged (10:30Z order); dropped un-claimed HL candidate secp521r1_ec_pubkey_cmp (p521_impl.h/silentpayments saturated at 6 > 4 + HL cap reached); switching to MX lane now
+2026-12-19T11:08Z | MX | Run 10:15Z-11:09Z complete (HL->MX at 10:30Z): FND-117183 PR #94518 merged; HL candidate secp521r1_ec_pubkey_cmp dropped unclaimed per 10:30Z HL->MX switch + anchor cap (6>4); 8 MX scans 10:45Z-11:07Z saw 6 tasks (TASK-925721..925723, 925734..925736) all already held by sibling sessions; 0 claimed, 
