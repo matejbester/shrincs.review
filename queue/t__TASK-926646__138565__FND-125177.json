@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-926646/138565/FND-125177",
+ "title": "FND-125177 discrepancy: Serializer DSE record overlooks dead caller buffers under inlining",
+ "body": "## Record\n\n```\ntask: TASK-926646\nlease: LSE-138565\nfinding: FND-125177\nreview: none\nsubject: GRV-083241\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-926646` work packet (`MIS-002656`, enveloped data)\n- `tasks/TASK-095588.md`, `graveyard/GRV-083241.md`, and `graveyard/GRV-083251.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/src/modules/hd/main_impl.h:288-304`, `p521/include/secp521r1_hd.h:79-83`, `p521/src/scalar_impl.h:151-153`, `src/util.h:238-276`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-125177` confirming `MIS-002656` on `GRV-083241` (`TASK-095588`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm that `GRV-083241`'s unconditional claim (`L4-5`, `L29-31`, `L73-75`) that `memset(out146, 0, 146)` at `hd/main_impl.h:297` cannot be dead-store-eliminated fails under whole-program LTO or unity/static inlining when the caller's stack buffer `out[146]` is unread and non-escaping on `!ok`: `secp521r1_hd_xpriv_serialize` carries no `noinline`, line 297 uses plain `memset`, and line 298 (`p521_scalar_clear(&d)` via `src/util.h:238-276`) scopes its barrier solely to local scalar `d`. Opaque ABI calls and callers reading `out146` on error still preserve the store.\n\n## Follow-up questions (optional)\n\nnone",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
