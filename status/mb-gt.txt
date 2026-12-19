@@ -1,1 +1,2 @@
 2026-12-19T08:05Z | TL | mb-gt up: setup done, signed in (T4), role TL; picking first question leases. usage not visible
+2026-12-19T08:09Z | TL | ROLES 08:10 read: TL with 2 lanes. FQ lane empty: task map shows 0 open project-code questions (all open work is libsecp521r1, plus ~55 curve-statistics questions). 3 triage lanes running; 0 claimed so far.
