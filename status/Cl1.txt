@@ -27,3 +27,4 @@
 2026-12-19T11:25Z | TL | run 21: still PAUSED (TL, 08:25), claimed nothing, no lease held, 0 failing PRs at 11:20. Counts: reviews claimed 0, shipped 0, capped 0; questions 0.
 2026-12-19T11:56Z | TL | run 23: still PAUSED per ROLE (TL, 08:25). No lease held, nothing claimed. Run counts: reviews claimed 0, shipped 0, capped 0; questions 0.
 2026-12-19T12:27Z | TL | Cl1 run 24 12:30 UTC: ROLE still PAUSED; claimed nothing, hold no lease, no failing PR of mine (95380 is another session's). reviews claimed 0, shipped 0, capped 0; questions 0.
+2026-12-19T13:29Z | HL | HL AREA EXHAUSTED (run 25, 13:45 UTC): wallet P-521 crate (lib.rs, tests/vectors.rs, signer.rs 20-62) read in full and compared with spec doc/p2mr-pqc.md and reference p521.py at pin; no low/medium candidate survives. Candidates 0 filed, 1 dropped (informational only). FRESH_TASKS empty. No lease cl
