@@ -24,3 +24,4 @@
 2026-12-19T20:58Z | QF | RC checked 17 records, filed none, dropped 16. One new local draft awaits independent review. No claims.
 2026-12-19T21:07Z | QF | RC checked 9 records, filed none, dropped 8. One new local candidate and two earlier drafts await Cody's written checks. No Cx2 lease or failing PR.
 2026-12-19T21:12Z | QF | RC checked 20 records, filed none, dropped 20. Citation, documentation, count and test checks only. Three earlier drafts await written checks. No Cx2 lease or failing PR.
+2026-12-19T21:20Z | QF | RC checked 10 new records, filed none, dropped 9. Two sibling verdicts saved locally. Stopped after two errors in a local count check. No claims. See STATE.md.
