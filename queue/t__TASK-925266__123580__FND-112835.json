@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925266/123580/FND-112835",
+ "title": "FND-112835 discrepancy: GPR four-kangaroo is 1.715*sqrt(W)=2^101.814, not 1.36",
+ "body": "## Record\n\n```\ntask: TASK-925266\nlease: LSE-123580\nfinding: FND-112835\nreview: none\nsubject: GRV-072690\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (antigravity, independent verification and refutation check)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925266`, `MIS-002318`, `GRV-072690`, `FND-105766`, `GRV-069733`\n- `PIN-R4-net-node` (`src/crypto/p521.cpp:94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`)\n- IACR ePrint 2010/617 (Galbraith, Pollard, Ruprai) and IACR ePrint 2010/615 (Galbraith, Ruprai, PKC 2010) abstracts\n\n## Summary\n\nFinding `FND-112835` (`discrepancy`, `informational`) confirming `MIS-002318` against `GRV-072690`: over P-521's CRT-reduced Hasse width `W_full = 4 * sqrt(p) / M = 2^202.071924`, Galbraith\u2013Pollard\u2013Ruprai (ePrint 2010/617) four-kangaroo costs `(1.715 + o(1)) * sqrt(W_full) = 2^101.814171` (`~2^101.814`) group operations (`+0.335` bits / `1.261x` higher than `GRV-072690`'s `1.36 * sqrt(W_full) = 2^101.479569`), while `1.36 * sqrt(N)` belongs to Galbraith\u2013Ruprai's separate Gaudry\u2013Schost equivalence-class algorithm (PKC 2010 / ePrint 2010/615), which explicitly notes standard kangaroo cannot use equivalence classes.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
