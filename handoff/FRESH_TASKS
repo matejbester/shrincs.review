@@ -8,6 +8,7 @@ TASK-036765|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-038398|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-games:0
 TASK-040105|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-itsr:0
 TASK-040460|core-protocol|formal-proofs|COD-libshrincs-full-rom-dspr:0,COD-libshrincs-full-slh-fors:0
+TASK-041053|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-primitives:0
 TASK-042127|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
 TASK-042128|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-042689|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
