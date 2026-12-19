@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925615/127455/FND-116312",
+ "title": "FND-116312 discrepancy: P-224 timestamp uniqueness is decidable",
+ "body": "## Record\n\n```\ntask: TASK-925615\nlease: LSE-127455\nfinding: FND-116312\nreview: none\nsubject: GRV-077893\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925615`, `MIS-002472`, `GRV-077893`, `TASK-083263`, `GRV-052142`, `GRV-058084`, `GRV-058230`, `GRV-074284`\n- `PIN-R4-net-node` (`src/crypto/p521.cpp:94-112`, blob `bb13073c6608fbb56b3ed24eea569e7374ad8bae`)\n\n## Summary\n\nFinding `FND-116312` (`discrepancy`, `informational`) confirming `MIS-002472` against `GRV-077893`: `GRV-077893` wrongly classifies `TASK-083263` as `wrong-assumption` and leaves P-224 timestamp uniqueness around 1997-08-08 open, whereas `TASK-083263` cites `GRV-052142` and prior merged records (`GRV-058084`, `GRV-058230`, `GRV-074284`) supply the LCG and seeds. Two independent clean-room Python proofs confirm zero P-224 hits in the 1997-08-08 day or `+/- 7`-day window for `k <= 10,000` and prove `t = 891607927` (`1998-04-03T12:52:07Z`) is the unique `uint32` hit, anchoring `k = 7026` and all three skipped 224-bit prime-order candidates (`k = 777, 1485, 5736`) in one stream.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
