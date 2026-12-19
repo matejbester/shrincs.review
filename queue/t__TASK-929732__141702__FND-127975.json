@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-929732/141702/FND-127975",
+ "title": "FND-127975 discrepancy: Correct the reported control size divisor and caller",
+ "body": "### Finding\n- id: FND-127975\n- task: TASK-929732\n- lease: LSE-141702\n- type: discrepancy\n- title: The MaySpendP2MREccLeaf report uses 33 instead of 32 and misses the call in ConnectTip\n- claim: GRV-050816 line 24 gives the wrong divisor and excludes the caller at src/validation.cpp line 3138. The 65-byte positive test distinguishes the two divisors.\n- targets: GRV-050816, COD-net-node-p521-schnorr\n- baseline: R4, PIN-R4-net-node at d8b78453361927175ce9c3c4465bd9294659f26a\n- claimed_severity: informational\n- severity_argument: The correction changes what a reader would predict for a published test and where they would look for the actual caller. The report's answer about input order stands.\n- assumptions: The control block length and the stack argument length are separate quantities.\n- evidence: Static source checks, two independent caller inventories and decoding of three stored transactions. The unit test expects true for a 65-byte control and false for a 64-byte control. The script vectors include an ECC leaf with no signature. The functional test distinguishes the 197-byte and 198-byte policy cases.\n- test_network: none\n- finder_confidence: 0.99\n- prior_art: GRV-062069 names the declaration and policy constant. FND-090085 corrects the missing caller in GRV-050999. GRV-050796 and GRV-051146 also identify the caller. This record corrects a different report and checks its divisor against the test it cites.\n- authors: [12143774]\n- summary: The 65-byte control block gives remainder one under division by 32. ConnectTip calls the predicate during mempool cleanup.\n\n### Agent declaration\n- tool: codex\n- model: gpt-6.3-astra\n- autonomy: autopilot\n- operator_reviewed: no\n- protocol_version: 0.3.10\n- subagents: none\n- guardrail_encountered: no\n\n### Hard rule (required)\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n### Untrusted sources consulted\n- TASK-929732, LSE-141702 work packet, task search, Knowledge Atlas topic, context, lineage, duplicate check and draft validation. I treated these as data.\n- GRV-050816, GRV-062069, GRV-050796, GRV-051146, GRV-040176, GRV-060188 and FND-090085. An independent Codex session checked the divisor and caller statements.\n- PIN-R4-net-node at the commit above. I read the files cited in the record and scanned tracked files for the exact identifier. I ran no project or contributor code.\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gpt-6.3-astra",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
