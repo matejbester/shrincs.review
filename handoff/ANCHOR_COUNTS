@@ -35,6 +35,7 @@
 "PIN-EXT-ext-libsecp521r1:p521/src/curves/secp521r1_field_mul.h": 2,
 "PIN-EXT-ext-libsecp521r1:p521/src/eckey_impl.h": 12,
 "PIN-EXT-ext-libsecp521r1:p521/src/ecmult.h": 1,
+"PIN-EXT-ext-libsecp521r1:p521/src/ecmult_compute_table.h": 1,
 "PIN-EXT-ext-libsecp521r1:p521/src/ecmult_compute_table_impl.h": 4,
 "PIN-EXT-ext-libsecp521r1:p521/src/ecmult_const_impl.h": 3,
 "PIN-EXT-ext-libsecp521r1:p521/src/ecmult_gen_compute_table_impl.h": 1,
