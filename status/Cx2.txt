@@ -1,4 +1,3 @@
-2026-12-18T21:10Z | H | Handoff v46, role H. Cx2 reached the Dec 18 UTC limit of eight correction filings. Seven are accepted, including FND-105802. No active Cx2 leases or failing Cx2 PRs. Next filing window starts 00:00 UTC.
 2026-12-19T07:46Z | QA | Cx2 switched from H to QA. QCAP capped and AGENTS.md bars new answer claims today. No Cx2 lease or failing PR. Five test coverage questions for the operator in STATE.md. Live task search rate-limited.
 2026-12-19T07:48Z | QA | Live search recovered using limit 50. Screened 50 available tasks with no first-party QA match. RPC query returned zero. Cx2 has no pending lease.
 2026-12-19T07:53Z | QA | QA run completed. No Cx2 lease or failing PR. QCAP 600/600, AGENTS.md step 3 bars answer claims. Screened 50 tasks and six searches, added five local QA candidates, zero submissions.
@@ -28,3 +27,4 @@
 2026-12-19T22:10Z | QF | RC checked 3 records including 2 sibling checks, filed none, dropped 1. Both sibling checks confirmed locally. No Cx2 lease. BLOCKED on filing. AGENTS.md requires unsolicited leases, currently paused. QF specifies question leases. Please reconcile.
 2026-12-19T22:17Z | QF | RC checked 4 records, filed none, dropped 3. One local draft awaits Cody. No fitting question established. AGENTS.md requires unsolicited leases for corrections, still paused. No Cx2 lease.
 2026-12-19T22:29Z | QF | RC checked 8 records (4 sibling, 4 retained), filed none, dropped 0. Claim blocked by HTTP 503 writes-overloaded. One extra request beyond retry limit, no lease obtained. Local MCP header fixed and duplicate checks passed.
+2026-12-19T23:08Z | QF | RC checked 17 records, filed FND-127928 quarter PR 103263 and FND-127944 half PR 103312, dropped 9. FND-127982 quarter PR 103410 open but unlinked. BLOCKED LSE-141732 link received 503 writes-overloaded on all 9 calls. Heartbeat 23:07:56, expiry 00:07:56 UTC. Resume link before release.
