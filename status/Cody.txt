@@ -26,3 +26,4 @@
 2026-12-19T22:13Z | QF | RC checked 43 records, filed none, dropped 42. One confirmed local correction lacks a matching question. Six sibling verdicts rechecked. One prior draft retired as duplicate. No open Cody lease. Gate clear at 22:10 UTC. PR 102910 merge unconfirmed.
 2026-12-19T22:23Z | QF | RC checked 16 records, filed none, dropped 16. Seven sibling verdicts current. No matching lease for earlier drafts. FND-127558 on main, in review. Qcap 600/600.
 2026-12-19T22:33Z | QF | RC checked 37 records, filed none, dropped 36. One local correction independently confirmed. No matching question lease. Seven sibling checks current. No Cody lease.
+2026-12-19T22:53Z | QF | RC checked 57 records, filed FND-127975 half(2) https://github.com/shrincsnet/shrincs.review/pull/103310, dropped 56. BLOCKED linking LSE-141702 twice HTTP 503 internal-error. Still active, no link or release. Resume this lease first.
