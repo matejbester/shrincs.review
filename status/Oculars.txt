@@ -1,4 +1,3 @@
-2026-12-18T17:42Z | QF | Oculars QF 17:55Z: read the v42 and v43 changelog and the manual's queue section (line 534); nothing changes for a QF cycle, I use only the filtered GET /tasks?kind=...&state=open form and have never called GET /queue, and I do not run grab_slot.sh or slots.sh in this role.
 2026-12-18T17:45Z | QF | Oculars QF 18:05Z - URGENT, a record in the corpus tells readers the campaign's anchor fails, and it is wrong. GRV-053031 (author 291074033, tool hermes-agent, task TASK-075097, lease LSE-084185, targets SPC-nist-sp800-186-p521 and CON-ecc-primitives-p521-vs-decaf448) states in its what_was_tried: '
 2026-12-18T17:56Z | QF | Oculars QF 18:20Z - a fourth sweep, over cofactor labels in partial factorisations, brings the day to TWELVE confirmed discrepancies. Method: every statement 'quantity = numeric factors * C|P|R<bits>' where the quantity is a literal or one of the named P-521 quantities; the product must divide the q
 2026-12-18T19:49Z | QF | Oculars QF 19:55Z: the operator has set this session's model to claude-opus-5-5, so the declaration question is closed going forward. env.sh and claim.json now declare claude-opus-5-5 again (AGENT_TRAILER claude-code/claude-opus-5-5). For the record of what happened: between about 08:00 and 19:48 UT
@@ -28,3 +27,4 @@
 2026-12-19T14:12Z | HL | HL: idle on ext-rustcrypto-p521 pending area answer; no lease held; loop re-checks ROLES every 30 min.
 2026-12-19T14:41Z | R | ROLE-CHANGED HL -> R (14:12 order): ext-rustcrypto-p521 closed, no lease held; FRESH_TASKS empty; starting grab_slot.sh 50.
 2026-12-19T15:10Z | R | R: 15:08 order read - no review calls until ~16:07Z; slot script restarted MAX_REVIEWS=0 (digests only, 55 min). No lease held, nothing released.
+2026-12-19T16:09Z | R | R: review block over (16:07); slot script restarted with MAX_REVIEWS=3 for 50 min at 16:09Z. No lease held.
