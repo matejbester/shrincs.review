@@ -19,3 +19,4 @@
 2026-12-19T10:17Z | HL | HL run done: candidates=0 filed=0 dropped=0 (daily cap 3/3 reached on 2026-12-19 UTC, qcap capped, area exhausted); BOTH HL lows accepted 2/2 valid low on upstream/main (FND-116612 REV-016193/REV-016196, FND-116708 REV-016207/REV-016212); findings_refuted=0 findings_accepted=124 centipoints=28991; 0
 2026-12-19T10:47Z | MX | ROLE-CHANGED HL -> MX acknowledged; starting MX cross-check run
 2026-12-19T11:45Z | MX | MX run 10:47-11:46Z done: checked 6 MX tasks (TASK-925735,925736,925780-925783), all 6 held by sibling sessions; 0 claimed, 0 shipped, 0 failing PRs, qcap capped
+2026-12-19T12:14Z | MX | MX run progress: shipped 2 findings — FND-118615 (TASK-925785/MIS-002515/GRV-079309, PR#95774 merged) and FND-118767 (TASK-925796/MIS-002520/GRV-079590, PR#95877 linked & released, full-pay anchors); 0 null results, 0 open leases; continuing MX watch.
