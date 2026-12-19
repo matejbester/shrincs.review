@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925816/130472/FND-118944",
+ "title": "FND-118944 discrepancy: zero P521_FE_STORAGE_CONST encodes 2^512-2^32",
+ "body": "## Record\n\n```\ntask: TASK-925816\nlease: LSE-130472\nfinding: FND-118944\nreview: none\nsubject: GRV-080080\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925816` work packet (`MIS-002528`, enveloped data)\n- `graveyard/GRV-080080.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/src/field_9x58.h:25-36`, `p521/src/field_21x25.h:25-32`, `p521/src/field_9x58_impl.h:220-242,351-357`, `p521/src/field_21x25_impl.h:274-310`, `p521/src/tests.c`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-118944` confirming `MIS-002528` on `GRV-080080` (`TASK-100535`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm that `GRV-080080` (`L25`, `L104-114`, `L130-132`, `L142`) publishes a `P521_FE_STORAGE_CONST` initializer with fifteen `0xffffffff` middle arguments (`w15..w1`) as its \"correct zero constant\" and reusable zero vector. Under `field_9x58.h:26-36` and `field_21x25.h:26-32`, that initializer encodes `sum_{i=1}^{15} (2^32 - 1) * 2^(32i) = 2^512 - 2^32`, a canonical nonzero field element strictly below `p = 2^521 - 1` that unpacks and repacks as `2^512 - 2^32` in both 9x58 and 21x25 layouts. Seventeen `0x0` arguments encode and round-trip `0`. `GRV-080080`'s `p - 1` vector (`L119-125`) and negative test-coverage census remain accurate; no implementation defect is claimed.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
