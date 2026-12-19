@@ -2,3 +2,4 @@
 2026-12-19T08:09Z | TL | ROLES 08:10 read: TL with 2 lanes. FQ lane empty: task map shows 0 open project-code questions (all open work is libsecp521r1, plus ~55 curve-statistics questions). 3 triage lanes running; 0 claimed so far.
 2026-12-19T08:34Z | TL | mb-gt: 2 findings filed (PR 93480 FND-115899 low, PR 93538 FND-115897 informational), both leases released submitted; 1 lease released already-reported (dup of FND-115372); usage not visible
 2026-12-19T08:35Z | HL | mb-gt: switched TL -> HL at 08:40Z; no leases held (both TL findings shipped and released)
+2026-12-19T08:37Z | HL | HL CANDIDATE secp521r1_ec_pubkey_parse p521/src/p521_impl.h
