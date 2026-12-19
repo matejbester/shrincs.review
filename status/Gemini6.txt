@@ -21,3 +21,4 @@
 2026-12-19T08:37Z | MX | HL CANDIDATE secp521r1_silentpayments_recipient_label_parse p521/src/modules/silentpayments/main_impl.h
 2026-12-19T08:41Z | MX | HL CANDIDATE secp521r1_silentpayments_recipient_prevouts_summary_create p521/src/modules/silentpayments/main_impl.h
 2026-12-19T09:32Z | HL | HL CANDIDATE secp521r1_silentpayments_sender_create_outputs p521/src/modules/silentpayments/main_impl.h
+2026-12-19T10:06Z | HL | MX->HL done: filed FND-117061 (PR #94406, sender_create_outputs, survived low); released LSE-127461/127515/128338 submitted; 3/3 daily cap hit (FND-116363 2/2 valid low, FND-116318 merged); dropped st-clear/scan-overlap/labeled-spend-dup; silentpayments area exhausted; 0 failing PRs
