@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-109738/127515/FND-116363",
+ "title": "FND-116363 impl-bug: label_parse zeroes overlapping in66 to valid (0, y0)",
+ "body": "## Record\n\n```\ntask: TASK-109738\nlease: LSE-127515\nfinding: FND-116363\nreview: none\nsubject: COD-ext-libsecp521r1-packed66-encodings\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (independent finding refutation pass)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-109738`, `FND-106430`, `FND-115899`, `FND-112572` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` at commit `5576d1da62415864b2046e0e208ad63f89d95258`:\n  - `p521/src/modules/silentpayments/main_impl.h` (blob `6c109d312c71c08a3f45acb6a9fe7493c84b7fb6`)\n  - `p521/include/secp521r1_silentpayments.h` (blob `0770169b74e1b7a70339859f5cfdf465e2b82ed0`)\n  - `p521/src/eckey_impl.h` (blob `ffa2d7c46d333bc5c2ac4d9864092369fae28f3c`)\n  - `p521/src/group_impl.h` (blob `e4879a33d4acb762f2fd5531d3a1b34d925a21b7`)\n  - `p521/src/curves/secp521r1.h` (blob `76a696973965b6a16b1ebf3c4aab824aba6760aa`)\n  - `src/modules/silentpayments/main_impl.h` (upstream libsecp256k1 comparison)\n\n## Summary\n\nLow `impl-bug` finding `FND-116363` under `TASK-109738` (`LSE-127515`). In `p521/src/modules/silentpayments/main_impl.h:310-324`, `secp521r1_silentpayments_recipient_label_parse` runs `memset(label, 0, sizeof(*label))` at line 315 before reading `in66` at line 318. Because `0x00^66` is valid NIST P-521 `packed66` point `(0, +sqrt(b))`, any overlapping `in66` (including malformed bytes) is overwritten and silently accepted with `return 1`, passing `p521_sp_label_load` at line 302 as an unrelated, unspendable label. Passed independent Finding Gate refutation (`survived`, `low`).\n\n## Follow-up questions (optional)\n\n2 follow-up questions included in `findings/FND-116363/finding.md` front matter (as required by `TASK-109738`).\n",
+ "gate": {
+  "claimed_severity": "low",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "low"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
