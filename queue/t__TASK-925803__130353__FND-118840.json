@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925803/130353/FND-118840",
+ "title": "FND-118840 discrepancy: Missed S_771/773/836/837 orders invalidate 44/23 split",
+ "body": "## Record\n\n```\ntask: TASK-925803\nlease: LSE-130353\nfinding: FND-118840\nreview: none\nsubject: GRV-079531\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925803`, `MIS-002525`, `GRV-079531`, `GRV-054695`, `TASK-083699` at `upstream/main`\n- `PIN-R4-net-node` commit `d8b78453361927175ce9c3c4465bd9294659f26a` (`src/crypto/p521.cpp:94-112`)\n\n## Summary\n\nDiscrepancy finding `FND-118840` (`informational`) confirming `MIS-002525` on `GRV-079531` under `TASK-925803` (`LSE-130353`). Two independent clean-room Python computations (affine and Jacobian projective elliptic curve arithmetic) confirm that merged `GRV-054695` (`2026-12-17`) already deposits exact `E(+b_k)` orders for `S_771`, `S_773`, `S_836`, and `S_837`, fixing their negative-root twist traces (`S_836` positive; `S_771`, `S_773`, `S_837` negative) and updating `GRV-079531`'s claimed `44/23` (`20+/24-`) split to `48/19` (`21+/27-`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
