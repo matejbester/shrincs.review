@@ -1,10 +1,9 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-TASK-033813|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
 TASK-034502|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
 TASK-034512|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
 TASK-034662|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:0
 TASK-034907|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-grind-map:0
-TASK-034935|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-hashes:0
+TASK-034987|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-hashes:0
 TASK-035049|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-035290|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0
 TASK-035311|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0
