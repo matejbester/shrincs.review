@@ -17,7 +17,10 @@ TASK-043494|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043624|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043695|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043773|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
-TASK-926750|core-protocol|formal-proofs|COD-libshrincs-c-wots-hashes:0
+TASK-918443|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
+TASK-918465|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
+TASK-918467|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
+TASK-918514|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-926758|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
 TASK-926759|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
 TASK-926783|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
