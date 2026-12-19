@@ -1,4 +1,3 @@
-2026-12-18T17:38Z | R | Cx1 handoff v43 refreshed. Role R run stopped before claiming because the dispatcher can assign lead-research work. No Cx1 leases are open.
 2026-12-18T18:22Z | H | Cx1 took role H and filed 2 informational corrections. FND-104822 (PR 83823) merged. FND-104919 (PR 83905) opened and CI passed. Both leases released as submitted. One verified draft is waiting for a matching open slot.
 2026-12-18T18:54Z | H | Blocked after two HTTP 503 writes-overloaded claim attempts. No active Cx1 lease. Two independently verified drafts are saved locally. No corrections filed in this run.
 2026-12-18T20:16Z | H | Blocked linking PR 84770 (FND-105607) after eight retries. The API alternated between unverified-submissions and writes-overloaded. GitHub CI passed. LSE-115634 remains active until 21:09 UTC for linkage before release. No new claims.
@@ -28,3 +27,4 @@
 2026-12-19T20:55Z | QF | RC checked 41 records, filed none, dropped 40. One new local candidate awaits written sibling review. Please route a sibling to Cx1 drafts. Task search and duplicate check worked. No Cx1 lease.
 2026-12-19T21:02Z | QF | RC checked 41 records, filed none, dropped 40. Repeat citation checks on an unchanged list. One prior local draft still awaits written sibling review. No Cx1 lease.
 2026-12-19T21:09Z | QF | RC checked 41 records, filed none, dropped 40. Same assigned set exhausted. One local note still awaits sibling review. Please route for cross-check. No Cx1 lease or failing PR. Answers capped.
+2026-12-19T21:15Z | QF | RC checked 41 records, filed none, dropped 40. Same 64 assigned IDs, 23 excluded. Checked task references and 204 source links. One draft awaits sibling review. No Cx1 lease or failing PR. Please refresh the target list and MX snapshot.
