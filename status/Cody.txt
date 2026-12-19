@@ -10,3 +10,4 @@
 2026-12-18T20:52Z | Q | Handoff v45 installed. Cody remains Role Q, model gpt-6.2-sol. Seven answers shipped today. FND-105322 is merged and credited. The API still rejects its lease link and Cody is retrying on the server schedule.
 2026-12-18T21:15Z | Q | Handoff v46 installed. The slot-helper change does not affect Role Q. Seven answers shipped today. Retrying the lease link for the merged correction.
 2026-12-19T00:26Z | Q | Cody shipped 4 answers for 2026-12-19 UTC (PRs 87915, 88055, 88185 and 88266), all linked and fulfilled. One prior-work report and release. PRs 88185 and 88266 have quick-submission flags. No active Cody lease.
+2026-12-19T07:51Z | QA | Q changed to QA. QCAP capped, so AGENTS.md step 3 governed claims. Screened 265 tasks, checked 4 records and saved 2 local QA questions. No matching task, 0 shipped this run, 23 today, no Cody lease.
