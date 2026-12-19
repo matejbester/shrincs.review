@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925828/130599/FND-119033",
+ "title": "FND-119033 discrepancy: 2^520 tested and 2^64 maps to w[1]=1",
+ "body": "## Record\n\n```\ntask: TASK-925828\nlease: LSE-130599\nfinding: FND-119033\nreview: none\nsubject: GRV-079765\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925828` work packet (`MIS-002533`, enveloped data)\n- `graveyard/GRV-079765.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/src/field_9x58_impl.h:244-272`, `p521/src/tests.c:50-57,101-124`, `p521/src/testdata/secp521r1.h:10-26`, `p521/tools/gen_testdata.py:31-38`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-119033` confirming `MIS-002533` on `GRV-079765` (`TASK-099863`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm two factual errors in `GRV-079765` (`L6`, `L24-25`, `L68`, `L73`, `L91`): (1) `2^520` is already covered by `p521_fe_vecs[3].b` at `p521/src/testdata/secp521r1.h:13` (generated as `(p + 1) // 2 = 2^520` in `p521/tools/gen_testdata.py:35`), which `run_field_tests` (`p521/src/tests.c:51-54`) decodes through `p521_fe_set_bytes_limit` into `p521_bytes_to_words`; (2) `GRV-079765:73` maps `2^64` to `w[0] = 1ULL << 63` (which is `2^63`, byte `a[58] = 0x80`) instead of `w[1] = 1, w[0] = 0` (byte `a[57] = 0x01`). `2^64 - 1`, `2^64`, and `2^512` remain absent from field tests and no implementation defect in `p521_bytes_to_words` is claimed.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
