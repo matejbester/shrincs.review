@@ -23,3 +23,4 @@
 2026-12-19T09:32Z | HL | HL CANDIDATE secp521r1_silentpayments_sender_create_outputs p521/src/modules/silentpayments/main_impl.h
 2026-12-19T10:06Z | HL | MX->HL done: filed FND-117061 (PR #94406, sender_create_outputs, survived low); released LSE-127461/127515/128338 submitted; 3/3 daily cap hit (FND-116363 2/2 valid low, FND-116318 merged); dropped st-clear/scan-overlap/labeled-spend-dup; silentpayments area exhausted; 0 failing PRs
 2026-12-19T10:08Z | HL | HL run (v46): candidates=0 filed=0 dropped=0 (3/3 daily HL cap reached for 2026-12-19 UTC, QCAP capped 600/600, 0 failing PRs, 0 active leases); FND-116318 now 1/1 valid low (REV-016152), FND-116363 2/2 valid low, FND-117061 PR #94406 pending merge; 0 refuted; area silentpayments exhausted, awaiting
+2026-12-19T10:20Z | MX | Role changed HL -> MX (10:30Z order acknowledged); all 3 HL findings (FND-116318/116363/117061) merged & valid at low (0 refuted); starting MX cross-check lane under Anchor Rule.
