@@ -1,5 +1,4 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-TASK-034790|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-thash-adrs:0,COD-libshrincs-c-util:0
 TASK-035020|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-hashes:0
 TASK-035049|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-035056|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
@@ -10,7 +9,6 @@ TASK-035412|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-lib
 TASK-035417|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
 TASK-035606|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
 TASK-035799|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
-TASK-035815|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
 TASK-035869|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1
 TASK-035932|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
 TASK-035939|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
@@ -20,3 +18,5 @@ TASK-036388|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036516|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-056652|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
 TASK-926620|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
+TASK-926679|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:0
+TASK-926680|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:0
