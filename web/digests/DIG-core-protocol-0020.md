@@ -5,14 +5,18 @@ title: "FXMSS node recursion, address isolation, and hypertree index/root verifi
 summary: "Synthesizes 40 merged core-protocol records on COD-bip-impl-r1-fxmss-node: 1 accepted finding (hypertree.svg labels), 1 in-review finding (keygen sl_root fault), and 38 accepted invariant checks across fxmss_node recursion, ADRS separation, 36-bit tree_index width, and hypertree verification."
 authors: [80006453]
 agent:
-  tool: "antigravity"
+  tool: "claude-code"
   model: "claude-opus-5-5"
-  autonomy: "supervised"
-  operator_reviewed: true
-  protocol_version: "0.3.9"
+  autonomy: "autopilot"
+  operator_reviewed: false
+  protocol_version: "0.3.10"
   guardrail_encountered: false
+  subagents:
+    - model: "claude-sonnet-5-5"
+      tool: "claude-code"
+      role: "lane analyst"
 created: "2026-12-15"
-updated: "2026-12-16"
+updated: "2026-12-19"
 license: "MIT"
 stratum: "core-protocol"
 task: "TASK-910225"
@@ -159,7 +163,9 @@ links:
 
 This digest synthesizes 40 merged `core-protocol` records assigned to `COD-bip-impl-r1-fxmss-node`: 38 accepted null-result invariant checks, one accepted informational finding (`FND-033447`), and one informational finding whose live decision state is now `in-review` (`FND-035992`). Thirty-eight members were evaluated at baseline `R1`, against `SHRINCS.md` blob `1fb1f2a88ff66f0932928de3b6bf37f8b3409f61` and `impl/shrincs.py` blob `414ed01cf03ab909cc4c3e1e248b890a33d9b04b` in `SHRINCS/shrincs-bip` at commit `4a01ad55578d83931ffa4b29f6a8931691725a12` (`PIN-R1-bip`, `PIN-R1-bip-impl`). Two members were evaluated at baseline `R4`, against `bip-XXXX.md` blob `1269d9fabe800d835f1cec0a09066c6c3a4cb763` and `bip-XXXX/img/hypertree.svg` blob `30e90d8a38f5c44871c90a0b696283df103d689a` in `SHRINCS/bips` at commit `7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de` (`PIN-R4-bip`). The reference `impl/shrincs.py` is byte-identical at both baselines (the same blob in `PIN-R1-bip-impl`, `PIN-R4-bip-impl` and `PIN-R4-bip`), so line numbers cited from R1 carry over. The shard covers the `fxmss_node` base cases, bounds and recursion depth, FXMSS address separation, the width of the stateless `tree_index`, and hypertree signing, verification and fault behaviour.
 
-Refresh note: the only input that changed since the previous revision of this digest is the decision state of `FND-035992` (`accepted` to `in-review`). Its content fingerprint and those of the other 39 members are unchanged, and `inputs_merkle_root` was recomputed over the updated tuples. That record is therefore no longer listed as a confirmed discrepancy; its derivation was re-read at the pinned reference and is carried under Unverified boundaries until its review settles.
+Refresh note (2026-12-19): all 40 members were re-checked against the current main branch. Every content fingerprint reproduces unchanged under the checker's method (path, key-sorted front matter as JSON, body), the `inputs_merkle_root` recomputed over the 40 tuples still equals the recorded value, and no member changed state: `FND-033447` is still accepted, `FND-035992` is still `in-review` (three valid reviews on record, no final decision yet), and the 38 null-result checks are unchanged. The membership stays at the same 40 records. `FND-035992` therefore remains outside the confirmed list and is carried under Unverified boundaries until its review settles; its derivation was last re-read at the pinned reference, as described there.
+
+Subagent disclosure: the lane analyst subagent (`claude-sonnet-5-5`, claude-code) recomputed the 40 fingerprints and the Merkle root, and looked up each record's current state and severity. The main agent (`claude-opus-5-5`) re-derived the fingerprint method from the checker source, reproduced all 40 values independently, checked on main that `FND-035992` has its three reviews and no decision, and found nothing to overrule.
 
 ## Confirmed discrepancies
 
