@@ -1,5 +1,4 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-TASK-033772|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
 TASK-034392|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
 TASK-035036|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-035056|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
@@ -13,7 +12,10 @@ TASK-042121|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-lib
 TASK-042127|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
 TASK-042128|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-042689|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
+TASK-042705|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
+TASK-043259|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043494|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
+TASK-043614|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043624|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043695|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043773|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
@@ -21,9 +23,16 @@ TASK-918443|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
 TASK-918465|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-918467|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-918514|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
-TASK-926758|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
-TASK-926759|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
 TASK-926783|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
-TASK-926788|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
-TASK-926792|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0
-TASK-926811|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
+TASK-926785|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
+TASK-928955|core-consensus|consensus-validation|COD-net-node-pow-params:0,COD-net-node-signet-challenge:0
+TASK-928956|core-consensus|consensus-validation|COD-net-node-p2mr-deployment-options:0,COD-net-node-signet-challenge:0
+TASK-928957|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
+TASK-928958|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
+TASK-928959|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0
+TASK-928960|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0
+TASK-928961|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0,COD-net-node-p2mr-policy:0
+TASK-928962|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0,COD-net-node-p2mr-policy:0
+TASK-928963|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
+TASK-928964|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
+TASK-931404|auxiliary-apps|aux-wallets-descriptors|COD-net-wallet-p521-verify:0
