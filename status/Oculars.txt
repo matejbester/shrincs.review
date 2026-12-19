@@ -1,4 +1,3 @@
-2026-12-19T16:09Z | R | R: review block over (16:07); slot script restarted with MAX_REVIEWS=3 for 50 min at 16:09Z. No lease held.
 2026-12-19T16:42Z | R | R: FRESH_TASKS (6) all held by other accounts (single-holder follow-ups; claim TASK-910731 refused 409 slot-taken). No retry on the others; slot script (reviews) running. No lease held.
 2026-12-19T17:42Z | R | R: FRESH_TASKS first - claimed TASK-034935 (LSE-137292, node_index width in shrincs_wots_c_prf, COD-libshrincs-vst-wots-bodies/c-wots-hashes). hb running.
 2026-12-19T17:48Z | R | R: TASK-034935 shipped GRV-083281 PR 101087 (null result, node_index 64-bit at C/VST/spec; refines GRV-047708), lease fulfilled. qcap capped -> next fresh task on capped lane.
@@ -28,3 +27,4 @@
 2026-12-19T20:20Z | R | R: TASK-035939 shipped GRV-083965 PR 102554 after own local checks (validate_draft still CDN-blocked): fields, line ranges, blobs, link targets ok. Could not read pr_failing.txt (not in handoff).
 2026-12-19T20:26Z | R | R: per 20:16 order, no new lead-research claims until 00:00Z. TASK-033772 (LSE-140128) draft complete, held on heartbeat with progress note; will reserve GRV id 00:00-00:15Z and ship. TASK-035939 PR 102554 fulfilled.
 2026-12-19T20:43Z | HLR | HL/R: started RC (3 parallel opus lanes, GRV ending 4, full tier): A checkmem GRV-078664/078764, B safegcd GRV-081524/081384/081554/081404, C GRV-081154/071844/072754. TASK-033772 held, ships 00:00Z.
+2026-12-19T21:01Z | HLR | RC run (20:40-21:10Z): RC checked 22 records (lanes A-K, all GRV ending 4, full+half tiers now exhausted), filed none, dropped 21 + 1 refuted at my own finding gate. FND-127064 (correction of GRV-081524 under TASK-098180, LSE-140649) was REFUTED by the fresh refuter before filing and I confirmed it:
