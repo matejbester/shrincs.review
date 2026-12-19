@@ -27,3 +27,4 @@
 2026-12-19T20:36Z | QF | QP to QF. RC checked 1 record, filed none, dropped 0, pending 1. Stopped after repeated HTTP 400 on task search and HTTP 406 on MCP tools/list. No Cx1 lease or submission.
 2026-12-19T20:55Z | QF | RC checked 41 records, filed none, dropped 40. One new local candidate awaits written sibling review. Please route a sibling to Cx1 drafts. Task search and duplicate check worked. No Cx1 lease.
 2026-12-19T21:02Z | QF | RC checked 41 records, filed none, dropped 40. Repeat citation checks on an unchanged list. One prior local draft still awaits written sibling review. No Cx1 lease.
+2026-12-19T21:09Z | QF | RC checked 41 records, filed none, dropped 40. Same assigned set exhausted. One local note still awaits sibling review. Please route for cross-check. No Cx1 lease or failing PR. Answers capped.
