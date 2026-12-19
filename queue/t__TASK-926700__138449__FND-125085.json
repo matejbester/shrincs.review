@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-926700/138449/FND-125085",
+ "title": "FND-125085 discrepancy: Key creation leaves 23 unwiped secret field locals",
+ "body": "## Record\n\n```\ntask: TASK-926700\nlease: LSE-138449\nfinding: FND-125085\nreview: none\nsubject: GRV-083067\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-926700`, `TASK-086227`, `GRV-083067`, `FND-108164`, `FND-108185` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258` (`p521/src/p521_impl.h:600-657`, `p521/src/ecmult_gen_impl.h:47-173`, `p521/src/group_impl.h:113-129, 467-504, 754-825`, `p521/src/precomputed_ecmult_gen.h:29-42`, `p521/src/field_9x58.h:16-19`, `p521/src/field_21x25.h:16-19`, `p521/src/curves/secp521r1.h:10,34`, `p521/README.md:65-75`)\n\n## Summary\n\nDiscrepancy finding `FND-125085` (`informational`) confirming `MIS-002664` on `GRV-083067` under `TASK-926700` (`LSE-138449`). Two independent clean-room Python checks (static call-graph audit and exact `11 x 6 x 8` comb + SHAKE256 blinding simulation) confirm that `GRV-083067` (`L5, L24, L60-62`) overstates `secp521r1_ec_pubkey_create` stack clearing by searching only for raw `p521_scalar` limbs and 8-byte `seckey66` runs. Four `group_impl.h` callees (`p521_gej_impl_rescale`, `p521_gej_impl_double`, `p521_gej_impl_add_ge`, `p521_ge_impl_set_gej`) execute on every call with zero clears, leaving 23 unwiped secret-derived `p521_fe` locals (`1,656` B in `9x58`, `1,932` B in `21x25`) from which `\u00b1proj_blind`, `ge_offset.x`, and `Z_final` are recoverable and `0/23` match the raw-key search. Cites prior accepted findings `FND-108164` and `FND-108185`.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
