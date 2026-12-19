@@ -2,12 +2,13 @@
 TASK-033772|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
 TASK-034392|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
 TASK-035036|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
-TASK-035738|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
+TASK-035056|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-035947|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
 TASK-038398|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-games:0
 TASK-040105|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-rom-itsr:0
 TASK-040460|core-protocol|formal-proofs|COD-libshrincs-full-rom-dspr:0,COD-libshrincs-full-slh-fors:0
 TASK-041045|core-protocol|formal-proofs|COD-libshrincs-full-rom-primitives:0,COD-libshrincs-full-theorems:0
+TASK-041231|core-protocol|formal-proofs|COD-libshrincs-full-rom-primitives:0,COD-libshrincs-full-theorems:0
 TASK-042121|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
 TASK-042127|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
 TASK-042128|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-libshrincs-full-fxmss-core:0
@@ -16,7 +17,6 @@ TASK-043494|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043624|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043695|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043773|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
-TASK-911796|core-node|node-mempool-policy|COD-net-node-p2mr-output-policy:0
 TASK-911808|auxiliary-apps|aux-third-party-libs|COD-famb-rs-wots-grind:0
 TASK-911902|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
 TASK-911918|core-consensus|consensus-validation|SPC-net-node-p2mr-ecc-leaf:0
@@ -26,8 +26,7 @@ TASK-912469|core-node|node-tests-vectors|COD-net-node-p2mr-tripwire-tests:0
 TASK-913570|core-protocol|formal-proofs|COD-libshrincs-theorems:0
 TASK-926750|core-protocol|formal-proofs|COD-libshrincs-c-wots-hashes:0
 TASK-926758|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
+TASK-926759|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
 TASK-926783|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
 TASK-926788|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
-TASK-926789|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-926791|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0
-TASK-926811|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
