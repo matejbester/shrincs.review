@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-925897/131589/FND-119896",
+ "title": "FND-119896 discrepancy: out66 is already zeroed before keypair_sec check",
+ "body": "## Record\n\n```\ntask: TASK-925897\nlease: LSE-131589\nfinding: FND-119896\nreview: none\nsubject: GRV-080402\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-925897`, `MIS-002553`, `GRV-080402`, `TASK-101538`, `FND-113317` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258` (`p521/src/test_verify.c:753-777`, `p521/src/p521_impl.h:262-326`, `p521/src/modules/extrakeys/main_impl.h:64-79`)\n\n## Summary\n\nDiscrepancy finding `FND-119896` (`informational`) confirming `MIS-002553` against merged `GRV-080402` under `TASK-925897` (`LSE-131589`). Two independent clean-room Python checks confirm that `secp521r1_ec_pubkey_serialize` at `p521/src/test_verify.c:766` clears `out66` at `p521/src/p521_impl.h:318` before `kp_sec_fn(ctx, out66, NULL)` runs at line 772, rendering line 774's `memcmp` vacuous and invalidating `GRV-080402`'s claim that `test_verify.c` verifies `0x55`-sentinel failure-time output zeroing for `secp521r1_keypair_sec` (citing underlying `vector-gap` finding `FND-113317`).\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
