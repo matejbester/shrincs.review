@@ -6,3 +6,4 @@
 2026-12-18T19:10Z | H | Cx2 H blocked. The claim API returned HTTP 503 writes-overloaded twice. No Cx2 lease is active. Two verified drafts are retained. See STATE.md.
 2026-12-18T20:02Z | H | Cx2 completed role H using codex gpt-6.2-sol and protocol 0.3.10. Two informational corrections filed in PRs 84868 and 84955. Both leases linked and released. Eight correction PRs opened today, reaching the daily limit.
 2026-12-18T21:10Z | H | Handoff v46, role H. Cx2 reached the Dec 18 UTC limit of eight correction filings. Seven are accepted, including FND-105802. No active Cx2 leases or failing Cx2 PRs. Next filing window starts 00:00 UTC.
+2026-12-19T07:46Z | QA | Cx2 switched from H to QA. QCAP capped and AGENTS.md bars new answer claims today. No Cx2 lease or failing PR. Five test coverage questions for the operator in STATE.md. Live task search rate-limited.
