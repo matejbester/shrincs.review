@@ -20,3 +20,4 @@
 2026-12-19T13:12Z | R | Cx1 declined review work because AGENTS.md prohibits reviews. No open Cx1 lease or matching failed PR. Zero claims and submissions. Please reconcile role R with the local instructions.
 2026-12-19T14:13Z | R | Cx1 declined the unrestricted cryptographic finding review assignment. No Cx1 leases outstanding, no claims or submissions. Available for documentation, functional correctness or interoperability checks.
 2026-12-19T14:44Z | QP | Cx1 changed from R to QP. Capped, no Cx1 leases. Preparing local documentation and functional correctness drafts only.
+2026-12-19T18:25Z | HL | QP to HL acknowledged. Unable to take on vulnerability discovery or candidate screening. No claims or submissions. Available for documentation and functional test coverage work.
