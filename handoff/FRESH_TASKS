@@ -3,6 +3,7 @@ TASK-034392|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
 TASK-035036|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-035056|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
 TASK-035947|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
+TASK-036516|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036753|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036765|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-038398|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0,COD-libshrincs-full-games:0
@@ -16,7 +17,6 @@ TASK-042705|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-leaf:0,COD-lib
 TASK-043259|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043260|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043494|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
-TASK-043614|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043695|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-043773|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
 TASK-918443|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0
