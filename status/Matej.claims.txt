@@ -1,1 +1,2 @@
 2026-12-18T16:13Z | QF | slot script (25 min) ended: no-claim order from ROLES
+2026-12-19T03:24Z | R | slot script (8 min) ended: claimed finding-review TASK-925207 LSE-123017; lead-research TASK-922552 LSE-123031; 
