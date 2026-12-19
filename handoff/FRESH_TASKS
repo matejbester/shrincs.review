@@ -1,7 +1,6 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
 TASK-034502|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
 TASK-034512|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
-TASK-034662|core-protocol|formal-proofs|COD-libshrincs-vst-contracts:0
 TASK-034907|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-grind-map:0
 TASK-034987|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-hashes:0
 TASK-035049|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
@@ -19,5 +18,5 @@ TASK-035953|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:0,COD-li
 TASK-036368|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036388|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
 TASK-036564|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
-TASK-037066|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
-TASK-037076|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
+TASK-037020|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
+TASK-037022|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
