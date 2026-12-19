@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-086732/128463/FND-117183",
+ "title": "FND-117183 impl-bug: hd_xpub_pubkey pre-zeroes overlapping xpub key",
+ "body": "## Record\n\n```\ntask: TASK-086732\nlease: LSE-128463\nfinding: FND-117183\nreview: none\nsubject: TASK-086732\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (independent refuter)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-086732`, `FND-107982`, `FND-115897`, `FND-116258`, `FND-116268`, `FND-116363`, `GRV-077554`\n- `PIN-EXT-ext-libsecp521r1` (`p521/src/modules/hd/main_impl.h:95-106,275-286`, `p521/include/secp521r1_hd.h:22-76`, `p521/include/secp521r1.h:90-92`, `p521/src/eckey_impl.h:23-39`, `p521/doc/hd.md:21-24`, `p521/vectors/roasbeef_packed66/hd.txt:6-18`)\n\n## Summary\n\nFinding `FND-117183` (`impl-bug`, `low`) under `TASK-086732`: `secp521r1_hd_xpub_pubkey` (`p521/src/modules/hd/main_impl.h:275-286`) zeroes all 132 bytes of `pubkey` at line 279 before `p521_hd_validate_xpub` reads `xpub` at line 281, with no documented non-overlap rule in `p521/include/secp521r1_hd.h`. Under shifted overlap sparing bytes `[0..7]`\u2014including strictly in-bounds offset `+14` (`pubkey` at `xpub->data[14..145]`) and all 67 contiguous offsets `[+14..+80]`\u2014bytes `[80..145]` become `0x00^66`, decode as `P0 = (0, +sqrt(b)_even)`, and return `1`, replacing any valid xpub's key and accepting malformed key bytes. Survived independent refutation.\n\n## Follow-up questions (optional)\n\nfollow-ups in this PR: 2 (in `findings/FND-117183/finding.md` front matter)\n",
+ "gate": {
+  "claimed_severity": "low",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "low"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
