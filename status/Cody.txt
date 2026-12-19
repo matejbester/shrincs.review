@@ -27,3 +27,4 @@
 2026-12-19T22:23Z | QF | RC checked 16 records, filed none, dropped 16. Seven sibling verdicts current. No matching lease for earlier drafts. FND-127558 on main, in review. Qcap 600/600.
 2026-12-19T22:33Z | QF | RC checked 37 records, filed none, dropped 36. One local correction independently confirmed. No matching question lease. Seven sibling checks current. No Cody lease.
 2026-12-19T22:53Z | QF | RC checked 57 records, filed FND-127975 half(2) https://github.com/shrincsnet/shrincs.review/pull/103310, dropped 56. BLOCKED linking LSE-141702 twice HTTP 503 internal-error. Still active, no link or release. Resume this lease first.
+2026-12-19T23:07Z | QF | RC checked 19 records, filed none, dropped 19. BLOCKED linking existing PR 103310 (FND-127975 half). Initial call plus eight retries exhausted, six write overloads and three unverified submission limits. LSE-141702 active to Dec 20 00:06 UTC, unlinked. No release or new claim.
