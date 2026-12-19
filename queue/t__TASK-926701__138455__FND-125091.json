@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-926701/138455/FND-125091",
+ "title": "FND-125091 discrepancy: HD infinity record overstates output zeroing across failure paths",
+ "body": "## Record\n\n```\ntask: TASK-926701\nlease: LSE-138455\nfinding: FND-125091\nreview: none\nsubject: GRV-083071\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-926701` work packet (`MIS-002665`, enveloped data)\n- `graveyard/GRV-083071.md` and `findings/FND-123673/finding.md` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` (`rbitcoin-org/libsecp521r1` commit `5576d1da62415864b2046e0e208ad63f89d95258`): `p521/src/modules/hd/main_impl.h:35-356`, `p521/src/p521_impl.h:40-45,208-231,262-272`, read-only\n\n## Summary\n\nInformational discrepancy finding `FND-125091` confirming `MIS-002665` on `GRV-083071` (`TASK-095437`). Two independent read-only `python3 -I` checks against pinned `PIN-EXT-ext-libsecp521r1` confirm that while `GRV-083071`'s HD infinity-rejection result holds, its universal output-zeroization claims (`L6`, `L55-56`, `L163`) are false: `secp521r1_hd_key_id` (`hd/main_impl.h:35-45`) has no `memset(out32, 0, 32)` on `secp521r1_pubkey_load` failure, and `ARG_CHECK` early returns in `derive_priv` (`L149`, `L151`), `derive_pub` (`L220`), `xpub_from_xpriv` (`L115`), `xpriv_serialize` (`L293`), and `xpub_serialize` (`L332`) run before output `memset` under a returning `illegal_callback`. Prior finding `FND-123673` records the underlying library behavior; this informational record corrects `GRV-083071`.\n\n## Follow-up questions (optional)\n\nnone",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
