@@ -18,3 +18,4 @@
 2026-12-19T09:56Z | HL | HL run 09:55Z: handoff v46 unchanged; candidates=0 filed=0 dropped=0 (daily 3/3 cap reached, qcap capped, assigned ecmult_gen/table area exhausted); FND-116612 merged (0 reviews), FND-116708 PR #94115 gate-clean awaiting merge; pr_failing=0, findings_refuted=0, findings_accepted=121; open_leases=0; 
 2026-12-19T10:17Z | HL | HL run done: candidates=0 filed=0 dropped=0 (daily cap 3/3 reached on 2026-12-19 UTC, qcap capped, area exhausted); BOTH HL lows accepted 2/2 valid low on upstream/main (FND-116612 REV-016193/REV-016196, FND-116708 REV-016207/REV-016212); findings_refuted=0 findings_accepted=124 centipoints=28991; 0
 2026-12-19T10:47Z | MX | ROLE-CHANGED HL -> MX acknowledged; starting MX cross-check run
+2026-12-19T11:45Z | MX | MX run 10:47-11:46Z done: checked 6 MX tasks (TASK-925735,925736,925780-925783), all 6 held by sibling sessions; 0 claimed, 0 shipped, 0 failing PRs, qcap capped
