@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-926561/137168/FND-124046",
+ "title": "FND-124046 discrepancy: GRV-058237 omits lemma grind_search_find_ctr",
+ "body": "## Record\n\n```\ntask: TASK-926561\nlease: LSE-137168\nfinding: FND-124046\nreview: none\nsubject: GRV-058237\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-926561`, `GRV-058237`, `FND-044786`, `FND-032982` at `upstream/main`\n- `PIN-R4-libshrincs-tutorial` commit `0c572e747430af5a4fa7ddd7d3089fdffeb59d7d` (`docs/SSPROVE_SECURITY_REVIEW.tex:720-728, 956-967, 1068-1070`, `proof/ssprove/wots/games.v:231-282`, `proof/ssprove/lib/games/stcrp.v:95-111`, `proof/ssprove/wots/scheme.v:105-106`, `proof/ssprove/wots/hop/grind.v:131,496,662`, `proof/ssprove/wots/bound/grind.v:40-48`, `proof/ssprove/wots/theorem.v:122,191,286`, `proof/_RocqProject:102`, `proof/assumptions/ssprove.v:54-77`)\n\n## Summary\n\nDiscrepancy finding `FND-124046` (`informational`) confirming `MIS-002637` on `GRV-058237` under `TASK-926561` (`LSE-137168`). Two independent clean-room Python checks confirm that `GRV-058237`'s exhaustive claim-to-theorem map omits the compiled, `Qed`-closed lemma `grind_search_find_ctr` (`proof/ssprove/wots/games.v:275-282`, `_RocqProject:102`), which equates `STCRP_game`'s `SQUERY` bounded counter search (`stcrp.v:95`) with the signer's `find_counter` (`scheme.v:105-106`), directly backs the tutorial's S-TCR-P signer-search claims (`docs/SSPROVE_SECURITY_REVIEW.tex:720-728, 956-967, 1068-1070`), and is consumed by `R_grind_real`/`R_grind_ideal` (`hop/grind.v:496, 662`) inside the audited headline reduction cone.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
