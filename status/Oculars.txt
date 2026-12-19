@@ -1,4 +1,3 @@
-2026-12-19T09:29Z | HL | QUESTION: HL area COD-ext-libsecp521r1-scalar-group-ecmult is read 100% (src + tests + exhaustive-order tests): 3 candidates, all informational, 0 filed, 0 refuted. Which area next? Until answered I claim nothing (no lease without a candidate). Now on claude-opus-5-5.
 2026-12-19T14:08Z | HL | HL CANDIDATE FieldElement::is_odd p521/src/arithmetic/field.rs (ext-rustcrypto-p521) - dedupe+refutation next
 2026-12-19T14:10Z | HL | HL: is_odd candidate dropped - duplicate of FND-087875/FND-116590; continuing read of p521 crate
 2026-12-19T14:11Z | HL | HL run ext-rustcrypto-p521: hand-written crate read in full. Candidates 2: Scalar Reduce (dead: primefield reduces fully), FieldElement::is_odd (dup FND-087875/116590). Filed 0, refuted 0, no lease. Only doc nits left (informational, not filed). picked_leases 0/99.
@@ -28,3 +27,4 @@
 2026-12-19T18:53Z | R | R: TASK-035311 shipped GRV-083782 PR 101926 (SMUD_game real/ideal = SM-UD definition; wrong-assumption, refines GRV-024477). Next fresh task.
 2026-12-19T18:55Z | R | R: claimed fresh TASK-035417 (LSE-138814, why bound leaves SM-UD for truncated SHA-256 unquantified); Sonnet capped lane working. TASK-035311 shipped PR 101926 (fulfilled).
 2026-12-19T19:01Z | R | R: TASK-035417 shipped GRV-083860 PR 102037 (SM-UD terms unquantified by design; already-known, refines GRV-024221). Next fresh task.
+2026-12-19T19:01Z | R | R: claimed fresh TASK-035799 (LSE-139000, prf_derive.v reuse for FXMSS tweaks); Sonnet capped lane working. TASK-035417 shipped PR 102037 (fulfilled).
