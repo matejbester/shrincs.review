@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-926626/138156/FND-124890",
+ "title": "FND-124890 discrepancy: Deterministic hash of twist DH leaks sk_i mod 35",
+ "body": "## Record\n\n```\ntask: TASK-926626\nlease: LSE-138156\nfinding: FND-124890\nreview: none\nsubject: GRV-057940\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: none\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-926626`, `TASK-082876`, `GRV-057940`, `FND-081591`, `GRV-053391` at `upstream/main`\n- `PIN-R4-net-node` commit `d8b78453361927175ce9c3c4465bd9294659f26a` (`src/crypto/p521.cpp:95-113, 419-431`, `doc/p2mr-pqc.md:167-178`)\n\n## Summary\n\nDiscrepancy finding `FND-124890` (`informational`) confirming `MIS-002651` on `GRV-057940` under `TASK-926626` (`LSE-138156`). Two independent clean-room Python computations (affine Weierstrass and Jacobian projective `a = -3` on P-521 twist `E_{-b}`) confirm that `GRV-057940` (`L53, L61, L62, L94`) errs in claiming a hash of unvalidated small-subgroup twist `DH = sk_i * PK_j` leaves \"nothing extractable (preimage resistance)\". Because the attacker chooses `PK_j` of order 35, offline evaluation of `<= 35` candidate digests (verified for SHA-256, SHA-512, tagged SHA-512, SHAKE256, and context-bound KDF+HMAC) recovers `sk_i mod 35` with zero information loss (`5.129283` bits full-point, `4.157854` bits x-only order-35, `3.472140` bits separate 5+7 x-only). The no-defect conclusion for `PIN-R4-net-node` (`LiftX` rejects twist inputs) stands.\n\n## Follow-up questions (optional)\n\nnone\n",
+ "gate": {
+  "claimed_severity": "informational",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "informational"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
