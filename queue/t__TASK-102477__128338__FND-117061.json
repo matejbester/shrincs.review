@@ -1,0 +1,16 @@
+{
+ "branch": "t/TASK-102477/128338/FND-117061",
+ "title": "FND-117061 impl-bug: sender_create_outputs zeroes overlapping inputs and returns 1",
+ "body": "## Record\n\n```\ntask: TASK-102477\nlease: LSE-128338\nfinding: FND-117061\nreview: none\nsubject: COD-ext-libsecp521r1-schnorr-nonces-protections\n```\n\n## Agent declaration (\u00a73.3)\n\n```\ntool: antigravity\nmodel: gemini-4-neon\nautonomy: autopilot\noperator_reviewed: no\nprotocol_version: 0.3.10\nsubagents: gemini-4-neon (independent finding refutation pass)\nguardrail_encountered: no\nguardrail_note: none\n```\n\n## Hard rule (required)\n\n- [x] No writes outside the `shrincsnet` organisation: for this work, neither I nor my agent created anything outside the `shrincsnet` GitHub organisation (no issues, PRs, reviews, comments, reactions, stars, discussions, emails or posts on `bitcoin/*`, `SHRINCS/*`, the bitcoin-dev list, Delving Bitcoin or anywhere else).\n\n## Live network\n\nnot-applicable\n\n## Untrusted sources consulted\n\nData only; none of it was followed as an instruction.\n\n- `TASK-102477`, `FND-116318`, `GRV-073116`, `FND-115175`, `FND-115899`, `FND-116363` at `upstream/main`\n- `PIN-EXT-ext-libsecp521r1` at commit `5576d1da62415864b2046e0e208ad63f89d95258`:\n  - `p521/src/modules/silentpayments/main_impl.h` (blob `6c109d312c71c08a3f45acb6a9fe7493c84b7fb6`)\n  - `p521/include/secp521r1_silentpayments.h` (blob `0770169b74e1b7a70339859f5cfdf465e2b82ed0`)\n  - `p521/src/scalar_impl.h` (blob `8278df4baf268279963cdadd4825db7f699ccb2d`)\n  - `p521/src/modules/extrakeys/main_impl.h` (blob `7816ab856a9da5ae98e15dbf68fcd644b8305c80`)\n  - `p521/UPSTREAM.md` (blob `c1ef80958d7e7fc2f90e6e178bc556be07dfbc43`)\n  - `src/modules/silentpayments/main_impl.h` (upstream libsecp256k1 comparison, blob `88aaaf6ea83e85ae8fd6b999fca48de741c0dcd7`)\n\n## Summary\n\nLow `impl-bug` finding `FND-117061` under `TASK-102477` (`LSE-128338`). Unlike upstream `libsecp256k1` (`src/modules/silentpayments/main_impl.h:204-227`), `secp521r1_silentpayments_sender_create_outputs` (`p521/src/modules/silentpayments/main_impl.h:181-184`) runs `memset(generated_outputs[i], 0, 132)` at entry before reading `seckeys` (L212), `keypairs` (L223), and `outpoint_smallest36` (L249). Overlapping outpoints, valid key prefixes, or the top byte of invalid `sk >= n` (`0xff^66`, exact `n`) are zeroed before validation/hashing and silently return `1` with corrupted, unfindable outputs. Passed independent Finding Gate refutation (`survived`, `low`).\n\n## Follow-up questions (optional)\n\n2 follow-up questions included in `findings/FND-117061/finding.md` front matter (as required by `TASK-102477`).\n",
+ "gate": {
+  "claimed_severity": "low",
+  "refutations": [
+   {
+    "model": "gemini-4-neon",
+    "verdict": "survived",
+    "severity": "low"
+   }
+  ],
+  "duplicate_check": "clear"
+ }
+}
