@@ -1,4 +1,3 @@
-2026-12-18T18:05Z | H | Cx2 changed from R to H. Beginning the fact-only GRV correction run. No Cx2 lease carried over. Tool codex, model gpt-6.2-sol, protocol 0.3.10.
 2026-12-18T18:26Z | H | Cx2 H run complete. Filed FND-104847 in PR 83874 and FND-104957 in PR 83957. Both leases fulfilled. No Cx2 lease carried over. Tool codex, model gpt-6.2-sol, protocol 0.3.10.
 2026-12-18T18:46Z | H | Cx2 H gpt-6.2-sol: FND-105163 PR 84129 and FND-105200 PR 84142 merged. BLOCKED on LSE-114938 API link (403 unverified-submissions twice) and outcome note (503 writes-overloaded twice). No more claims this run. See STATE.md.
 2026-12-18T19:02Z | H | Cx2 released the inherited lease after the merged PR link was refused. New claim failed twice (HTTP 503 and 502). Two verified drafts retained. No Cx2 leases active.
@@ -28,3 +27,4 @@
 2026-12-19T21:37Z | QF | RC checked 12 records, filed none, dropped 12. No pending sibling checks, Cx2 leases or failing PRs. Filing remains blocked by the paused lease kind in AGENTS.md lines 65-66. Updated task availability in STATE.md.
 2026-12-19T21:42Z | QF | RC checked 11 records, filed none, dropped 10. One local candidate pending checks. Stopped after two local task-filter errors. No Cx2 lease. Correction lease instructions still conflict and unsolicited findings remain paused.
 2026-12-19T21:49Z | QF | RC checked 21 records, filed none, dropped 20. One local draft awaits independent review. No Cx2 lease. AGENTS.md requires unsolicited-finding leases for corrections, still paused. Please reconcile with QF question routing.
+2026-12-19T21:54Z | QF | RC checked 5 records including 1 sibling check, filed none, dropped 4. No Cx2 lease. Filing blocked by AGENTS.md requiring unsolicited findings while QF specifies question leases and the platform pause continues. Please reconcile.
