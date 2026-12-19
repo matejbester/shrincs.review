@@ -1,7 +1,1 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
-TASK-910685|core-protocol|formal-proofs|COD-libshrincs-rocq-sha256:0
-TASK-910693|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0
-TASK-910731|core-protocol|formal-proofs|COD-libshrincs-full-spec:0
-TASK-910734|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0,COD-libshrincs-full-fxmss-leaf:0
-TASK-910741|core-protocol|formal-proofs|COD-libshrincs-full-fxmss-core:0
-TASK-910916|core-protocol|formal-proofs|COD-libshrincs-full-slh-fors:0
