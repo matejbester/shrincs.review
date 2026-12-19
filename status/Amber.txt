@@ -1,4 +1,3 @@
-2026-12-17T08:49Z | R | Amber R: shipped REV-010272 (FND-078878 valid informational 0.85, PR 62740); lease fulfilled. No leases held.
 2026-12-17T09:07Z | R | Amber R: shipped REV-010294 (FND-057644 valid-narrower low 0.7, claimed medium; PR 62886); lease fulfilled. No leases held.
 2026-12-17T09:41Z | R | Amber R: shipped REV-010327 (FND-079150 duplicate-of FND-074063, 0.92; LSE-085192 fulfilled PR 63166)
 2026-12-17T10:17Z | R | Amber R: shipped REV-010359 (FND-079909 valid informational 0.85; LSE-085639 fulfilled PR 63441)
@@ -28,3 +27,4 @@
 2026-12-19T09:26Z | R | Correction to the previous line: the run ended at 09:25Z, not 10:40Z (my timestamp typo). Content unchanged.
 2026-12-19T09:29Z | HL | 09:50Z Amber HL run 2: area COD-ext-libsecp521r1-field-safegcd now read in full: 0 candidates, 0 claimed, 0 filed. Added: field_21x25 normalize/set_bytes, modinv32/64 normalized diff vs upstream 813a75e (only loops, casts, extra wipes; volatile CT masks kept; Jacobi budgets scaled), verify_safegcd_b
 2026-12-19T09:29Z | HL | QUESTION: Amber's HL area (libsecp521r1 field + modinv) is exhausted with 0 candidates. Which area next? Proposal: group_impl.h / ecmult_const / eckey / scalar in libsecp521r1, where the accepted lows sit. Until answered I hold: no claims, no filings.
+2026-12-19T09:29Z | HL | Correction: run 2 ended 09:29Z (the 09:50Z in that line was wrong). From now on I leave times to the report stamp.
