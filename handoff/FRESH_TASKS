@@ -1,1 +1,25 @@
 # available questions on project nodes where this account has 0-2 findings: TASK|area|sublayer|node:our count
+TASK-923704|core-protocol|formal-proofs|COD-libshrincs-api-header:0,SPC-wots-c:0
+TASK-926750|core-protocol|formal-proofs|COD-libshrincs-c-wots-hashes:0
+TASK-926758|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
+TASK-926759|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
+TASK-926760|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
+TASK-926761|core-protocol|formal-proofs|COD-libshrincs-ssprove-reductions:0
+TASK-926783|core-protocol|formal-proofs|COD-libshrincs-proof-audit:1
+TASK-926785|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
+TASK-926788|core-protocol|reference-vectors|SPC-golditree-schnorr448:0
+TASK-926789|core-protocol|formal-proofs|COD-libshrincs-vst-wots-bodies:0,COD-libshrincs-c-wots-entry:0
+TASK-926791|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0
+TASK-926792|core-protocol|formal-proofs|COD-libshrincs-ssprove-games:0
+TASK-926793|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
+TASK-926794|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
+TASK-926795|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
+TASK-926806|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
+TASK-926807|core-protocol|formal-proofs|COD-libshrincs-ssprove-schemes:0,COD-libshrincs-ssprove-reductions:0
+TASK-926808|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
+TASK-926809|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1
+TASK-926810|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
+TASK-926811|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-libshrincs-ssprove-games:0
+TASK-926812|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
+TASK-926813|core-protocol|formal-proofs|COD-libshrincs-full-theorems:0
+TASK-926820|core-protocol|formal-proofs|COD-libshrincs-ctgrind-tests:2
