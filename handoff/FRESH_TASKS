@@ -26,7 +26,6 @@ TASK-926811|core-protocol|formal-proofs|SPC-libshrincs-ssprove-tutorial:1,COD-li
 TASK-928952|core-consensus|consensus-script|COD-net-node-tripwire-marker:0
 TASK-928954|core-consensus|consensus-script|COD-net-node-p2mr-checksignature:2
 TASK-928956|core-consensus|consensus-validation|COD-net-node-p2mr-deployment-options:0,COD-net-node-signet-challenge:0
-TASK-928959|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0
 TASK-928960|core-node|node-mempool-policy|COD-net-node-p2mr-policy:0
 TASK-928963|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
 TASK-928964|core-node|node-mempool-policy|COD-net-node-tripwire-eviction:0
