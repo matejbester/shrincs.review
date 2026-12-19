@@ -12,6 +12,6 @@
     "severity": "informational"
    }
   ],
-  "duplicate_check": "clear (nearest GRV-073048, cited in links and prior_art)"
+  "duplicate_check": "clear"
  }
 }
